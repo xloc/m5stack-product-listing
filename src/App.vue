@@ -371,7 +371,6 @@ onUnmounted(() => {
           :selected="selected"
           :compact="compact"
           :columns="columns"
-          :zoom="zoom"
           :eager="index < 8"
           @open="openProduct"
         />

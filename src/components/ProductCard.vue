@@ -16,7 +16,6 @@ const props = defineProps<{
   selected: string[];
   compact: boolean;
   columns: number;
-  zoom: number;
   eager: boolean;
 }>();
 const failed = ref(false);
@@ -112,12 +111,6 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
           ><IconMaximize :size="15"
         /></span>
       </div>
-      <p
-        v-if="!compact && (large || zoom >= 120)"
-        class="mt-1.5 truncate text-xs text-muted sm:text-sm"
-      >
-        {{ product.summary }}
-      </p>
       <div
         v-if="!compact && chips.length"
         class="mt-2 flex max-h-[46px] flex-wrap items-center gap-1 overflow-hidden"
