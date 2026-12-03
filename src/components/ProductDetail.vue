@@ -3,7 +3,6 @@ import { computed, ref } from "vue";
 import { IconChevronLeft, IconBook2, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
 import {
   categoryLabel,
-  familyLabels,
   featureGroup,
   featureGroupColors,
   groupLabels,
@@ -13,6 +12,7 @@ import {
   productFamily,
   type Product,
 } from "../catalog";
+import ProductImageLabels from "./ProductImageLabels.vue";
 
 const props = defineProps<{ product?: Product }>();
 const emit = defineEmits<{ back: [] }>();
@@ -44,10 +44,7 @@ const sections = computed(() =>
         <figure
           class="relative grid min-h-60 place-items-center overflow-hidden rounded-2xl border border-line bg-[#eef0e9] bg-[radial-gradient(#c5ccbf_0.8px,transparent_0.8px)] bg-size-[14px_14px] p-8 sm:aspect-[5/4] sm:p-12"
         >
-          <span
-            class="absolute top-4 left-4 rounded border border-black/10 bg-white/95 px-2 py-1 font-mono text-xs text-muted"
-            >{{ product.sku }}</span
-          >
+          <ProductImageLabels :product="product" class="sm:px-4 sm:pt-4" />
           <img
             v-if="!failed"
             :class="!product.thumbnail && 'mix-blend-multiply'"
@@ -60,14 +57,13 @@ const sections = computed(() =>
           <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
         </figure>
         <section class="self-center">
-          <div class="mb-3 flex items-center gap-2 text-sm">
-            <span class="rounded bg-accent-soft px-2 py-1 text-accent">{{
+          <div
+            v-if="family !== 'other' || product.eol"
+            class="mb-3 flex items-center gap-2 text-sm"
+          >
+            <span v-if="family !== 'other'" class="rounded bg-accent-soft px-2 py-1 text-accent">{{
               categoryLabel(product.category)
             }}</span
-            ><span v-if="family !== 'other'" class="rounded bg-[#e9ece6] px-2 py-1 text-ink">{{
-              familyLabels[family]
-            }}</span
-            ><span class="font-mono text-muted">{{ product.sku }}</span
             ><span
               v-if="product.eol"
               class="rounded border border-line px-2 py-1 text-xs text-muted"

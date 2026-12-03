@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { IconCpu, IconPhotoOff } from "@tabler/icons-vue";
+import { IconPhotoOff } from "@tabler/icons-vue";
 import {
   cardFeatures,
   categoryLabel,
@@ -12,6 +12,7 @@ import {
   type Product,
 } from "../catalog";
 import ProductFeatures from "./ProductFeatures.vue";
+import ProductImageLabels from "./ProductImageLabels.vue";
 
 const props = defineProps<{
   product: Product;
@@ -59,23 +60,7 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
             : 'bg-[#f2f3ef]'
       "
     >
-      <div
-        v-if="!compact"
-        class="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-1 px-3 pt-2.5"
-        :class="large && 'sm:px-4 sm:pt-4'"
-      >
-        <span
-          class="inline-flex max-w-[65%] items-center gap-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-[#535b51]"
-          :title="family !== 'other' ? '产品系列 · ' + familyLabels[family] : undefined"
-        >
-          <IconCpu v-if="large" :size="13" class="text-accent" />
-          <span class="truncate">{{ family === "other" ? label : familyLabels[family] }}</span>
-        </span>
-        <span
-          class="truncate rounded-sm bg-[#f3f4ef]/90 px-1 font-mono text-[11px] font-medium text-[#5c635a]"
-          >{{ product.sku }}</span
-        >
-      </div>
+      <ProductImageLabels v-if="!compact" :product="product" :class="large && 'sm:px-4 sm:pt-4'" />
       <div
         class="absolute inset-x-1.5 bottom-1.5 grid place-items-center"
         :class="compact ? 'top-1.5' : large ? 'top-9 sm:inset-x-4 sm:top-11 sm:bottom-3' : 'top-7'"

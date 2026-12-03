@@ -206,9 +206,16 @@ describe("产品货架", () => {
     expect(cardPhoto.searchParams.get("crop")).toBe("region");
     expect(cardPhoto.searchParams.get("width")).toBe("480");
     expect(cardPhoto.searchParams.get("v")).toBe(new URL(chain.image).searchParams.get("v"));
+    const labels = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[title^="产品系列 · "], [title^="型号 · "]')).map(
+        (label) => label.textContent?.trim(),
+      );
+    const cardLabels = labels(card);
+    expect(cardLabels).toEqual(["Chain", "U236"]);
 
     card.click();
     await nextTick();
+    expect(labels(element("#details figure"))).toEqual(cardLabels);
     const detailPhoto = new URL(element<HTMLImageElement>("#details figure img").src);
     expect(detailPhoto.searchParams.get("width")).toBe("1000");
     expect(detailPhoto.searchParams.get("crop_width")).toBe(
