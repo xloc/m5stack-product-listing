@@ -11,11 +11,34 @@ export const categories = [
 
 export type Category = (typeof categories)[number]["id"];
 export type ProductCategory = Exclude<Category, "all">;
+
+export const familyLabels = {
+  all: "全部系列",
+  core: "Core",
+  atom: "Atom",
+  stick: "Stick",
+  stamp: "Stamp",
+  cardputer: "Cardputer",
+  paper: "Paper / CoreInk",
+  tab5: "Tab5",
+  stamplc: "StamPLC",
+  chain: "Chain",
+  unit: "Unit",
+  stack: "Stack",
+  stackchan: "StackChan",
+  ai: "AI Hardware",
+  other: "其他",
+} as const;
+export type Family = keyof typeof familyLabels;
+export type ProductFamily = Exclude<Family, "all">;
+export const families = Object.keys(familyLabels) as Family[];
+
 export interface Product {
   id: string;
   sku: string;
   name: string;
   category: ProductCategory;
+  family?: ProductFamily;
   image: string;
   features: string[];
   summary: string;
@@ -42,6 +65,14 @@ export const groupLabels = {
 export type Group = keyof typeof groupLabels;
 export type FeatureGroup = Exclude<Group, "featured">;
 export const groups = Object.keys(groupLabels) as Group[];
+
+export const featureGroupColors: Record<FeatureGroup, string> = {
+  connection: "bg-sky-100 text-sky-800",
+  interaction: "bg-violet-100 text-violet-800",
+  sensor: "bg-teal-100 text-teal-800",
+  compute: "bg-amber-100 text-amber-900",
+  other: "bg-slate-100 text-slate-700",
+};
 
 export function featureGroup(feature: string): FeatureGroup {
   if (
@@ -70,6 +101,7 @@ export function featureGroup(feature: string): FeatureGroup {
 const curated = new Map(featured.map((item, order) => [item.sku, { ...item, order }]));
 const rank = (p: Product) => curated.get(p.sku)?.order ?? Number.MAX_SAFE_INTEGER;
 export const categoryLabel = (id: Category) => categories.find((c) => c.id === id)?.label ?? id;
+export const productFamily = (p: Product): ProductFamily => p.family ?? "other";
 
 export function normalize(text: string) {
   return text
@@ -125,6 +157,7 @@ export function createCatalog(raw: Product[]) {
           p.summary,
           p.category,
           categoryLabel(p.category),
+          p.family && p.family !== "other" ? familyLabels[p.family] : "",
           ...p.features,
         ].join(" "),
       ),

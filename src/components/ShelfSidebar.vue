@@ -15,20 +15,29 @@ import {
 } from "@tabler/icons-vue";
 import {
   categories,
+  families,
+  familyLabels,
   featureGroup,
+  featureGroupColors,
   groups,
   groupLabels,
   type Category,
+  type Family,
   type Product,
 } from "../catalog";
 
 const props = defineProps<{
   category: Category;
   categoryCounts: Record<Category, number>;
+  familyCounts: ReadonlyMap<Family, number>;
   selected: string[];
   candidates: Product[];
 }>();
 const emit = defineEmits<{ category: [Category]; toggle: [string]; clear: [] }>();
+const family = defineModel<Family>("family", { required: true });
+const familyOptions = computed(() =>
+  families.filter((id) => id === "all" || id === family.value || props.familyCounts.has(id)),
+);
 const icons = {
   all: IconLayoutGrid,
   boards: IconCpu,
@@ -66,6 +75,7 @@ const grouped = computed(() =>
   groups
     .filter((g) => g !== "featured")
     .map((g) => ({
+      id: g,
       title: groupLabels[g],
       items: options.value.filter(
         (f) =>
@@ -103,7 +113,24 @@ const grouped = computed(() =>
     </button>
   </nav>
 
-  <section class="mt-6 border-t border-line pt-6">
+  <label class="mt-5 block border-t border-line px-3 pt-5">
+    <span class="mb-2 block text-xs font-semibold tracking-widest text-muted">产品系列</span>
+    <span class="relative block">
+      <select
+        v-model="family"
+        aria-label="产品系列"
+        class="w-full cursor-pointer appearance-none rounded-md border border-line bg-white px-2.5 py-2 pr-7 text-sm focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <option v-for="id in familyOptions" :key="id" :value="id">{{ familyLabels[id] }}</option>
+      </select>
+      <IconChevronDown
+        :size="15"
+        class="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-muted"
+      />
+    </span>
+  </label>
+
+  <section class="mt-5 border-t border-line pt-5">
     <div class="mb-3 flex items-center gap-2 px-3">
       <h2 class="text-xs font-semibold tracking-widest text-muted">功能筛选</h2>
       <button
@@ -167,12 +194,8 @@ const grouped = computed(() =>
             :key="feature"
             :aria-pressed="selected.includes(feature)"
             @click="emit('toggle', feature)"
-            class="flex cursor-pointer items-center gap-1 rounded border px-2 py-1 text-xs"
-            :class="
-              selected.includes(feature)
-                ? 'border-[#e6b79f] bg-accent-soft text-accent'
-                : 'border-line bg-white hover:border-ink'
-            "
+            class="flex cursor-pointer items-center gap-1 rounded px-2 py-1 text-xs hover:brightness-95"
+            :class="[featureGroupColors[group.id], selected.includes(feature) && 'font-semibold']"
           >
             {{ feature }}<IconX v-if="selected.includes(feature)" :size="12" />
           </button>

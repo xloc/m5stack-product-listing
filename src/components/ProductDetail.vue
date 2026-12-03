@@ -3,21 +3,26 @@ import { computed, ref } from "vue";
 import { IconChevronLeft, IconBook2, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
 import {
   categoryLabel,
+  familyLabels,
   featureGroup,
+  featureGroupColors,
   groupLabels,
   groups,
   imageClipPath,
   imageUrl,
+  productFamily,
   type Product,
 } from "../catalog";
 
 const props = defineProps<{ product?: Product }>();
 const emit = defineEmits<{ back: [] }>();
 const failed = ref(false);
+const family = computed(() => (props.product ? productFamily(props.product) : "other"));
 const sections = computed(() =>
   groups
     .filter((g) => g !== "featured")
     .map((g) => ({
+      id: g,
       name: groupLabels[g],
       features: props.product?.features.filter((f) => featureGroup(f) === g) ?? [],
     }))
@@ -56,8 +61,11 @@ const sections = computed(() =>
         </figure>
         <section class="self-center">
           <div class="mb-3 flex items-center gap-2 text-sm">
-            <span class="rounded border border-[#efd1bf] bg-accent-soft px-2 py-1 text-accent">{{
+            <span class="rounded bg-accent-soft px-2 py-1 text-accent">{{
               categoryLabel(product.category)
+            }}</span
+            ><span v-if="family !== 'other'" class="rounded bg-[#e9ece6] px-2 py-1 text-ink">{{
+              familyLabels[family]
             }}</span
             ><span class="font-mono text-muted">{{ product.sku }}</span
             ><span
@@ -105,7 +113,8 @@ const sections = computed(() =>
               <span
                 v-for="f in section.features"
                 :key="f"
-                class="rounded border border-line bg-white px-2 py-1 text-sm"
+                class="rounded px-2 py-1 text-sm"
+                :class="featureGroupColors[section.id]"
                 >{{ f }}</span
               >
             </div>

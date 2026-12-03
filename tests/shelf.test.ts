@@ -34,7 +34,7 @@ afterEach(() => {
 });
 
 describe("产品货架", () => {
-  it("fills two rows of feature labels and reserves space for the hidden count when resized", async () => {
+  it("fills one row of colored feature labels and reserves space for the hidden count", async () => {
     const features = ["触摸屏", "Wi-Fi", "蓝牙", "摄像头", "RTC", "USB-C", "Grove", "microSD"];
     let width = 130;
     let resize: (() => void) | undefined;
@@ -61,14 +61,19 @@ describe("产品货架", () => {
       );
 
     await nextTick();
-    expect(visibleFeatures()).toEqual(features.slice(0, 5));
-    expect(element('[aria-label="另有 3 个功能标签"]').textContent).toBe("+3");
+    expect(visibleFeatures()).toEqual(features.slice(0, 2));
+    expect(element('[aria-label="另有 6 个功能标签"]').textContent).toBe("+6");
+    const touch = element('[data-feature="触摸屏"]');
+    expect(touch.classList.contains("bg-violet-100")).toBe(true);
+    expect(touch.classList.contains("border")).toBe(false);
+    expect(touch.classList.contains("font-semibold")).toBe(true);
+    expect(element('[data-feature="Wi-Fi"]').classList.contains("bg-sky-100")).toBe(true);
 
     width = 90;
     resize!();
     await nextTick();
-    expect(visibleFeatures()).toEqual(features.slice(0, 3));
-    expect(element('[aria-label="另有 5 个功能标签"]').textContent).toBe("+5");
+    expect(visibleFeatures()).toEqual(features.slice(0, 1));
+    expect(element('[aria-label="另有 7 个功能标签"]').textContent).toBe("+7");
 
     width = 420;
     resize!();
@@ -97,7 +102,7 @@ describe("产品货架", () => {
     const cards = () => Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-product]"));
     const original = cards().map((c) => c.dataset.product);
     expect(original.length).toBeGreaterThan(0);
-    const picker = element<HTMLSelectElement>("select");
+    const picker = element<HTMLSelectElement>('select[aria-label="卡片显示的功能类别"]');
     picker.value = "connection";
     picker.dispatchEvent(new Event("change"));
     await nextTick();
@@ -115,6 +120,34 @@ describe("产品货架", () => {
     element<HTMLButtonElement>("main section button").click();
     await nextTick();
     expect(cards().length).toBeGreaterThan(1);
+  });
+
+  it("combines series with product type and features and allows removing the series", async () => {
+    await mount("/?type=boards&family=atom&feature=Wi-Fi");
+    const series = element<HTMLSelectElement>('select[aria-label="产品系列"]');
+    const cards = () =>
+      Array.from(document.querySelectorAll<HTMLElement>("[data-product]")).map((card) =>
+        catalog.byId.get(card.dataset.product!)!,
+      );
+    expect(series.value).toBe("atom");
+    expect(cards().some((p) => p.sku === "C126")).toBe(true);
+    expect(
+      cards().every(
+        (p) => p.family === "atom" && p.category === "boards" && p.features.includes("Wi-Fi"),
+      ),
+    ).toBe(true);
+    expect(element('[title="产品系列 · Atom"]')).toBeTruthy();
+
+    series.value = "core";
+    series.dispatchEvent(new Event("change"));
+    await nextTick();
+    expect(location.search).toContain("family=core");
+    expect(cards().some((p) => p.sku === "K128")).toBe(true);
+    element<HTMLButtonElement>('[aria-label="移除系列筛选：Core"]').click();
+    await nextTick();
+    expect(location.search).not.toContain("family=");
+    expect(cards().some((p) => p.sku === "K128")).toBe(true);
+    expect(cards().some((p) => p.sku === "C126")).toBe(true);
   });
 
   it("changes grid density and restores the shelf entry, focus and filters after detail navigation", async () => {

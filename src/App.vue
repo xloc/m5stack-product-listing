@@ -19,10 +19,16 @@ import ProductDetail from "./components/ProductDetail.vue";
 import {
   categories,
   categoryLabel,
+  families,
+  familyLabels,
+  featureGroup,
+  featureGroupColors,
   groups,
   groupLabels,
+  productFamily,
   type Catalog,
   type Category,
+  type Family,
   type Group,
   type Product,
 } from "./catalog";
@@ -33,6 +39,7 @@ const { allFeatures, byId, matchingProducts, categoryCounts } = catalog;
 const params = new URLSearchParams(location.search);
 const query = ref(params.get("q") ?? "");
 const category = ref<Category>(categories.find((c) => c.id === params.get("type"))?.id ?? "all");
+const family = ref<Family>(families.find((id) => id === params.get("family")) ?? "all");
 const selected = ref([...new Set(params.getAll("feature").filter((f) => allFeatures.has(f)))]);
 const group = ref<Group>(groups.find((g) => g === params.get("labels")) ?? "featured");
 const initialZoom = Number(params.get("zoom") ?? 100);
@@ -55,7 +62,20 @@ const product = computed(() => {
     return undefined;
   }
 });
-const candidates = computed(() => matchingProducts(query.value, category.value, []));
+const typed = computed(() => matchingProducts(query.value, category.value));
+const familyCounts = computed(() => {
+  const counts = new Map<Family, number>();
+  for (const product of typed.value) {
+    const id = productFamily(product);
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return counts;
+});
+const candidates = computed(() =>
+  family.value === "all"
+    ? typed.value
+    : typed.value.filter((product) => productFamily(product) === family.value),
+);
 const results = computed(() =>
   candidates.value.filter((p) => selected.value.every((f) => p.features.includes(f))),
 );
@@ -63,7 +83,9 @@ const visible = computed(() => results.value.slice(0, limit.value));
 const { gap, columns, rowHeight, compact, setZoom, touchStart, touchMove, touchEnd, wheel } =
   useShelfZoom(grid, zoom);
 const isFiltered = computed(() =>
-  Boolean(query.value || selected.value.length || category.value !== "all"),
+  Boolean(
+    query.value || selected.value.length || category.value !== "all" || family.value !== "all",
+  ),
 );
 let observer: IntersectionObserver | undefined;
 let priorScrollMode: ScrollRestoration;
@@ -76,20 +98,23 @@ function toggleFeature(f: string) {
 function resetFilters() {
   query.value = "";
   category.value = "all";
+  family.value = "all";
   selected.value = [];
 }
 function loadMore() {
   limit.value = Math.min(limit.value + pageSize, results.value.length);
 }
-watch([query, category, selected], () => {
+watch([query, category, family, selected], () => {
   limit.value = pageSize;
 });
-watch([query, category, selected, group, zoom], () => {
+watch([query, category, family, selected, group, zoom], () => {
   if (inDetails.value) return;
   const url = new URL(location.href);
-  for (const key of ["q", "type", "feature", "labels", "zoom"]) url.searchParams.delete(key);
+  for (const key of ["q", "type", "family", "feature", "labels", "zoom"])
+    url.searchParams.delete(key);
   if (query.value.trim()) url.searchParams.set("q", query.value.trim());
   if (category.value !== "all") url.searchParams.set("type", category.value);
+  if (family.value !== "all") url.searchParams.set("family", family.value);
   for (const f of selected.value) url.searchParams.append("feature", f);
   if (group.value !== "featured") url.searchParams.set("labels", group.value);
   if (zoom.value !== 100) url.searchParams.set("zoom", String(zoom.value));
@@ -218,6 +243,8 @@ onUnmounted(() => {
         <ShelfSidebar
           :category-counts="categoryCounts"
           :category="category"
+          v-model:family="family"
+          :family-counts="familyCounts"
           :selected="selected"
           :candidates="candidates"
           @category="category = $event"
@@ -338,13 +365,23 @@ onUnmounted(() => {
           </div>
         </div>
       </div>
-      <div v-if="selected.length" class="mt-3 flex flex-wrap gap-1.5">
+      <div v-if="selected.length || family !== 'all'" class="mt-3 flex flex-wrap gap-1.5">
+        <button
+          v-if="family !== 'all'"
+          type="button"
+          :aria-label="'移除系列筛选：' + familyLabels[family]"
+          @click="family = 'all'"
+          class="flex cursor-pointer items-center gap-1.5 rounded bg-[#e9ece6] px-2 py-1 text-xs"
+        >
+          {{ familyLabels[family] }}<IconX :size="13" />
+        </button>
         <button
           v-for="f in selected"
           :key="f"
           @click="toggleFeature(f)"
           :aria-label="'移除筛选：' + f"
-          class="flex cursor-pointer items-center gap-1.5 rounded border border-[#ecc8b6] bg-accent-soft px-2 py-1 text-xs text-accent"
+          class="flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-xs"
+          :class="featureGroupColors[featureGroup(f)]"
         >
           {{ f }}<IconX :size="13" />
         </button>
@@ -421,6 +458,8 @@ onUnmounted(() => {
     <ShelfSidebar
       :category-counts="categoryCounts"
       :category="category"
+      v-model:family="family"
+      :family-counts="familyCounts"
       :selected="selected"
       :candidates="candidates"
       @category="category = $event"

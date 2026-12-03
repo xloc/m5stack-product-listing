@@ -111,6 +111,43 @@ def category_for(product, sku):
     return "accessories"
 
 
+# Use the shop's series and ecosystem tags, with model prefixes for legacy listings.
+# More specific families precede broader ones such as Core and Stamp.
+FAMILY_RULES = (
+    ("chain", r"FOR-CHAIN", r"Chain[ -]"),
+    ("stackchan", r"STACKCHAN", r"(?:M5)?StackChan\b"),
+    ("cardputer", r"CARDPUTER|FOR-CARDPUTER", r"Cardputer(?:Zero)?\b"),
+    ("tab5", r"FOR-TAB5", r"Tab5\b"),
+    ("paper", r"E-PAPER", r"(?:M5)?Paper(?:\b|S3|Color|Mono|DIY)|CoreInk\b"),
+    ("stamplc", r"FOR-STAMPLC", r"StamPLC\b"),
+    ("ai", r"AI-PC|AI-DEV-BOARD|AI-ACCELERATOR-CARD", r"AI Pyramid\b|LLM[\s‑-]?(?:630|8850)\b"),
+    ("atom", r"ATOM|ATOMIC-BASE", r"(?:M5)?Atom(?:ic\b|S3|U\b|[\s-])|Tail\b"),
+    ("stick", r"STICK|FOR-STICK|HAT", r"(?:M5)?Stick[CTSUV0-9-]|Hat\b"),
+    ("stamp", r"STAMP|FOR-STAMP", r"(?:M5)?Stamp[\s-]|StampFly\b|Capsule\b|DinMeter\b|Air Quality\b|VAMeter\b|Dial\b"),
+    ("core", r"CORE", r"Core(?:\b|2|S3|MP135|Matrix)|(?:M5)?(?:Basic|Gray|Fire|M5GO|Tough|CM4Stack)\b"),
+)
+
+
+def family_for(product, name, category):
+    kind = product["product_type"].upper()
+    tags = [tag.upper() for tag in product["tags"]]
+    if kind != "CORE" or not {"CONTROLLERS-OTHERS", "SMART-HOME"}.intersection(tags):
+        tags.append(kind)
+    title = re.sub(r"^\[EOL\]\s*|^M5Stack\s+", "", product["title"], flags=re.I)
+    if category in ("accessories", "modules") and re.search(r"\bfor Cardputer\b", title, re.I):
+        return "cardputer"
+    for family, tag_pattern, name_pattern in FAMILY_RULES:
+        if any(re.match(rf"(?:{tag_pattern})(?:-|$)", tag) for tag in tags) or any(
+            re.match(name_pattern, model, re.I) for model in (name, title)
+        ):
+            return family
+    if category == "units" or any(re.match(r"(?:Unit\b|(?:IO|HMI) Unit Kit|Environment Units Pack Kit)", model, re.I) for model in (name, title)):
+        return "unit"
+    if kind in ("MODULE", "BASE") or any(tag in ("MODULE", "MODULE-13-2", "BASE", "FACES") for tag in tags):
+        return "stack"
+    return "other"
+
+
 # Patterns match the official feature index, plus selected primary specification rows.
 FEATURES = {
     "触摸屏": r"touch\s*(?:screen|panel|IPS|LCD)|(?:capacitive|multi)[ -]touch",
@@ -205,7 +242,8 @@ def convert(product, docs):
     if not image.startswith("https://") or not all((handle, name, sku)):
         raise ValueError("Invalid image, identifier, name or SKU for " + str(handle))
     keywords = " ".join(dict.fromkeys([product["title"], *(v["sku"] for v in product["variants"]), terms]))
-    record = dict(id=handle, sku=sku, name=name, category=category_for(product, sku), image=image,
+    category = category_for(product, sku)
+    record = dict(id=handle, sku=sku, name=name, category=category, family=family_for(product, name, category), image=image,
                   features=features, summary=STORE_SUMMARIES_ZH.get(sku, summary), specs=[[ZH_KEYS.get(k.lower(), k), v] for k, v in rows],
                   url=SHOP + "/products/" + handle, keywords=keywords.strip())
     if docs_url:

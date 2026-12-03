@@ -4,8 +4,10 @@ import { IconCpu, IconMaximize, IconPhotoOff } from "@tabler/icons-vue";
 import {
   cardFeatures,
   categoryLabel,
+  familyLabels,
   imageClipPath,
   imageUrl,
+  productFamily,
   type Group,
   type Product,
 } from "../catalog";
@@ -26,6 +28,7 @@ const large = computed(
 const wide = computed(() => props.product.size === "wide" && props.columns > 2 && !props.compact);
 const chips = computed(() => cardFeatures(props.product, props.group, props.selected));
 const label = computed(() => categoryLabel(props.product.category));
+const family = computed(() => productFamily(props.product));
 const emit = defineEmits<{ open: [Product, MouseEvent] }>();
 </script>
 
@@ -33,7 +36,11 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
   <a
     :href="'#/product/' + encodeURIComponent(product.id)"
     :data-product="product.id"
-    :aria-label="product.name + '，' + label + '，查看详情'"
+    :aria-label="
+      [product.name, label, family !== 'other' && familyLabels[family], '查看详情']
+        .filter(Boolean)
+        .join('，')
+    "
     @click="emit('open', product, $event)"
     class="group relative isolate flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-white text-left transition-[border-color,box-shadow] hover:border-[#bfb5a6] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     :class="[
@@ -58,10 +65,11 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         :class="large && 'sm:px-4 sm:pt-4'"
       >
         <span
-          class="inline-flex max-w-[65%] items-center gap-1.5 rounded border border-black/8 bg-white/90 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-[#535b51]"
+          class="inline-flex max-w-[65%] items-center gap-1.5 rounded bg-white/90 px-1.5 py-0.5 text-[11px] font-medium leading-4 text-[#535b51]"
+          :title="family !== 'other' ? '产品系列 · ' + familyLabels[family] : undefined"
         >
           <IconCpu v-if="large" :size="13" class="text-accent" />
-          {{ label }}
+          <span class="truncate">{{ family === "other" ? label : familyLabels[family] }}</span>
         </span>
         <span
           class="truncate rounded-sm bg-[#f3f4ef]/90 px-1 font-mono text-[11px] font-medium text-[#5c635a]"
