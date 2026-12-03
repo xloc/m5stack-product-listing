@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vp dev",
     "build": "vue-tsc --noEmit && vp build",
+    "deploy": "pnpm build && wrangler deploy",
     "preview": "vp preview",
     "test": "vp test run",
     "typecheck": "vue-tsc --noEmit",
@@ -25,6 +26,7 @@
     "typescript": "~5.9.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.3.0",
     "vite-plus": "0.3.0",
-    "vue-tsc": "^3.0.0"
+    "vue-tsc": "^3.0.0",
+    "wrangler": "^4.170.0"
   }
 }

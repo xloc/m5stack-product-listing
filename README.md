@@ -21,6 +21,12 @@ pnpm preview
 
 构建产物位于 `dist/`。详情页使用哈希链接，静态服务器可以直接提供首页和产品详情。
 
+## 部署到 Cloudflare Workers
+
+根目录的 `wrangler.jsonc` 将 `dist/` 配置为 Worker 的静态资源目录。完成 Cloudflare CLI 登录后，运行 `pnpm run deploy` 即可构建并部署。可先运行 `pnpm build`，再用 `pnpm exec wrangler deploy --dry-run` 在本地验证配置。
+
+使用 Workers Builds 关联 Git 仓库时，Worker 名称设为 `m5stack-product-shelf`，根目录保持在仓库根目录。构建命令填写 `pnpm build`，部署命令填写 `pnpm exec wrangler deploy`。[Cloudflare Workers Builds 配置](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+
 ## 产品数据
 
 目录收录同步时 M5Stack 官方商店公开返回的商品，也保留停产条目。一个商品可对应多个销售规格，搜索支持关联的型号。产品分类、功能标签和卡片占格由商店记录、官方文档及精选型号资料整理得出。[M5Stack 商店](https://shop.m5stack.com/collections/all) · [官方产品文档](https://docs.m5stack.com/zh_CN/products)
