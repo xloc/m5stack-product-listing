@@ -1,0 +1,219 @@
+[
+  {
+    "sku": "K128",
+    "name": "CoreS3",
+    "summary": "集成触摸屏、摄像头和双麦克风的 ESP32-S3 主控，可用于制作带语音和视觉输入的控制面板。",
+    "features": [
+      "ESP32-S3",
+      "触摸屏",
+      "Wi-Fi",
+      "摄像头",
+      "麦克风",
+      "六轴 IMU",
+      "microSD"
+    ],
+    "size": "large",
+    "image": "/products/K128.webp"
+  },
+  {
+    "sku": "C126",
+    "name": "AtomS3R",
+    "summary": "24 毫米见方的彩屏控制器，集成惯性传感器和磁力计，适合运动与姿态感知。",
+    "features": [
+      "ESP32-S3",
+      "六轴 IMU",
+      "磁力计",
+      "彩屏",
+      "Wi-Fi"
+    ],
+    "size": "normal",
+    "image": "/products/C126.webp"
+  },
+  {
+    "sku": "K016-P-SE",
+    "name": "StickC Plus SE",
+    "summary": "透明橙色机身内集成彩屏、红外发射器和麦克风，可用于制作便携遥控器。",
+    "features": [
+      "ESP32",
+      "红外发射",
+      "彩屏",
+      "Wi-Fi",
+      "麦克风"
+    ],
+    "size": "normal",
+    "image": "/products/K016-P-SE.webp"
+  },
+  {
+    "sku": "K132-ADV",
+    "name": "Cardputer-Adv",
+    "summary": "配备 56 键实体键盘和 1.14 英寸彩屏的卡片式计算机，支持移动输入和音频交互。",
+    "features": [
+      "实体键盘",
+      "ESP32-S3",
+      "彩屏",
+      "麦克风",
+      "扬声器",
+      "六轴 IMU"
+    ],
+    "size": "wide",
+    "image": "/products/K132-ADV.webp"
+  },
+  {
+    "sku": "U169",
+    "name": "Unit ENV-Pro",
+    "summary": "通过 I²C 读取 BME688 的温度、湿度、气压和气体数据，适合室内环境监测。",
+    "features": [
+      "温湿度",
+      "气压",
+      "I²C",
+      "气体检测"
+    ],
+    "size": "normal",
+    "image": "/products/U169.webp"
+  },
+  {
+    "sku": "K130-V11",
+    "name": "M5Dial v1.1",
+    "summary": "用圆形触摸屏显示数值，转动编码器调整设置，适合制作桌面仪表和家居控制面板。",
+    "features": [
+      "旋转编码器",
+      "触摸屏",
+      "RFID",
+      "ESP32-S3"
+    ],
+    "size": "normal",
+    "image": "/products/K130-V11.webp"
+  },
+  {
+    "sku": "S007-V033",
+    "name": "Stamp-S3A",
+    "summary": "带有板载天线的微型 ESP32-S3 主控模块，引出 23 个 GPIO，便于集成到自制电路板。",
+    "features": [
+      "ESP32-S3",
+      "GPIO",
+      "Wi-Fi",
+      "RGB LED"
+    ],
+    "size": "normal",
+    "image": "/products/S007-V033.webp"
+  },
+  {
+    "sku": "K151",
+    "name": "StackChan",
+    "summary": "基于 CoreS3 的桌面机器人，利用双舵机转头，并通过屏幕、摄像头和麦克风与人互动。",
+    "features": [
+      "ESP32-S3",
+      "摄像头",
+      "双舵机",
+      "麦克风",
+      "触摸屏"
+    ],
+    "size": "normal",
+    "image": "/products/K151.webp"
+  },
+  {
+    "sku": "U174-B",
+    "name": "Unit CamS3 5MP",
+    "summary": "通过 Wi-Fi 传输 500 万像素图像，也可将拍摄内容保存到本地 microSD 卡。",
+    "features": [
+      "摄像头",
+      "Wi-Fi",
+      "microSD",
+      "ESP32-S3",
+      "麦克风"
+    ],
+    "size": "normal",
+    "image": "/products/U174-B.webp"
+  },
+  {
+    "sku": "C151",
+    "name": "PaperColor",
+    "summary": "配备 4 英寸彩色电子纸和温湿度传感器，可用于低功耗信息展示。",
+    "features": [
+      "电子纸",
+      "温湿度",
+      "ESP32-S3",
+      "Wi-Fi",
+      "microSD"
+    ],
+    "size": "normal",
+    "image": "/products/C151.webp"
+  },
+  {
+    "sku": "M149",
+    "name": "LoRa Module 13.2",
+    "summary": "带外接天线接口的可堆叠 LoRa 模块，通过 SPI 与主控交换远距离通信数据。",
+    "features": [
+      "LoRa",
+      "SPI",
+      "SX1262"
+    ],
+    "size": "normal",
+    "image": "/products/M149.webp"
+  },
+  {
+    "sku": "A150",
+    "name": "Grove Y Cable",
+    "summary": "将一个四针 Grove 接口分为两路，适合需要同时接入两个模块的原型项目。",
+    "features": [
+      "Grove",
+      "一分二",
+      "20 cm"
+    ],
+    "size": "normal",
+    "image": "/products/A150.webp"
+  },
+  {
+    "sku": "K010-V13",
+    "name": "Core2 v1.3",
+    "summary": "集成触摸屏、振动反馈和六轴传感器的 ESP32 主控，用于触控交互和运动感知。",
+    "features": [
+      "ESP32",
+      "触摸屏",
+      "六轴 IMU",
+      "Wi-Fi",
+      "microSD"
+    ],
+    "size": "normal",
+    "image": "/products/K010-V13.webp"
+  },
+  {
+    "sku": "K138-V11",
+    "name": "StampFly v1.1",
+    "summary": "开源四旋翼开发套件，集成惯性、气压和测距传感器，可用于学习姿态与飞行控制。",
+    "features": [
+      "ESP32-S3",
+      "六轴 IMU",
+      "气压",
+      "测距"
+    ],
+    "size": "normal",
+    "image": "/products/K138-V11.webp"
+  },
+  {
+    "sku": "U234",
+    "name": "Chain ENV",
+    "summary": "在 Chain 总线上采集温度、湿度和气压，可与同系列节点串联部署。",
+    "features": [
+      "温湿度",
+      "气压",
+      "UART",
+      "RGB LED"
+    ],
+    "size": "normal",
+    "image": "/products/U234.webp"
+  },
+  {
+    "sku": "K129-V11",
+    "name": "Capsule v1.1",
+    "summary": "可充电的口袋型传感器套件，内置惯性传感器和麦克风，支持运动和声音采集。",
+    "features": [
+      "ESP32-S3",
+      "六轴 IMU",
+      "麦克风",
+      "红外发射"
+    ],
+    "size": "normal",
+    "image": "/products/K129-V11.webp"
+  }
+]
