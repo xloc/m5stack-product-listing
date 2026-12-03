@@ -42,19 +42,23 @@ const sections = computed(() =>
     <template v-if="product">
       <div class="grid gap-7 lg:grid-cols-[minmax(300px,0.95fr)_1.05fr] lg:gap-12">
         <figure
-          class="relative grid min-h-60 place-items-center overflow-hidden rounded-2xl border border-line bg-[#f2f3ef] p-8 sm:aspect-[5/4] sm:p-12"
+          class="relative isolate aspect-[5/4] min-h-60 w-full min-w-0 self-start overflow-hidden rounded-2xl border border-line bg-[#f2f3ef]"
         >
           <ProductImageLabels :product="product" class="sm:px-4 sm:pt-4" />
-          <img
-            v-if="!failed"
-            :class="!product.thumbnail && 'mix-blend-multiply'"
-            :style="{ clipPath: imageClipPath(product) }"
-            :src="imageUrl(product, 1000)"
-            :alt="product.name"
-            @error="failed = true"
-            class="h-auto max-h-[min(100%,420px)] w-auto max-w-full"
-          />
-          <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
+          <div
+            class="absolute inset-x-5 top-10 bottom-5 grid place-items-center sm:inset-x-9 sm:top-12 sm:bottom-9"
+          >
+            <img
+              v-if="!failed"
+              :class="!product.thumbnail && 'mix-blend-multiply'"
+              :style="{ clipPath: imageClipPath(product) }"
+              :src="imageUrl(product, 1000)"
+              :alt="product.name"
+              @error="failed = true"
+              class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full object-contain"
+            />
+            <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
+          </div>
         </figure>
         <section class="self-center">
           <div
