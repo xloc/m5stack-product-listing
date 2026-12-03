@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { IconCpu, IconMaximize, IconPhotoOff } from "@tabler/icons-vue";
+import { IconCpu, IconPhotoOff } from "@tabler/icons-vue";
 import {
   cardFeatures,
   categoryLabel,
@@ -104,21 +104,13 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
             : 'px-3 py-2.5'
       "
     >
-      <div class="flex items-center gap-2">
-        <h3
-          :title="product.name"
-          class="min-w-0 flex-1 truncate font-semibold leading-tight tracking-tight"
-          :class="compact ? 'text-xs' : large ? 'text-xl sm:text-3xl' : 'text-[15px] sm:text-base'"
-        >
-          {{ product.name }}
-        </h3>
-        <span
-          v-if="large"
-          class="grid size-7 shrink-0 place-items-center rounded-full border border-line text-muted group-hover:border-accent group-hover:text-accent"
-          aria-hidden="true"
-          ><IconMaximize :size="15"
-        /></span>
-      </div>
+      <h3
+        :title="product.name"
+        class="truncate font-semibold leading-tight tracking-tight"
+        :class="compact ? 'text-xs' : large ? 'text-xl sm:text-3xl' : 'text-[15px] sm:text-base'"
+      >
+        {{ product.name }}
+      </h3>
       <ProductFeatures v-if="!compact && chips.length" :features="chips" :selected="selected" />
     </div>
   </a>
