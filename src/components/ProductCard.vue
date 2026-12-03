@@ -1,7 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { IconCpu, IconMaximize, IconPhotoOff } from "@tabler/icons-vue";
-import { cardFeatures, categoryLabel, imageUrl, type Group, type Product } from "../catalog";
+import {
+  cardFeatures,
+  categoryLabel,
+  imageClipPath,
+  imageUrl,
+  type Group,
+  type Product,
+} from "../catalog";
 
 const props = defineProps<{
   product: Product;
@@ -63,17 +70,18 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         >
       </div>
       <div
-        class="flex min-h-0 flex-1 items-center justify-center p-2"
-        :class="!compact && (large ? 'pt-10 sm:p-6 sm:pt-12' : 'pt-8')"
+        class="absolute inset-x-1.5 bottom-1.5 grid place-items-center"
+        :class="compact ? 'top-1.5' : large ? 'top-9 sm:inset-x-4 sm:top-11 sm:bottom-3' : 'top-7'"
       >
         <img
           v-if="!failed"
           :class="!product.thumbnail && 'mix-blend-multiply'"
+          :style="{ clipPath: imageClipPath(product) }"
           :src="imageUrl(product, large ? 800 : 480)"
           alt=""
           :loading="eager ? 'eager' : 'lazy'"
           decoding="async"
-          class="h-full w-full object-contain transition-transform duration-300 motion-safe:group-hover:scale-[1.035]"
+          class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full transition-transform duration-300 motion-safe:group-hover:scale-[1.035]"
           @error="failed = true"
         />
         <IconPhotoOff v-else :size="30" class="text-[#8b9389]" aria-label="图片暂不可用" />

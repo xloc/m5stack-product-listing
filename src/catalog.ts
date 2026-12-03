@@ -26,6 +26,9 @@ export interface Product {
   size?: "large" | "wide" | "normal";
   eol?: boolean;
   thumbnail?: string;
+  displayImage?: string;
+  imageCrop?: [left: number, top: number, width: number, height: number];
+  imageClip?: [left: number, bottom: number];
 }
 
 export const groupLabels = {
@@ -152,7 +155,21 @@ export function cardFeatures(product: Product, group: Group, selected: string[])
 
 export function imageUrl(product: Product, width = 480) {
   if (product.thumbnail) return product.thumbnail;
-  const url = new URL(product.image);
+  const url = new URL(product.displayImage ?? product.image);
+  if (product.imageCrop) {
+    const [left, top, cropWidth, cropHeight] = product.imageCrop;
+    url.searchParams.set("crop", "region");
+    url.searchParams.set("crop_left", String(left));
+    url.searchParams.set("crop_top", String(top));
+    url.searchParams.set("crop_width", String(cropWidth));
+    url.searchParams.set("crop_height", String(cropHeight));
+  }
   url.searchParams.set("width", String(width));
   return url.href;
+}
+
+export function imageClipPath(product: Product) {
+  if (product.thumbnail || !product.imageClip) return;
+  const [left, bottom] = product.imageClip.map((value) => value + "%");
+  return `polygon(0 0, ${left} 0, ${left} ${bottom}, 100% ${bottom}, 100% 100%, 0 100%)`;
 }

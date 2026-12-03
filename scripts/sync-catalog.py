@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh the local shelf from the public M5Stack store and documentation index."""
+import argparse
 import json
 import re
 import tempfile
@@ -19,13 +20,16 @@ PAGE_SIZE = 250
 STORE_SUMMARIES_ZH = json.loads(Path(__file__).with_name("summary-zh.json").read_text(encoding="utf-8"))
 
 
-def fetch(url, resolve=False):
+def fetch(url, resolve=False, binary=False):
     request = Request(quote(url, safe=":/%?=&"), method="HEAD" if resolve else "GET",
                       headers={"User-Agent": "M5ProductShelf/1.0"})
     for attempt in range(3):
         try:
             with urlopen(request, timeout=30) as response:
-                return response.geturl() if resolve else response.read().decode("utf-8")
+                if resolve:
+                    return response.geturl()
+                data = response.read()
+                return data if binary else data.decode("utf-8")
         except (OSError, URLError) as error:
             if isinstance(error, HTTPError) and error.code not in (429, 500, 502, 503, 504):
                 raise
@@ -296,26 +300,75 @@ def with_chinese_docs(record):
     return record
 
 
-def download_catalog():
-    docs = read_docs(fetch(DOCS + "/zh_CN/products"))
-    records = {}
+def shop_products():
     page = 1
+    seen = set()
     while True:
         products = json.loads(fetch(f"{SHOP}/products.json?limit={PAGE_SIZE}&page={page}"))["products"]
         if not isinstance(products, list):
             raise ValueError(f"Unexpected product feed for page {page}")
         for product in products:
-            record = convert(product, docs)
-            if record["id"] in records:
-                raise ValueError("Store pages overlap; rerun the sync: " + record["id"])
-            records[record["id"]] = record
+            handle = product["handle"]
+            if handle in seen:
+                raise ValueError("Store pages overlap; rerun the sync: " + handle)
+            seen.add(handle)
+            yield product
         if len(products) < PAGE_SIZE:
             break
         page += 1
-    if not records:
+    if not seen:
         raise ValueError("The shop returned an empty catalog.")
+
+
+IMAGE_FIELDS = ("imageCrop", "imageClip", "displayImage")
+
+
+def download_catalog():
+    previous = {p["id"]: p for p in json.loads(DESTINATION.read_text(encoding="utf-8"))} if DESTINATION.exists() else {}
+    docs = read_docs(fetch(DOCS + "/zh_CN/products"))
+    records = []
+    for product in shop_products():
+        record = convert(product, docs)
+        old = previous.get(record["id"], {})
+        if old.get("image") == record["image"]:
+            record.update({field: old[field] for field in IMAGE_FIELDS if field in old})
+        records.append(record)
     with ThreadPoolExecutor(max_workers=6) as workers:
-        return list(workers.map(with_chinese_docs, records.values()))
+        return list(workers.map(with_chinese_docs, records))
+
+
+def crop_catalog_images():
+    from cover_crops import crop_fields, thumbnail_url
+
+    records = json.loads(DESTINATION.read_text(encoding="utf-8"))
+    store = {product["handle"]: product["images"] for product in shop_products()}
+    featured = json.loads(DESTINATION.with_name("featured.json").read_text(encoding="utf-8"))
+    local_covers = {item["sku"] for item in featured}
+    overrides = json.loads(Path(__file__).with_name("cover-overrides.json").read_text(encoding="utf-8"))
+
+    def refresh(record):
+        images = store.get(record["id"])
+        if record["sku"] in local_covers or not images or images[0]["src"] != record["image"]:
+            return record
+        override = overrides.get(record["id"], {})
+        if override.get("source") != record["image"]:
+            override = {}
+        image = images[0]
+        if "alternate" in override:
+            alternative = next((item for item in images if item["src"] == override["alternate"]), None)
+            if alternative is None:
+                override = {}
+            else:
+                image = alternative
+        source = image["src"]
+        if urlsplit(source).hostname != "cdn.shopify.com":
+            raise ValueError("Unexpected product image host: " + source)
+        data = fetch(thumbnail_url(source), binary=True)
+        fields = crop_fields(source, (image["width"], image["height"]), data, override)
+        return {**{key: value for key, value in record.items() if key not in IMAGE_FIELDS}, **fields}
+
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        return list(workers.map(refresh, records))
 
 
 def save(records):
@@ -337,6 +390,12 @@ def save(records):
 
 
 if __name__ == "__main__":
-    catalog = download_catalog()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--crop-images", action="store_true", help="Refresh photo crop metadata for the current snapshot (requires Pillow).")
+    args = parser.parse_args()
+    catalog = crop_catalog_images() if args.crop_images else download_catalog()
     save(catalog)
-    print(f"{len(catalog)} products: {dict(Counter(p['category'] for p in catalog))}")
+    if args.crop_images:
+        print(f"{sum('imageCrop' in product for product in catalog)} photos with display crops.")
+    else:
+        print(f"{len(catalog)} products: {dict(Counter(p['category'] for p in catalog))}")

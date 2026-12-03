@@ -25,4 +25,6 @@ pnpm preview
 
 目录收录同步时 M5Stack 官方商店公开返回的商品，也保留停产条目。一个商品可对应多个销售规格，搜索支持关联的型号。产品分类、功能标签和卡片占格由商店记录、官方文档及精选型号资料整理得出。[M5Stack 商店](https://shop.m5stack.com/collections/all) · [官方产品文档](https://docs.m5stack.com/zh_CN/products)
 
-在可访问官方商店与文档的网络环境中运行 `pnpm catalog:sync`，即可用 Python 3 更新 `src/data/catalog.json`。更新脚本先生成完整快照，再替换旧文件。首屏精选产品的中文介绍与展示顺序在 `src/data/featured.json` 中维护，本地实物图位于 `public/products/`。其他产品图片从官方商店 CDN 加载。
+在可访问官方商店与文档的网络环境中运行 `pnpm catalog:sync`，即可用 Python 3 更新 `src/data/catalog.json`。更新脚本先生成完整快照，再替换旧文件。首屏精选产品的中文介绍与展示顺序在 `src/data/featured.json` 中维护，本地实物图位于 `public/products/`。其他产品图片从官方商店 CDN 加载，并按照片分别裁切以突出产品。
+
+更新目录后可用 `pnpm catalog:crop` 刷新裁切数据。此命令需要可访问官方商店和 CDN 的网络环境，以及已安装 Pillow 的 Python 3。

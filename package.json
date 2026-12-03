@@ -10,7 +10,8 @@
     "preview": "vp preview",
     "test": "vp test run",
     "typecheck": "vue-tsc --noEmit",
-    "catalog:sync": "python3 scripts/sync-catalog.py"
+    "catalog:sync": "python3 scripts/sync-catalog.py",
+    "catalog:crop": "python3 scripts/sync-catalog.py --crop-images"
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.46.0",

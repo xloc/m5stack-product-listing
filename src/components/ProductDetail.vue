@@ -6,6 +6,7 @@ import {
   featureGroup,
   groupLabels,
   groups,
+  imageClipPath,
   imageUrl,
   type Product,
 } from "../catalog";
@@ -45,10 +46,11 @@ const sections = computed(() =>
           <img
             v-if="!failed"
             :class="!product.thumbnail && 'mix-blend-multiply'"
+            :style="{ clipPath: imageClipPath(product) }"
             :src="imageUrl(product, 1000)"
             :alt="product.name"
             @error="failed = true"
-            class="max-h-[420px] min-h-0 w-full object-contain"
+            class="h-auto max-h-[min(100%,420px)] w-auto max-w-full"
           />
           <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
         </figure>

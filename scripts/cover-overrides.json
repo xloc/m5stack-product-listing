@@ -1,0 +1,109 @@
+{
+  "add-on-display-in-for-poe-p4-lt6911d": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Chain_Add-on_Display_In_for_PoE-P4_1.webp?v=1786000383",
+    "mode": "corner"
+  },
+  "base15-proto-industrial-board-module-v1-1": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_6facf789-ce7b-41cd-9ce4-a5f2a36caee2.jpg?v=1667550634",
+    "mode": "corner"
+  },
+  "m5stamp-c3u-5pcs": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_3ce8add2-47c0-4617-af56-6d33147d81a2.jpg?v=1642072022",
+    "mode": "corner"
+  },
+  "m5stamp-pico-diy-kit": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_6d6b400b-fee9-4fc4-8ffe-15745d6d0a6f.jpg?v=1629073517",
+    "mode": "corner"
+  },
+  "esp32-downloader-kit": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_73ddb29a-fe34-47d1-ba29-07c9d7045194.jpg?v=1626654361",
+    "mode": "corner"
+  },
+  "bala-c-esp32-development-mini-self-balancing-car": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_32551c59-c5e2-4213-a850-2fa988c673b5.jpg?v=1590970987",
+    "mode": "corner"
+  },
+  "m5-bit-iot-classroom-development-board": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/M5BIT.jpg?v=1590995270",
+    "mode": "corner"
+  },
+  "m5stack-trace-board-for-lidar-bot": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/TRACE.jpg?v=1566377256",
+    "mode": "corner"
+  },
+  "commu-module": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/COMMU.jpg?v=1566377183",
+    "mode": "corner"
+  },
+  "earth-sensor-unit": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_b9b80ab1-59cc-4e30-9f60-757c7f77187a.jpg?v=1598833598",
+    "mode": "corner"
+  },
+  "esp-32-camera-psram": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/20190828194452.jpg?v=1567311442",
+    "mode": "corner"
+  },
+  "battery-module": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/BATTERY.jpg?v=1600150742",
+    "mode": "corner"
+  },
+  "experimental-proto-board-set": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_656bc075-8eaf-4eb3-83b4-63cdd3080666.jpg?v=1566377193",
+    "mode": "corner"
+  },
+  "m5go-iot-starter-kit-stem-education": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/M5GO_19f435e5-ff76-4df5-86ce-c28a6420be98.jpg?v=1585820395",
+    "mode": "corner"
+  },
+  "grove2dupont-conversion-cable-20cm-5pairs": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_a12cb37d-7bf3-4336-8bcf-276172f8087b.jpg?v=1656673175",
+    "box": [
+      30,
+      85,
+      289,
+      282
+    ]
+  },
+  "m5paper-esp32-development-kit-v1-1-960x540-4-7-eink-display-235-ppi": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/1_195526f7-a8e1-48c6-b2c5-62a569f8a840.webp?v=1684305775",
+    "box": [
+      33,
+      80,
+      302,
+      298
+    ]
+  },
+  "m5stickt2-esp32-thermal-camera-development-kit-lepton-3-0": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_a98bbed0-f5ed-4c0c-9faa-d24343cce2e3.jpg?v=1624839951",
+    "box": [
+      40,
+      87,
+      292,
+      284
+    ]
+  },
+  "digital-rgb-led-weatherproof-strip-sk6812": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_babe6b5b-369d-4767-8121-d37beb3fa261.jpg?v=1609724151",
+    "alternate": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/7_c8227562-12c0-456d-b78b-c7e78f972c9d.jpg?v=1753763307",
+    "box": [
+      20,
+      72,
+      305,
+      300
+    ]
+  },
+  "bala2-esp32-self-balancing-robot-kit": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/1_a1b69fde-0aca-4df3-a4b9-24fbcd2af4cd.jpg?v=1600043397",
+    "box": [
+      48,
+      67,
+      294,
+      299
+    ]
+  },
+  "1515-cutting-aluminum-profile-100-200-500-1000mm-used-in-assembling-device": {
+    "source": "https://cdn.shopify.com/s/files/1/0056/7689/2250/products/20190524141944.jpg?v=1592180660",
+    "alternate": "https://cdn.shopify.com/s/files/1/0056/7689/2250/files/Aluminium-Extrusions_01.webp?v=1773385367",
+    "mode": "plain"
+  }
+}

@@ -116,6 +116,29 @@ describe("产品货架", () => {
     expect(gesture("touchmove", [130]).defaultPrevented).toBe(false);
   });
 
+  it("renders tightly cropped shop photos on cards and details and uses the local AtomS3R photo", async () => {
+    await mount();
+    const atom = catalog.products.find((product) => product.sku === "C126")!;
+    expect(element<HTMLImageElement>(`[data-product="${atom.id}"] img`).getAttribute("src")).toBe(
+      "/products/C126.webp",
+    );
+
+    const chain = catalog.products.find((product) => product.sku === "U236")!;
+    const card = element<HTMLAnchorElement>(`[data-product="${chain.id}"]`);
+    const cardPhoto = new URL(card.querySelector("img")!.src);
+    expect(cardPhoto.searchParams.get("crop")).toBe("region");
+    expect(cardPhoto.searchParams.get("width")).toBe("480");
+    expect(cardPhoto.searchParams.get("v")).toBe(new URL(chain.image).searchParams.get("v"));
+
+    card.click();
+    await nextTick();
+    const detailPhoto = new URL(element<HTMLImageElement>("#details figure img").src);
+    expect(detailPhoto.searchParams.get("width")).toBe("1000");
+    expect(detailPhoto.searchParams.get("crop_width")).toBe(
+      cardPhoto.searchParams.get("crop_width"),
+    );
+  });
+
   it("opens shareable detail links and handles unknown product IDs", async () => {
     await mount("/#/product/not-a-real-model");
     expect(element("#details h1").textContent).toBe("找不到这个产品");
