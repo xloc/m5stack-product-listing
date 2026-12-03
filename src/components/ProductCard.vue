@@ -9,6 +9,7 @@ import {
   type Group,
   type Product,
 } from "../catalog";
+import ProductFeatures from "./ProductFeatures.vue";
 
 const props = defineProps<{
   product: Product;
@@ -24,7 +25,6 @@ const large = computed(
 );
 const wide = computed(() => props.product.size === "wide" && props.columns > 2 && !props.compact);
 const chips = computed(() => cardFeatures(props.product, props.group, props.selected));
-const count = computed(() => (large.value || wide.value ? 3 : 2));
 const label = computed(() => categoryLabel(props.product.category));
 const emit = defineEmits<{ open: [Product, MouseEvent] }>();
 </script>
@@ -111,25 +111,7 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
           ><IconMaximize :size="15"
         /></span>
       </div>
-      <div
-        v-if="!compact && chips.length"
-        class="mt-2 flex max-h-[46px] flex-wrap items-center gap-1 overflow-hidden"
-      >
-        <span
-          v-for="feature in chips.slice(0, count)"
-          :key="feature"
-          class="max-w-full truncate rounded-[4px] border px-1.5 py-0.5 text-[11px] leading-[15px]"
-          :class="
-            selected.includes(feature)
-              ? 'border-[#ebbc9d] bg-accent-soft text-accent'
-              : 'border-[#e5e7e1] bg-[#f5f6f2] text-[#525a53]'
-          "
-          >{{ feature }}</span
-        >
-        <span v-if="chips.length > count" class="font-mono text-[11px] leading-4 text-muted"
-          >+{{ chips.length - count }}</span
-        >
-      </div>
+      <ProductFeatures v-if="!compact && chips.length" :features="chips" :selected="selected" />
     </div>
   </a>
 </template>

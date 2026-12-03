@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import { nextTick, createApp, type App as VueApp } from "vue";
 import App from "../src/App.vue";
+import ProductFeatures from "../src/components/ProductFeatures.vue";
 import { createCatalog, type Product } from "../src/catalog";
 import snapshot from "../src/data/catalog.json";
 
@@ -33,6 +34,49 @@ afterEach(() => {
 });
 
 describe("产品货架", () => {
+  it("fills two rows of feature labels and reserves space for the hidden count when resized", async () => {
+    const features = ["触摸屏", "Wi-Fi", "蓝牙", "摄像头", "RTC", "USB-C", "Grove", "microSD"];
+    let width = 130;
+    let resize: (() => void) | undefined;
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        if (this.hasAttribute("data-feature")) return new DOMRect(0, 0, 40, 21);
+        if (this.tagName === "SPAN") return new DOMRect(0, 0, 6, 16);
+        return new DOMRect(0, 0, width, 46);
+      },
+    );
+    vi.spyOn(globalThis, "ResizeObserver").mockImplementation(function (
+      callback: ResizeObserverCallback,
+    ) {
+      const observer = { observe() {}, disconnect() {}, unobserve() {} };
+      resize = () => callback([], observer);
+      return observer;
+    });
+    document.body.innerHTML = '<div id="mount"></div>';
+    app = createApp(ProductFeatures, { features, selected: ["触摸屏"] });
+    app.mount("#mount");
+    const visibleFeatures = () =>
+      Array.from(document.querySelectorAll('[data-feature][aria-hidden="false"]')).map(
+        (label) => label.textContent,
+      );
+
+    await nextTick();
+    expect(visibleFeatures()).toEqual(features.slice(0, 5));
+    expect(element('[aria-label="另有 3 个功能标签"]').textContent).toBe("+3");
+
+    width = 90;
+    resize!();
+    await nextTick();
+    expect(visibleFeatures()).toEqual(features.slice(0, 3));
+    expect(element('[aria-label="另有 5 个功能标签"]').textContent).toBe("+5");
+
+    width = 420;
+    resize!();
+    await nextTick();
+    expect(visibleFeatures()).toEqual(features);
+    expect(document.querySelector('[aria-label^="另有"]')).toBeNull();
+  });
+
   it("keeps every source product addressable, including archived products", () => {
     expect(catalog.byId.size).toBe(snapshot.length);
     expect(
