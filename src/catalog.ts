@@ -1,0 +1,158 @@
+import featured from "./data/featured.json";
+
+export const categories = [
+  { id: "all", label: "全部产品" },
+  { id: "boards", label: "开发板" },
+  { id: "units", label: "功能单元" },
+  { id: "modules", label: "扩展模块" },
+  { id: "kits", label: "套件" },
+  { id: "accessories", label: "配件" },
+] as const;
+
+export type Category = (typeof categories)[number]["id"];
+export type ProductCategory = Exclude<Category, "all">;
+export interface Product {
+  id: string;
+  sku: string;
+  name: string;
+  category: ProductCategory;
+  image: string;
+  features: string[];
+  summary: string;
+  specs: [string, string][];
+  docs?: string;
+  url: string;
+  keywords?: string;
+  size?: "large" | "wide" | "normal";
+  eol?: boolean;
+  thumbnail?: string;
+}
+
+export const groupLabels = {
+  featured: "精选功能",
+  connection: "连接与接口",
+  interaction: "显示与交互",
+  sensor: "传感器",
+  compute: "主控与存储",
+  other: "其他功能",
+} as const;
+export type Group = keyof typeof groupLabels;
+export type FeatureGroup = Exclude<Group, "featured">;
+export const groups = Object.keys(groupLabels) as Group[];
+
+export function featureGroup(feature: string): FeatureGroup {
+  if (
+    /Wi-?Fi|蓝牙|以太网|LoRa|Zigbee|Thread|RS-?\d|\bCAN\b|I[²2][CS]|ADC|DAC|SPI|UART|USB|Grove|HDMI|NFC|GPS|GNSS|LTE|NB-IoT|PoE|GPIO|红外|接口|通信|MQTT|UWB|RFID/i.test(
+      feature,
+    )
+  )
+    return "connection";
+  if (
+    /屏|LCD|OLED|TFT|E-?Ink|键盘|按键|旋钮|LED|麦克风|扬声器|摄像|触摸|显示|电子纸|摇杆|蜂鸣器|按钮|编码器/i.test(
+      feature,
+    )
+  )
+    return "interaction";
+  if (
+    /温度|湿度|温湿度|气压|运动|惯性|磁力|光照|距离|空气|电流|电压检测|指纹|IMU|传感器|测距|六轴|九轴|加速度|陀螺|称重|心率|雷达|二氧化碳|气体检测|CO₂/i.test(
+      feature,
+    )
+  )
+    return "sensor";
+  if (/FPGA|ESP32|STM32|RP20|RP23|microSD|TF 卡|RTC|PSRAM|Flash|处理器|存储|主控/i.test(feature))
+    return "compute";
+  return "other";
+}
+
+const curated = new Map(featured.map((item, order) => [item.sku, { ...item, order }]));
+const rank = (p: Product) => curated.get(p.sku)?.order ?? Number.MAX_SAFE_INTEGER;
+export const categoryLabel = (id: Category) => categories.find((c) => c.id === id)?.label ?? id;
+
+export function normalize(text: string) {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s\p{Pd}_]+/gu, "");
+}
+
+function defaultSize(product: Product): Product["size"] {
+  const dimension = product.specs.find(([key]) =>
+    /^(产品尺寸|外形尺寸|product size|dimensions)$/i.test(key),
+  )?.[1];
+  const match = dimension?.match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?).*?mm/i);
+  if (!match || product.category === "accessories") return "normal";
+  const long = Math.max(Number(match[1]), Number(match[2]));
+  const short = Math.min(Number(match[1]), Number(match[2]));
+  if (product.category === "kits" && short >= 72 && long >= 100) return "large";
+  return long >= 84 && long / short >= 1.5 ? "wide" : "normal";
+}
+
+export function createCatalog(raw: Product[]) {
+  const products: Product[] = raw
+    .map((product) => {
+      const cover = curated.get(product.sku);
+      if (!cover) return { ...product, size: defaultSize(product) };
+      return {
+        ...product,
+        name: cover.name,
+        summary: cover.summary,
+        keywords: [product.name, product.keywords ?? ""].join(" "),
+        features: [...new Set([...cover.features, ...product.features])],
+        thumbnail: cover.image,
+        size: cover.size as Product["size"],
+      };
+    })
+    .sort((a, b) => rank(a) - rank(b) || Number(!!a.eol) - Number(!!b.eol));
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const allFeatures = new Set(products.flatMap((p) => p.features));
+  const categoryCounts = Object.fromEntries(
+    categories.map(({ id }) => [
+      id,
+      id === "all" ? products.length : products.filter((p) => p.category === id).length,
+    ]),
+  ) as Record<Category, number>;
+  const searchIndex = new Map(
+    products.map((p) => [
+      p.id,
+      normalize(
+        [
+          p.name,
+          p.sku,
+          p.keywords,
+          p.summary,
+          p.category,
+          categoryLabel(p.category),
+          ...p.features,
+        ].join(" "),
+      ),
+    ]),
+  );
+
+  function matchingProducts(query: string, category: Category, selected: string[] = []) {
+    const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+    return products.filter(
+      (p) =>
+        (category === "all" || p.category === category) &&
+        selected.every((f) => p.features.includes(f)) &&
+        terms.every((t) => searchIndex.get(p.id)!.includes(t)),
+    );
+  }
+  return { products, byId, allFeatures, categoryCounts, matchingProducts };
+}
+
+export type Catalog = ReturnType<typeof createCatalog>;
+
+export function cardFeatures(product: Product, group: Group, selected: string[]) {
+  const matches = selected.filter((f) => product.features.includes(f));
+  const relevant = product.features.filter(
+    (f) => group === "featured" || featureGroup(f) === group,
+  );
+  return [...new Set([...matches, ...relevant])];
+}
+
+export function imageUrl(product: Product, width = 480) {
+  if (product.thumbnail) return product.thumbnail;
+  const url = new URL(product.image);
+  url.searchParams.set("width", String(width));
+  return url.href;
+}

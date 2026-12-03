@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f8f9f7;
+  --color-ink: #202520;
+  --color-muted: #626962;
+  --color-line: #dce0d9;
+  --color-accent: #ce441a;
+  --color-accent-soft: #fff0e7;
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "m5stack-product-shelf",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vue-tsc --noEmit && vp build",
+    "preview": "vp preview",
+    "test": "vp test run",
+    "typecheck": "vue-tsc --noEmit",
+    "catalog:sync": "python3 scripts/sync-catalog.py"
+  },
+  "dependencies": {
+    "@tabler/icons-vue": "^3.46.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "happy-dom": "^20.0.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9.3",
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.3.0",
+    "vite-plus": "0.3.0",
+    "vue-tsc": "^3.0.0"
+  }
+}
