@@ -23,9 +23,6 @@ const props = defineProps<{
   eager: boolean;
 }>();
 const failed = ref(false);
-const large = computed(
-  () => props.product.size === "large" && props.columns >= 3 && !props.compact,
-);
 const wide = computed(() => props.product.size === "wide" && props.columns > 2 && !props.compact);
 const chips = computed(() => cardFeatures(props.product, props.group, props.selected));
 const label = computed(() => categoryLabel(props.product.category));
@@ -43,29 +40,20 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         .join('，')
     "
     @click="emit('open', product, $event)"
-    class="group relative isolate flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border bg-white text-left transition-[border-color,box-shadow] hover:border-[#bfb5a6] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    :class="[
-      large || wide ? 'col-span-2' : '',
-      large ? 'row-span-2' : '',
-      large ? 'border-[#d3d7ce]' : 'border-line',
-    ]"
+    class="group relative isolate flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-white text-left transition-[border-color,box-shadow] hover:border-[#bfb5a6] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    :class="wide && 'col-span-2'"
   >
     <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#f2f3ef]">
-      <div
-        v-if="large"
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 bg-[radial-gradient(#c5ccbf_0.8px,transparent_0.8px)] bg-size-[12px_12px]"
-      />
-      <ProductImageLabels v-if="!compact" :product="product" :class="large && 'sm:px-4 sm:pt-4'" />
+      <ProductImageLabels v-if="!compact" :product="product" />
       <div
         class="absolute inset-x-1.5 bottom-1.5 grid place-items-center"
-        :class="compact ? 'top-1.5' : large ? 'top-9 sm:inset-x-4 sm:top-11 sm:bottom-3' : 'top-7'"
+        :class="compact ? 'top-1.5' : 'top-7'"
       >
         <img
           v-if="!failed"
-          :class="!product.thumbnail && !large && 'mix-blend-multiply'"
+          :class="!product.thumbnail && 'mix-blend-multiply'"
           :style="{ clipPath: imageClipPath(product) }"
-          :src="imageUrl(product, large ? 800 : 480)"
+          :src="imageUrl(product)"
           alt=""
           :loading="eager ? 'eager' : 'lazy'"
           decoding="async"
@@ -75,20 +63,11 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         <IconPhotoOff v-else :size="30" class="text-[#8b9389]" aria-label="图片暂不可用" />
       </div>
     </div>
-    <div
-      class="shrink-0"
-      :class="
-        compact
-          ? 'px-2 py-1.5'
-          : large
-            ? 'border-t border-black/5 px-4 py-3 sm:px-5 sm:py-4'
-            : 'px-3 py-2.5'
-      "
-    >
+    <div class="shrink-0" :class="compact ? 'px-2 py-1.5' : 'px-3 py-2.5'">
       <h3
         :title="product.name"
         class="truncate font-semibold leading-tight tracking-tight"
-        :class="compact ? 'text-xs' : large ? 'text-xl sm:text-3xl' : 'text-[15px] sm:text-base'"
+        :class="compact ? 'text-xs' : 'text-[15px] sm:text-base'"
       >
         {{ product.name }}
       </h3>

@@ -42,7 +42,7 @@ const sections = computed(() =>
     <template v-if="product">
       <div class="grid gap-7 lg:grid-cols-[minmax(300px,0.95fr)_1.05fr] lg:gap-12">
         <figure
-          class="relative grid min-h-60 place-items-center overflow-hidden rounded-2xl border border-line bg-[#eef0e9] bg-[radial-gradient(#c5ccbf_0.8px,transparent_0.8px)] bg-size-[14px_14px] p-8 sm:aspect-[5/4] sm:p-12"
+          class="relative grid min-h-60 place-items-center overflow-hidden rounded-2xl border border-line bg-[#f2f3ef] p-8 sm:aspect-[5/4] sm:p-12"
         >
           <ProductImageLabels :product="product" class="sm:px-4 sm:pt-4" />
           <img

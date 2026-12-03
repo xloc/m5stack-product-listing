@@ -46,7 +46,7 @@ export interface Product {
   docs?: string;
   url: string;
   keywords?: string;
-  size?: "large" | "wide" | "normal";
+  size?: "wide" | "normal";
   eol?: boolean;
   thumbnail?: string;
   displayImage?: string;
@@ -118,7 +118,6 @@ function defaultSize(product: Product): Product["size"] {
   if (!match || product.category === "accessories") return "normal";
   const long = Math.max(Number(match[1]), Number(match[2]));
   const short = Math.min(Number(match[1]), Number(match[2]));
-  if (product.category === "kits" && short >= 72 && long >= 100) return "large";
   return long >= 84 && long / short >= 1.5 ? "wide" : "normal";
 }
 
