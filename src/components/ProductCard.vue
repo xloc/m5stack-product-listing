@@ -50,16 +50,12 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
       large ? 'border-[#d3d7ce]' : 'border-line',
     ]"
   >
-    <div
-      class="relative flex min-h-0 flex-1 flex-col overflow-hidden"
-      :class="
-        large
-          ? 'bg-[#e9ede5] bg-[radial-gradient(#b9c2b4_0.8px,transparent_0.8px)] bg-size-[12px_12px]'
-          : wide
-            ? 'bg-[#eeefe9]'
-            : 'bg-[#f2f3ef]'
-      "
-    >
+    <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#f2f3ef]">
+      <div
+        v-if="large"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(#c5ccbf_0.8px,transparent_0.8px)] bg-size-[12px_12px]"
+      />
       <ProductImageLabels v-if="!compact" :product="product" :class="large && 'sm:px-4 sm:pt-4'" />
       <div
         class="absolute inset-x-1.5 bottom-1.5 grid place-items-center"
@@ -67,7 +63,7 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
       >
         <img
           v-if="!failed"
-          :class="!product.thumbnail && 'mix-blend-multiply'"
+          :class="!product.thumbnail && !large && 'mix-blend-multiply'"
           :style="{ clipPath: imageClipPath(product) }"
           :src="imageUrl(product, large ? 800 : 480)"
           alt=""
