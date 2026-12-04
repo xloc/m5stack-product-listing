@@ -60,7 +60,6 @@ const segmentRow =
   "flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-lg bg-neutral-100 [scrollbar-width:thin]";
 const segment =
   "flex min-h-8 cursor-pointer items-center whitespace-nowrap rounded-md px-2.5 py-1 text-sm leading-5 text-muted hover:brightness-95 peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-accent";
-const chipRow = "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]";
 function toggleFeature(feature: string) {
   features.value = features.value.includes(feature)
     ? features.value.filter((value) => value !== feature)
@@ -150,7 +149,7 @@ function reset() {
         <div class="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
           <fieldset v-for="group in groupOptions" :key="group.id" class="min-w-0">
             <legend class="mb-2 text-sm font-medium text-muted">{{ groupLabels[group.id] }}</legend>
-            <div :class="chipRow">
+            <div class="flex flex-wrap gap-1.5">
               <ShelfFilterChip
                 v-for="feature in group.features"
                 :key="feature"
