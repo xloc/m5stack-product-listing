@@ -340,16 +340,13 @@ onUnmounted(() => {
               :class="filter.tone"
               @click="filter.remove"
             >
+              {{ filter.label }}
               <span
-                class="pointer-fine:group-hover/filter-chip:opacity-0 pointer-fine:group-focus-visible/filter-chip:opacity-0"
-              >
-                {{ filter.label }}
-              </span>
-              <IconX
-                :size="12"
                 aria-hidden="true"
-                class="pointer-events-none opacity-50 group-focus-visible/filter-chip:opacity-100 pointer-fine:absolute pointer-fine:inset-0 pointer-fine:m-auto pointer-fine:size-3.5 pointer-fine:opacity-0 pointer-fine:group-hover/filter-chip:opacity-100"
-              />
+                class="pointer-events-none flex shrink-0 items-center justify-center opacity-50 group-focus-visible/filter-chip:opacity-100 pointer-fine:absolute pointer-fine:inset-y-0 pointer-fine:right-0 pointer-fine:rounded-r-full pointer-fine:bg-inherit pointer-fine:mask-[linear-gradient(to_right,transparent,black_0.5rem)] pointer-fine:px-2 pointer-fine:opacity-0 pointer-fine:group-hover/filter-chip:opacity-100"
+              >
+                <IconX :size="12" />
+              </span>
             </button>
           </div>
         </div>
