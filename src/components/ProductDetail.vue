@@ -18,6 +18,13 @@ const props = defineProps<{ product?: Product }>();
 const emit = defineEmits<{ back: [] }>();
 const failed = ref(false);
 const family = computed(() => (props.product ? productFamily(props.product) : "other"));
+const specifications = computed(() => {
+  const product = props.product;
+  if (!product) return [];
+  const rows = [["产品型号", product.sku]];
+  if (product.releaseDate) rows.push(["发布日期", product.releaseDate]);
+  return [...rows, ...product.specs];
+});
 const sections = computed(() =>
   groups
     .filter((g) => g !== "featured")
@@ -124,7 +131,7 @@ const sections = computed(() =>
           <h2 class="mb-4 text-xl font-semibold">产品规格</h2>
           <dl class="overflow-hidden rounded-lg border border-line bg-white">
             <div
-              v-for="([k, v], index) in [['产品型号', product.sku], ...product.specs]"
+              v-for="([k, v], index) in specifications"
               :key="index"
               class="grid grid-cols-[minmax(88px,35%)_1fr] text-sm leading-relaxed even:bg-[#f4f6f2]"
             >

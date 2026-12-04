@@ -3,16 +3,20 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { IconFilterOff } from "@tabler/icons-vue";
 import ProductCard from "./components/ProductCard.vue";
 import ProductDetail from "./components/ProductDetail.vue";
+import ShelfToolbar from "./components/ShelfToolbar.vue";
 import {
   categories,
   families,
   groups,
   productFamily,
+  sortProducts,
+  sorts,
   type Catalog,
   type Category,
   type Family,
   type Group,
   type Product,
+  type Sort,
 } from "./catalog";
 import { maxZoom, minZoom, useShelfZoom } from "./composables/useShelfZoom";
 
@@ -24,6 +28,7 @@ const category = ref<Category>(categories.find((c) => c.id === params.get("type"
 const family = ref<Family>(families.find((id) => id === params.get("family")) ?? "all");
 const selected = ref([...new Set(params.getAll("feature").filter((f) => allFeatures.has(f)))]);
 const group = ref<Group>(groups.find((g) => g === params.get("labels")) ?? "featured");
+const sort = ref<Sort>(sorts.find((id) => id === params.get("sort")) ?? "name");
 const initialZoom = Number(params.get("zoom") ?? 100);
 const zoom = ref(
   Number.isFinite(initialZoom) ? Math.max(minZoom, Math.min(maxZoom, initialZoom)) : 100,
@@ -43,13 +48,17 @@ const product = computed(() => {
   }
 });
 const typed = computed(() => matchingProducts(query.value, category.value));
+const availableFamilies = computed(() => new Set(typed.value.map(productFamily)));
 const candidates = computed(() =>
   family.value === "all"
     ? typed.value
     : typed.value.filter((product) => productFamily(product) === family.value),
 );
 const results = computed(() =>
-  candidates.value.filter((p) => selected.value.every((f) => p.features.includes(f))),
+  sortProducts(
+    candidates.value.filter((p) => selected.value.every((f) => p.features.includes(f))),
+    sort.value,
+  ),
 );
 const visible = computed(() => results.value.slice(0, limit.value));
 const { columns, compact, touchStart, touchMove, touchEnd, wheel } = useShelfZoom(grid, zoom);
@@ -70,18 +79,20 @@ function resetFilters() {
 function loadMore() {
   limit.value = Math.min(limit.value + pageSize, results.value.length);
 }
-watch([query, category, family, selected], () => {
+watch([query, category, family, selected, sort], () => {
   limit.value = pageSize;
+  if (!inDetails.value && scrollY > 0) window.scrollTo(0, 0);
 });
-watch([query, category, family, selected, group, zoom], () => {
+watch([query, category, family, selected, sort, group, zoom], () => {
   if (inDetails.value) return;
   const url = new URL(location.href);
-  for (const key of ["q", "type", "family", "feature", "labels", "zoom"])
+  for (const key of ["q", "type", "family", "feature", "sort", "labels", "zoom"])
     url.searchParams.delete(key);
   if (query.value.trim()) url.searchParams.set("q", query.value.trim());
   if (category.value !== "all") url.searchParams.set("type", category.value);
   if (family.value !== "all") url.searchParams.set("family", family.value);
   for (const f of selected.value) url.searchParams.append("feature", f);
+  if (sort.value !== "name") url.searchParams.set("sort", sort.value);
   if (group.value !== "featured") url.searchParams.set("labels", group.value);
   if (zoom.value !== 100) url.searchParams.set("zoom", String(zoom.value));
   history.replaceState(history.state, "", url);
@@ -157,6 +168,17 @@ onUnmounted(() => {
 
 <template>
   <main v-show="!inDetails" aria-label="M5Stack 产品货架" class="w-full">
+    <ShelfToolbar
+      v-if="!inDetails"
+      v-model:query="query"
+      v-model:sort="sort"
+      v-model:category="category"
+      v-model:family="family"
+      v-model:features="selected"
+      :available-families="availableFamilies"
+      :candidates="candidates"
+      :result-count="results.length"
+    />
     <div
       ref="grid"
       class="grid touch-pan-y"

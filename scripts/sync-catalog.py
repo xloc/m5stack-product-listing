@@ -6,6 +6,7 @@ import re
 import tempfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from html import unescape
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -41,6 +42,55 @@ def fetch(url, resolve=False, binary=False):
 def clean(markup):
     markup = re.sub(r"<(?:br\s*/?|/p|/li|/div)>", " ", markup, flags=re.I)
     return " ".join(unescape(re.sub(r"<[^>]+>", "", markup)).split())
+
+
+def read_release_dates(state):
+    """Read the public history's Nuxt data without running its JavaScript."""
+    packed = re.fullmatch(
+        r"window\.__NUXT__=\(function\(([\w,$]+)\)\{(.*)\}\((.*)\)\);",
+        state.strip(),
+        re.S,
+    )
+    if not packed:
+        raise ValueError("Unrecognized M5Stack release history data.")
+    names, body, arguments = packed.groups()
+    values = dict(zip(names.split(","), json.loads("[" + arguments + "]")))
+    token = r'("(?:[^"\\]|\\.)*"|[\w$]+)'
+    sku_field = re.compile(r",sku:" + token)
+    date_field = re.compile(r",release_date:" + token)
+
+    def decode(value):
+        return json.loads(value) if value.startswith('"') else values.get(value)
+
+    dates = {}
+    for row in re.findall(r"\{category:[^{}]+?\}", body):
+        sku = sku_field.search(row)
+        release = date_field.search(row)
+        if not sku or not release:
+            continue
+        raw_sku, raw_date = decode(sku[1]), decode(release[1])
+        if not isinstance(raw_sku, str) or not isinstance(raw_date, str):
+            continue
+        parts = re.fullmatch(r"(\d{4})-?(\d{2})-?(\d{2})", raw_date)
+        if not parts:
+            continue
+        try:
+            release_date = date(*map(int, parts.groups())).isoformat()
+        except ValueError:
+            continue
+        for code in re.findall(r"[A-Z][A-Z0-9]*(?:[-.][A-Z0-9]+)*", raw_sku.upper()):
+            dates.setdefault(code, set()).add(release_date)
+    if not dates:
+        raise ValueError("M5Stack release history contains no dated products.")
+    return {sku: next(iter(options)) for sku, options in dates.items() if len(options) == 1}
+
+
+def download_release_dates():
+    page = fetch(DOCS + "/zh_CN/history")
+    data = re.search(r'src="(/_nuxt/static/\d+/zh_CN/history/state\.js)"', page)
+    if not data:
+        raise ValueError("M5Stack release history has no state file.")
+    return read_release_dates(fetch(DOCS + data[1]))
 
 
 def read_docs(markup):
@@ -364,9 +414,13 @@ IMAGE_FIELDS = ("imageCrop", "imageClip", "displayImage")
 def download_catalog():
     previous = {p["id"]: p for p in json.loads(DESTINATION.read_text(encoding="utf-8"))} if DESTINATION.exists() else {}
     docs = read_docs(fetch(DOCS + "/zh_CN/products"))
+    release_dates = download_release_dates()
     records = []
     for product in shop_products():
         record = convert(product, docs)
+        release_date = release_dates.get(record["sku"].upper())
+        if release_date:
+            record["releaseDate"] = release_date
         old = previous.get(record["id"], {})
         if old.get("image") == record["image"]:
             record.update({field: old[field] for field in IMAGE_FIELDS if field in old})

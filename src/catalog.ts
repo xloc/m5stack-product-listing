@@ -33,12 +33,22 @@ export type Family = keyof typeof familyLabels;
 export type ProductFamily = Exclude<Family, "all">;
 export const families = Object.keys(familyLabels) as Family[];
 
+export const sortLabels = {
+  name: "产品名称",
+  sku: "产品型号",
+  family: "产品系列",
+  release: "发布日期",
+} as const;
+export type Sort = keyof typeof sortLabels;
+export const sorts = Object.keys(sortLabels) as Sort[];
+
 export interface Product {
   id: string;
   sku: string;
   name: string;
   category: ProductCategory;
   family?: ProductFamily;
+  releaseDate?: string;
   image: string;
   features: string[];
   summary: string;
@@ -97,10 +107,29 @@ export function featureGroup(feature: string): FeatureGroup {
   return "other";
 }
 
-const curated = new Map(featured.map((item, order) => [item.sku, { ...item, order }]));
-const rank = (p: Product) => curated.get(p.sku)?.order ?? Number.MAX_SAFE_INTEGER;
+const curated = new Map(featured.map((item) => [item.sku, item]));
 export const categoryLabel = (id: Category) => categories.find((c) => c.id === id)?.label ?? id;
 export const productFamily = (p: Product): ProductFamily => p.family ?? "other";
+
+const sortCollator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
+
+export function sortProducts(products: Product[], sort: Sort) {
+  if (sort === "release") {
+    return [...products].sort(
+      (a, b) =>
+        (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "") ||
+        sortCollator.compare(a.name, b.name),
+    );
+  }
+  if (sort === "family") {
+    return [...products].sort(
+      (a, b) =>
+        sortCollator.compare(familyLabels[productFamily(a)], familyLabels[productFamily(b)]) ||
+        sortCollator.compare(a.name, b.name),
+    );
+  }
+  return [...products].sort((a, b) => sortCollator.compare(a[sort], b[sort]));
+}
 
 export function normalize(text: string) {
   return text
@@ -110,20 +139,18 @@ export function normalize(text: string) {
 }
 
 export function createCatalog(raw: Product[]) {
-  const products: Product[] = raw
-    .map((product) => {
-      const cover = curated.get(product.sku);
-      if (!cover) return product;
-      return {
-        ...product,
-        name: cover.name,
-        summary: cover.summary,
-        keywords: [product.name, product.keywords ?? ""].join(" "),
-        features: [...new Set([...cover.features, ...product.features])],
-        thumbnail: cover.image,
-      };
-    })
-    .sort((a, b) => rank(a) - rank(b) || Number(!!a.eol) - Number(!!b.eol));
+  const products: Product[] = raw.map((product) => {
+    const cover = curated.get(product.sku);
+    if (!cover) return product;
+    return {
+      ...product,
+      name: cover.name,
+      summary: cover.summary,
+      keywords: [product.name, product.keywords ?? ""].join(" "),
+      features: [...new Set([...cover.features, ...product.features])],
+      thumbnail: cover.image,
+    };
+  });
   const byId = new Map(products.map((p) => [p.id, p]));
   const allFeatures = new Set(products.flatMap((p) => p.features));
   const categoryCounts = Object.fromEntries(

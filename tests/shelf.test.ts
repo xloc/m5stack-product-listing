@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { nextTick, createApp, type App as VueApp } from "vue";
 import App from "../src/App.vue";
 import ProductFeatures from "../src/components/ProductFeatures.vue";
-import { createCatalog, type Product } from "../src/catalog";
+import { createCatalog, sortProducts, type Product } from "../src/catalog";
 import snapshot from "../src/data/catalog.json";
 
 const catalog = createCatalog(snapshot as unknown as Product[]);
@@ -11,6 +11,7 @@ let app: VueApp | undefined;
 
 async function mount(url = "/") {
   history.replaceState({}, "", url);
+  window.scrollTo(0, 0);
   document.body.innerHTML = '<div id="mount"></div>';
   app = createApp(App, { catalog });
   app.mount("#mount");
@@ -97,13 +98,14 @@ describe("产品货架", () => {
     expect(catalog.matchingProducts("Core S3", "boards").length).toBeGreaterThan(0);
   });
 
-  it("uses the full-width grid without navigation or filter controls and applies search URLs", async () => {
+  it("uses a full-width grid and initializes the search and filters from the URL", async () => {
     await mount("/?q=K128&type=boards&labels=connection&feature=" + encodeURIComponent("触摸屏"));
     const main = element('main[aria-label="M5Stack 产品货架"]');
     const card = element("[data-product]");
     const grid = card.parentElement!;
-    expect(main.firstElementChild).toBe(grid);
-    expect(document.querySelector("header, nav, aside, dialog, input, select")).toBeNull();
+    expect(main.firstElementChild?.tagName).toBe("HEADER");
+    expect(grid.parentElement).toBe(main);
+    expect(element<HTMLInputElement>('input[aria-label="搜索产品"]').value).toBe("K128");
     expect(grid.style.gap).toBe("");
     expect(card.classList.contains("border-r")).toBe(true);
     expect(card.classList.contains("border-b")).toBe(true);
@@ -111,6 +113,93 @@ describe("产品货架", () => {
     expect(card.textContent).toContain("Wi-Fi");
     expect(card.textContent).toContain("触摸屏");
     expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
+  });
+
+  it("shows separate sticky controls when scrolled and opens filters when overscrolled at the top", async () => {
+    await mount();
+    const header = element("header");
+    const filter = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
+    expect(header.classList.contains("bg-white")).toBe(true);
+    window.scrollTo(0, 240);
+    window.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    expect(header.classList.contains("bg-transparent")).toBe(true);
+    expect(filter.getAttribute("aria-expanded")).toBe("false");
+
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new WheelEvent("wheel", { deltaY: -170 }));
+    await nextTick();
+    expect(header.classList.contains("bg-white")).toBe(true);
+    expect(filter.getAttribute("aria-expanded")).toBe("true");
+    expect(element("#shelf-filters")).toBeTruthy();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
+    await nextTick();
+    expect(document.querySelector("#shelf-filters")).toBeNull();
+    expect(document.activeElement).toBe(filter);
+
+    const touch = (type: string, y: number) => {
+      const event = new Event(type, { cancelable: true });
+      Object.defineProperty(event, "touches", { value: [{ clientX: 50, clientY: y }] });
+      window.dispatchEvent(event);
+      return event;
+    };
+    touch("touchstart", 150);
+    expect(touch("touchmove", 250).defaultPrevented).toBe(true);
+    await nextTick();
+    expect(filter.getAttribute("aria-expanded")).toBe("true");
+  });
+
+  it("applies quick types, series, and grouped features immediately", async () => {
+    await mount();
+    const button = (container: HTMLElement, label: string) =>
+      Array.from(container.querySelectorAll("button")).find(
+        (item) => item.textContent?.trim() === label,
+      )!;
+    button(element('[aria-label="产品类型快捷筛选"]'), "开发板").click();
+    await nextTick();
+    expect(location.search).toContain("type=boards");
+    element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
+    await nextTick();
+    const panel = element("#shelf-filters");
+    button(panel, "Atom").click();
+    await nextTick();
+    const connection = Array.from(panel.querySelectorAll("fieldset")).find(
+      (fieldset) => fieldset.querySelector("legend")?.textContent === "连接与接口",
+    )!;
+    button(connection, "Wi-Fi").click();
+    await nextTick();
+    expect(location.search).toContain("family=atom");
+    expect(location.search).toContain("feature=Wi-Fi");
+    expect(button(connection, "Wi-Fi").getAttribute("aria-pressed")).toBe("true");
+    expect(panel.isConnected).toBe(true);
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
+    expect(cards.length).toBeGreaterThan(0);
+    expect(
+      cards.every((card) => catalog.byId.get(card.dataset.product!)?.features.includes("Wi-Fi")),
+    ).toBe(true);
+  });
+
+  it("sorts by the official release date with unknown dates at the end", async () => {
+    await mount();
+    const picker = element<HTMLSelectElement>('select[aria-label="排序"]');
+    expect(picker.value).toBe("name");
+    expect(Array.from(picker.options).map((option) => option.value)).toEqual([
+      "name",
+      "sku",
+      "family",
+      "release",
+    ]);
+    picker.value = "release";
+    picker.dispatchEvent(new Event("change"));
+    await nextTick();
+    expect(location.search).toContain("sort=release");
+    const firstCard = element("[data-product]");
+    const all = sortProducts(catalog.products, "release");
+    const dates = all.map((product) => product.releaseDate ?? "");
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(firstCard.dataset.product).toBe(all[0].id);
+    expect(dates.at(-1)).toBe("");
   });
 
   it("combines series with product type and features from the URL", async () => {
@@ -131,14 +220,14 @@ describe("产品货架", () => {
     await mount("/?q=nonexistent-product-zzzz&type=boards&family=atom&feature=Wi-Fi");
     expect(document.querySelector("[data-product]")).toBeNull();
     expect(document.body.textContent).toContain("没有找到匹配的产品");
-    element<HTMLButtonElement>("main section button").click();
+    element<HTMLButtonElement>("main > section button").click();
     await nextTick();
     expect(location.search).toBe("");
     expect(document.querySelectorAll("[data-product]").length).toBeGreaterThan(1);
   });
 
   it("changes grid density and restores the shelf entry, focus and filters after detail navigation", async () => {
-    await mount("/?type=boards");
+    await mount("/?type=boards&family=core&sort=release");
     const grid = element("[data-product]").parentElement!;
     const zoomWheel = new WheelEvent("wheel", { deltaY: 112, cancelable: true });
     Object.defineProperty(zoomWheel, "ctrlKey", { value: true });
@@ -146,7 +235,8 @@ describe("产品货架", () => {
     await nextTick();
     expect(location.search).toContain("zoom=65");
     const layout = grid.style.gridTemplateColumns;
-    const card = element<HTMLAnchorElement>("[data-product]");
+    const core = catalog.products.find((product) => product.sku === "K128")!;
+    const card = element<HTMLAnchorElement>(`[data-product="${core.id}"]`);
     window.scrollTo(0, 650);
     card.click();
     await nextTick();
@@ -155,6 +245,8 @@ describe("产品货架", () => {
     element<HTMLButtonElement>("#details button").click();
     await vi.waitFor(() => expect(document.querySelector("#details")).toBeNull());
     expect(location.search).toContain("type=boards");
+    expect(location.search).toContain("family=core");
+    expect(location.search).toContain("sort=release");
     expect(location.search).toContain("zoom=65");
     expect(grid.style.gridTemplateColumns).toBe(layout);
     expect(document.activeElement).toBe(card);
@@ -162,7 +254,7 @@ describe("产品货架", () => {
   });
 
   it("uses a two-finger gesture to resize the regular grid while allowing single-finger scrolling", async () => {
-    await mount();
+    await mount("/?q=K132-ADV");
     const grid = element("[data-product]").parentElement!;
     const cardputer = catalog.products.find((product) => product.sku === "K132-ADV")!;
     const card = element(`[data-product="${cardputer.id}"]`);
@@ -188,12 +280,16 @@ describe("产品货架", () => {
   });
 
   it("renders tightly cropped shop photos on cards and details and uses the local AtomS3R photo", async () => {
-    await mount();
+    await mount("/?q=C126");
     const atom = catalog.products.find((product) => product.sku === "C126")!;
     expect(element<HTMLImageElement>(`[data-product="${atom.id}"] img`).getAttribute("src")).toBe(
       "/products/C126.webp",
     );
 
+    const search = element<HTMLInputElement>('input[aria-label="搜索产品"]');
+    search.value = "U236";
+    search.dispatchEvent(new Event("input"));
+    await nextTick();
     const chain = catalog.products.find((product) => product.sku === "U236")!;
     const card = element<HTMLAnchorElement>(`[data-product="${chain.id}"]`);
     const cardPhoto = new URL(card.querySelector("img")!.src);
@@ -210,6 +306,7 @@ describe("产品货架", () => {
     card.click();
     await nextTick();
     expect(labels(element("#details figure"))).toEqual(cardLabels);
+    expect(element("#details dl").textContent).toContain("2026-11-27");
     const detailPhoto = new URL(element<HTMLImageElement>("#details figure img").src);
     expect(detailPhoto.searchParams.get("width")).toBe("1000");
     expect(detailPhoto.searchParams.get("crop_width")).toBe(
