@@ -202,7 +202,7 @@ describe("产品货架", () => {
     const connection = element('[role="group"][aria-labelledby="shelf-feature-group-connection"]');
     const connectionTitle = element("#shelf-feature-group-connection");
     expect(connectionTitle.textContent?.trim()).toBe("连接与接口");
-    expect(connection.firstElementChild).toBe(connectionTitle);
+    expect(connectionTitle.nextElementSibling).toBe(connection.querySelector("button"));
     const wifi = button(connection, "Wi-Fi");
     const beforeChildren = Array.from(wifi.children);
     wifi.click();
