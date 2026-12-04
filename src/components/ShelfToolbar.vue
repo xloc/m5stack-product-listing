@@ -179,7 +179,7 @@ onUnmounted(() => {
 <template>
   <header aria-label="货架工具栏" class="pointer-events-none sticky top-0 z-30">
     <div
-      class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+      class="grid grid-cols-1 transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
       :class="filtersOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
       :inert="filtersOpen ? undefined : true"
       :aria-hidden="!filtersOpen"

@@ -76,9 +76,9 @@ function reset() {
   <section
     id="shelf-filters"
     aria-labelledby="shelf-filter-heading"
-    class="w-full border-b border-line bg-white"
+    class="flex max-h-[calc(100dvh-var(--shelf-toolbar-height))] w-full flex-col border-b border-line bg-white"
   >
-    <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
+    <div class="flex shrink-0 items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
       <h2 id="shelf-filter-heading" tabindex="-1" class="text-sm font-semibold">筛选产品</h2>
       <button
         type="button"
@@ -97,7 +97,9 @@ function reset() {
         <IconX :size="18" />
       </button>
     </div>
-    <div class="max-h-[min(64dvh,36rem)] space-y-3 overflow-y-auto p-4 sm:px-5">
+    <div
+      class="min-h-0 max-h-[min(64dvh,36rem)] space-y-3 overflow-x-hidden overflow-y-auto p-4 sm:px-5"
+    >
       <div class="flex flex-wrap gap-2">
         <fieldset class="w-max min-w-0 max-w-full">
           <legend class="sr-only">产品类型</legend>
