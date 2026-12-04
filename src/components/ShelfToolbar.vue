@@ -243,7 +243,7 @@ onUnmounted(() => {
             ref="sortButton"
             type="button"
             :class="island"
-            class="w-24 cursor-pointer justify-between gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:w-52 md:gap-1.5 md:px-3"
+            class="cursor-pointer gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:gap-1.5 md:px-3"
             :aria-label="'排序 · ' + sortLabels[sort]"
             aria-haspopup="menu"
             aria-controls="shelf-sort"
@@ -259,10 +259,18 @@ onUnmounted(() => {
               aria-hidden="true"
               class="hidden shrink-0 md:block"
             />
-            <span class="whitespace-nowrap text-xs md:hidden">{{ shortSortLabels[sort] }}</span>
-            <span class="hidden min-w-0 flex-1 truncate text-left md:block">{{
-              sortLabels[sort]
-            }}</span>
+            <span aria-hidden="true" class="grid text-left whitespace-nowrap">
+              <!-- The longest label sizes this cell even when another label is selected. -->
+              <span
+                v-for="key in sorts"
+                :key="key"
+                class="col-start-1 row-start-1"
+                :class="key !== sort && 'invisible'"
+              >
+                <span class="block text-xs md:hidden">{{ shortSortLabels[key] }}</span>
+                <span class="hidden md:block">{{ sortLabels[key] }}</span>
+              </span>
+            </span>
             <IconChevronDown :size="13" aria-hidden="true" class="shrink-0 text-muted" />
           </button>
           <div

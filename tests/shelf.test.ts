@@ -255,9 +255,13 @@ describe("产品货架", () => {
     const sortButton = element<HTMLButtonElement>('button[aria-controls="shelf-sort"]');
     const search = element('header [role="search"]');
     const toolbarFilters = element('header [aria-label="产品筛选"]');
+    const visibleSortLabels = () =>
+      Array.from(sortButton.querySelectorAll(".col-start-1:not(.invisible) > span"), (label) =>
+        label.textContent?.trim(),
+      );
     expect(search.nextElementSibling).toBe(sortButton.parentElement);
     expect(sortButton.parentElement?.nextElementSibling).toBe(toolbarFilters);
-    expect(sortButton.textContent).toContain("产品名称");
+    expect(visibleSortLabels()).toEqual(["名称", "产品名称"]);
     const sizeClasses = sortButton.className;
     sortButton.click();
     await nextTick();
@@ -271,7 +275,7 @@ describe("产品货架", () => {
     await nextTick();
     expect(document.querySelector('[role="menu"]')).toBeNull();
     expect(document.activeElement).toBe(sortButton);
-    expect(sortButton.textContent).toContain("发布日期 · 旧到新");
+    expect(visibleSortLabels()).toEqual(["最早发布", "发布日期 · 旧到新"]);
     expect(sortButton.className).toBe(sizeClasses);
     expect(location.search).toContain("sort=release-asc");
     const ascending = sortProducts(catalog.products, "release-asc");
@@ -288,7 +292,7 @@ describe("产品货架", () => {
     newest.click();
     await nextTick();
     expect(location.search).toBe("?sort=release");
-    expect(sortButton.textContent).toContain("发布日期 · 新到旧");
+    expect(visibleSortLabels()).toEqual(["最新发布", "发布日期 · 新到旧"]);
     expect(sortButton.className).toBe(sizeClasses);
     const descending = sortProducts(catalog.products, "release");
     expect(element("[data-product]").dataset.product).toBe(descending[0].id);
