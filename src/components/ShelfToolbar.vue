@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
 import {
   IconAdjustmentsHorizontal,
   IconArrowsSort,
@@ -20,7 +20,6 @@ import {
   type Product,
   type Sort,
 } from "../catalog";
-import { useFilterDrawer } from "../composables/useFilterDrawer";
 import ShelfFilterPanel from "./ShelfFilterPanel.vue";
 
 defineProps<{
@@ -35,14 +34,8 @@ const features = defineModel<string[]>("features", { required: true });
 
 const scrolled = ref(false);
 const sortOpen = ref(false);
-const {
-  drawer,
-  content,
-  height: drawerHeight,
-  animated,
-  open: filtersOpen,
-  setOpen,
-} = useFilterDrawer();
+const filtersOpen = ref(false);
+const content = ref<HTMLElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
 const sortButton = ref<HTMLButtonElement | null>(null);
 const sortMenu = ref<HTMLElement | null>(null);
@@ -110,7 +103,7 @@ function closeSort() {
   sortButton.value?.focus({ preventScroll: true });
 }
 function closeFilters() {
-  setOpen(false);
+  filtersOpen.value = false;
   filterButton.value?.focus({ preventScroll: true });
 }
 function toggleFilters() {
@@ -119,14 +112,9 @@ function toggleFilters() {
     return;
   }
   sortOpen.value = false;
-  setOpen(true);
+  filtersOpen.value = true;
   void nextTick(() => content.value?.querySelector("h2")?.focus({ preventScroll: true }));
 }
-watch(filtersOpen, (open) => {
-  if (!open && content.value?.contains(document.activeElement)) {
-    filterButton.value?.focus({ preventScroll: true });
-  }
-});
 function escape(event: KeyboardEvent) {
   if (event.key !== "Escape" || event.defaultPrevented || (!sortOpen.value && !filtersOpen.value))
     return;
@@ -191,14 +179,12 @@ onUnmounted(() => {
 <template>
   <header aria-label="货架工具栏" class="pointer-events-none sticky top-0 z-30">
     <div
-      ref="drawer"
-      class="relative overflow-clip"
-      :class="animated && 'transition-[height] duration-200 ease-out motion-reduce:transition-none'"
-      :style="{ height: drawerHeight + 'px' }"
+      class="grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+      :class="filtersOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
       :inert="filtersOpen ? undefined : true"
       :aria-hidden="!filtersOpen"
     >
-      <div ref="content" class="pointer-events-auto absolute inset-x-0 top-0">
+      <div ref="content" class="pointer-events-auto min-h-0 overflow-clip">
         <ShelfFilterPanel
           v-model:category="category"
           v-model:family="family"
@@ -257,7 +243,7 @@ onUnmounted(() => {
             ref="sortButton"
             type="button"
             :class="island"
-            class="w-20 cursor-pointer justify-between gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:w-44 md:gap-1.5 md:px-3"
+            class="w-24 cursor-pointer justify-between gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:w-52 md:gap-1.5 md:px-3"
             :aria-label="'排序 · ' + sortLabels[sort]"
             aria-haspopup="menu"
             aria-controls="shelf-sort"

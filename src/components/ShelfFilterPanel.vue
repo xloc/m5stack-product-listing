@@ -94,7 +94,7 @@ function reset() {
         <IconX :size="18" />
       </button>
     </div>
-    <div data-filter-scroll class="max-h-[min(64dvh,36rem)] space-y-3 overflow-y-auto p-4 sm:px-5">
+    <div class="max-h-[min(64dvh,36rem)] space-y-3 overflow-y-auto p-4 sm:px-5">
       <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
         <fieldset class="min-w-0">
           <legend class="mb-2 text-sm font-medium text-muted">产品类型</legend>

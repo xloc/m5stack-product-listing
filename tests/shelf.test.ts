@@ -26,11 +26,6 @@ function element<T extends HTMLElement = HTMLElement>(selector: string) {
 
 beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(980);
-  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(
-    function (this: HTMLElement) {
-      return this.firstElementChild?.id === "shelf-filters" ? 320 : 0;
-    },
-  );
   // The DOM emulator doesn't perform layout. Simulate the shelf width and hit testing.
   vi.spyOn(document, "elementFromPoint").mockReturnValue(null);
 });
@@ -123,45 +118,15 @@ describe("产品货架", () => {
     expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
   });
 
-  it("reveals and folds the above-toolbar filters progressively with wheel or touch", async () => {
+  it("opens above-toolbar filters on click and leaves their state alone while scrolling", async () => {
     await mount();
     const filter = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
     const drawer = element("#shelf-filters").parentElement!.parentElement!;
     const row = element('header [role="search"]').parentElement!.parentElement!;
     expect(drawer.nextElementSibling).toBe(row);
-    const wheel = (deltaY: number) => {
-      const event = new WheelEvent("wheel", { deltaY, cancelable: true });
-      window.dispatchEvent(event);
-      return event;
-    };
-    window.scrollTo(0, 240);
-    window.dispatchEvent(new Event("scroll"));
-    expect(wheel(-30).defaultPrevented).toBe(false);
-    await nextTick();
-    expect(drawer.style.height).toBe("0px");
-    expect(drawer.getAttribute("aria-hidden")).toBe("true");
-
-    window.scrollTo(0, 0);
-    window.dispatchEvent(new Event("scroll"));
-    expect(wheel(-30).defaultPrevented).toBe(true);
-    await nextTick();
-    expect(drawer.style.height).toBe("30px");
-    expect(filter.getAttribute("aria-expanded")).toBe("true");
-    wheel(-50);
-    await nextTick();
-    expect(drawer.style.height).toBe("80px");
-    wheel(40);
-    await nextTick();
-    expect(drawer.style.height).toBe("40px");
-    expect(window.scrollY).toBe(0);
-    wheel(65);
-    await nextTick();
-    expect(drawer.style.height).toBe("0px");
-    expect(window.scrollY).toBe(25);
-    expect(filter.getAttribute("aria-expanded")).toBe("false");
-
-    window.scrollTo(0, 0);
-    window.dispatchEvent(new Event("scroll"));
+    const pull = new WheelEvent("wheel", { deltaY: -30, cancelable: true });
+    window.dispatchEvent(pull);
+    expect(pull.defaultPrevented).toBe(false);
     const touch = (type: string, y: number) => {
       const event = new Event(type, { cancelable: true });
       Object.defineProperty(event, "touches", {
@@ -171,16 +136,37 @@ describe("产品货架", () => {
       return event;
     };
     touch("touchstart", 150);
-    expect(touch("touchmove", 190).defaultPrevented).toBe(true);
+    expect(touch("touchmove", 190).defaultPrevented).toBe(false);
+    touch("touchend", 190);
     await nextTick();
-    expect(drawer.style.height).toBe("40px");
-    touch("touchmove", 170);
+    expect(drawer.getAttribute("aria-hidden")).toBe("true");
+    expect(drawer.hasAttribute("inert")).toBe(true);
+    expect(filter.getAttribute("aria-expanded")).toBe("false");
+
+    filter.click();
     await nextTick();
-    expect(drawer.style.height).toBe("20px");
-    touch("touchend", 170);
+    expect(drawer.getAttribute("aria-hidden")).toBe("false");
+    expect(drawer.hasAttribute("inert")).toBe(false);
+    expect(filter.getAttribute("aria-expanded")).toBe("true");
+
+    const scroll = new WheelEvent("wheel", { deltaY: 350, cancelable: true });
+    window.dispatchEvent(scroll);
+    expect(scroll.defaultPrevented).toBe(false);
+    window.scrollTo(0, 350);
+    window.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    expect(filter.getAttribute("aria-expanded")).toBe("true");
+
+    element<HTMLButtonElement>('[aria-label="关闭筛选"]').click();
+    await nextTick();
+    expect(filter.getAttribute("aria-expanded")).toBe("false");
+    expect(document.activeElement).toBe(filter);
+
+    filter.click();
+    await nextTick();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
     await nextTick();
-    expect(drawer.style.height).toBe("0px");
+    expect(filter.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(filter);
   });
 
@@ -201,7 +187,7 @@ describe("产品货架", () => {
     const drawer = panel.parentElement!.parentElement!;
     const row = element('header [role="search"]').parentElement!.parentElement!;
     expect(drawer.nextElementSibling).toBe(row);
-    expect(drawer.style.height).toBe("320px");
+    expect(drawer.getAttribute("aria-hidden")).toBe("false");
     expect(window.scrollY).toBe(240);
     const panelButtons = Array.from(panel.querySelectorAll("fieldset button"));
     button(panel, "开发板").click();
@@ -239,15 +225,10 @@ describe("产品货架", () => {
     expect(location.search).toContain("family=atom");
     expect(location.search).not.toContain("feature=");
 
-    vi.spyOn(drawer, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 980, 320));
-    window.dispatchEvent(new WheelEvent("wheel", { deltaY: 70, cancelable: true }));
+    trigger.click();
     await nextTick();
-    expect(drawer.style.height).toBe("250px");
+    expect(drawer.getAttribute("aria-hidden")).toBe("true");
     expect(window.scrollY).toBe(240);
-    window.dispatchEvent(new WheelEvent("wheel", { deltaY: 260, cancelable: true }));
-    await nextTick();
-    expect(drawer.style.height).toBe("0px");
-    expect(window.scrollY).toBe(250);
   });
 
   it("returns from a product to the same position after using the drawer mid-list", async () => {
