@@ -10,16 +10,15 @@ import {
   groupLabels,
   groups,
   normalize,
+  productFamily,
   type Category,
   type Family,
   type Product,
-  type ProductFamily,
 } from "../catalog";
 import ShelfFilterChip from "./ShelfFilterChip.vue";
 
 const props = defineProps<{
-  candidates: Product[];
-  availableFamilies: ReadonlySet<ProductFamily>;
+  products: Product[];
   expanded: boolean;
 }>();
 const category = defineModel<Category>("category", { required: true });
@@ -28,24 +27,30 @@ const features = defineModel<string[]>("features", { required: true });
 const emit = defineEmits<{ close: [] }>();
 
 const featureQuery = ref("");
-const familyOptions = computed(() =>
-  families.filter((id) => id === "all" || id === family.value || props.availableFamilies.has(id)),
-);
-const groupOptions = computed(() => {
-  const frequencies = new Map(features.value.map((feature) => [feature, 0]));
-  for (const product of props.candidates) {
+const familyOptions = computed(() => {
+  const available = new Set(props.products.map(productFamily));
+  return families.filter((id) => id === "all" || available.has(id));
+});
+// Keep the options tied to the whole catalog so selections never move the controls.
+const orderedFeatures = computed(() => {
+  const frequencies = new Map<string, number>();
+  for (const product of props.products) {
     for (const feature of product.features) {
       frequencies.set(feature, (frequencies.get(feature) ?? 0) + 1);
     }
   }
+  return [...frequencies]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN", { numeric: true }))
+    .map(([label]) => label);
+});
+const groupOptions = computed(() => {
   const search = normalize(featureQuery.value);
-  const labels = [...frequencies].filter(([label]) => normalize(label).includes(search));
-  labels.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN", { numeric: true }));
+  const labels = orderedFeatures.value.filter((label) => normalize(label).includes(search));
   return groups
     .filter((id) => id !== "featured")
     .map((id) => ({
       id,
-      features: labels.map(([label]) => label).filter((label) => featureGroup(label) === id),
+      features: labels.filter((label) => featureGroup(label) === id),
     }))
     .filter((group) => group.features.length);
 });
@@ -61,7 +66,6 @@ function reset() {
   category.value = "all";
   family.value = "all";
   features.value = [];
-  featureQuery.value = "";
 }
 </script>
 

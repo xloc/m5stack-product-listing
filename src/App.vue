@@ -48,7 +48,6 @@ const product = computed(() => {
   }
 });
 const typed = computed(() => matchingProducts(query.value, category.value));
-const availableFamilies = computed(() => new Set(typed.value.map(productFamily)));
 const candidates = computed(() =>
   family.value === "all"
     ? typed.value
@@ -79,10 +78,6 @@ function resetFilters() {
 function loadMore() {
   limit.value = Math.min(limit.value + pageSize, results.value.length);
 }
-watch([query, category, family, selected, sort], () => {
-  limit.value = pageSize;
-  if (!inDetails.value && scrollY > 0) window.scrollTo(0, 0);
-});
 watch([query, category, family, selected, sort, group, zoom], () => {
   if (inDetails.value) return;
   const url = new URL(location.href);
@@ -175,8 +170,7 @@ onUnmounted(() => {
       v-model:category="category"
       v-model:family="family"
       v-model:features="selected"
-      :available-families="availableFamilies"
-      :candidates="candidates"
+      :products="catalog.products"
       :result-count="results.length"
     />
     <div

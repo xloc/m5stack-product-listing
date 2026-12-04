@@ -107,7 +107,7 @@ describe("产品货架", () => {
     expect(main.firstElementChild?.nextElementSibling).toBe(grid);
     expect(grid.parentElement).toBe(main);
     expect(element<HTMLInputElement>('input[aria-label="搜索产品"]').value).toBe("K128");
-    expect(element("header label output").textContent).toContain(
+    expect(element('header [role="search"] output').textContent).toContain(
       String(catalog.matchingProducts("K128", "boards", ["触摸屏"]).length),
     );
     expect(grid.style.gap).toBe("");
@@ -154,36 +154,52 @@ describe("产品货架", () => {
     expect(filter.getAttribute("aria-expanded")).toBe("true");
   });
 
-  it("applies quick types, series, and grouped features immediately", async () => {
+  it("applies filters without moving their controls and shows only active chips beside the trigger", async () => {
     await mount();
     const button = (container: HTMLElement, label: string) =>
       Array.from(container.querySelectorAll("button")).find(
         (item) => item.textContent?.trim() === label,
       )!;
-    button(element('[aria-label="产品类型快捷筛选"]'), "开发板").click();
-    await nextTick();
-    expect(location.search).toContain("type=boards");
-    element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
+    const toolbarFilters = element('header [aria-label="产品筛选"]');
+    const trigger = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
+    expect(Array.from(toolbarFilters.querySelectorAll("button"))).toEqual([trigger]);
+    window.scrollTo(0, 240);
+    window.dispatchEvent(new Event("scroll"));
+    trigger.click();
     await nextTick();
     const panel = element("#shelf-filters");
+    const panelButtons = Array.from(panel.querySelectorAll("fieldset button"));
+    button(panel, "开发板").click();
+    await nextTick();
+    expect(location.search).toContain("type=boards");
     button(panel, "Atom").click();
     await nextTick();
     const connection = Array.from(panel.querySelectorAll("fieldset")).find(
       (fieldset) => fieldset.querySelector("legend")?.textContent === "连接与接口",
     )!;
-    button(connection, "Wi-Fi").click();
+    const wifi = button(connection, "Wi-Fi");
+    const beforeChildren = Array.from(wifi.children);
+    wifi.click();
     await nextTick();
     expect(location.search).toContain("family=atom");
     expect(location.search).toContain("feature=Wi-Fi");
-    expect(button(connection, "Wi-Fi").getAttribute("aria-pressed")).toBe("true");
+    expect(wifi.getAttribute("aria-pressed")).toBe("true");
+    expect(wifi.classList.contains("bg-ink")).toBe(true);
+    expect(Array.from(wifi.children)).toEqual(beforeChildren);
+    expect(Array.from(panel.querySelectorAll("fieldset button"))).toEqual(panelButtons);
+    expect(window.scrollY).toBe(240);
     expect(panel.isConnected).toBe(true);
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
     expect(cards.length).toBeGreaterThan(0);
     expect(
       cards.every((card) => catalog.byId.get(card.dataset.product!)?.features.includes("Wi-Fi")),
     ).toBe(true);
-    expect(element('header [aria-label="移除系列筛选 · Atom"]')).toBeTruthy();
-    element<HTMLButtonElement>('header [aria-label="移除功能筛选 · Wi-Fi"]').click();
+    const active = element('header [aria-label="已选筛选项"]');
+    expect(active.parentElement).toBe(toolbarFilters);
+    expect(
+      Array.from(active.querySelectorAll("button")).map((item) => item.textContent?.trim()),
+    ).toEqual(["开发板", "Atom", "Wi-Fi"]);
+    button(active, "Wi-Fi").click();
     await nextTick();
     expect(location.search).toContain("family=atom");
     expect(location.search).not.toContain("feature=");
