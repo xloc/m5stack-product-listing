@@ -38,7 +38,7 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         .join('，')
     "
     @click="emit('open', product, $event)"
-    class="group relative isolate flex aspect-square w-full min-w-0 flex-col self-start overflow-hidden border-r border-b border-line bg-[#f2f3ef] text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+    class="group relative isolate flex aspect-square w-full min-w-0 flex-col self-start overflow-hidden border-r border-b border-line bg-white text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
   >
     <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <ProductImageLabels v-if="!compact" :product="product" />
