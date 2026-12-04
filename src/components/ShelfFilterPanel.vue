@@ -146,10 +146,16 @@ function reset() {
             />
           </label>
         </div>
-        <div class="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
-          <fieldset v-for="group in groupOptions" :key="group.id" class="min-w-0">
-            <legend class="mb-2 text-sm font-medium text-muted">{{ groupLabels[group.id] }}</legend>
-            <div class="flex flex-wrap gap-1.5">
+        <div class="flex flex-wrap gap-x-5 gap-y-2">
+          <fieldset v-for="group in groupOptions" :key="group.id" class="w-max min-w-0 max-w-full">
+            <legend class="sr-only">{{ groupLabels[group.id] }}</legend>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                class="mr-1 shrink-0 text-sm font-semibold whitespace-nowrap"
+              >
+                {{ groupLabels[group.id] }}
+              </span>
               <ShelfFilterChip
                 v-for="feature in group.features"
                 :key="feature"
