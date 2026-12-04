@@ -118,12 +118,12 @@ describe("产品货架", () => {
     expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
   });
 
-  it("opens above-toolbar filters on click and leaves their state alone while scrolling", async () => {
+  it("opens below-toolbar filters on click and leaves their state alone while scrolling", async () => {
     await mount();
     const filter = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
     const drawer = element("#shelf-filters").parentElement!.parentElement!;
     const row = element('header [role="search"]').parentElement!.parentElement!;
-    expect(drawer.nextElementSibling).toBe(row);
+    expect(row.nextElementSibling).toBe(drawer);
     const pull = new WheelEvent("wheel", { deltaY: -30, cancelable: true });
     window.dispatchEvent(pull);
     expect(pull.defaultPrevented).toBe(false);
@@ -187,7 +187,7 @@ describe("产品货架", () => {
     expect(panel.querySelector('input[type="search"]')).toBeNull();
     const drawer = panel.parentElement!.parentElement!;
     const row = element('header [role="search"]').parentElement!.parentElement!;
-    expect(drawer.nextElementSibling).toBe(row);
+    expect(row.nextElementSibling).toBe(drawer);
     expect(drawer.getAttribute("aria-hidden")).toBe("false");
     expect(window.scrollY).toBe(240);
     const options = () =>

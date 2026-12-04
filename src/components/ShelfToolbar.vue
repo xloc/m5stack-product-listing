@@ -82,8 +82,10 @@ const activeFilters = computed(() => {
   }
   return filters;
 });
-const island =
-  "pointer-events-auto flex h-10 min-w-0 items-center rounded-full border border-neutral-200 bg-white text-sm shadow-sm sm:h-11";
+const island = computed(() => [
+  "pointer-events-auto flex h-10 min-w-0 items-center rounded-full border border-neutral-200 bg-white text-sm sm:h-11",
+  !filtersOpen.value && "shadow-sm",
+]);
 
 function updateScroll() {
   scrolled.value = window.scrollY > 0;
@@ -188,25 +190,11 @@ onUnmounted(() => {
 <template>
   <header aria-label="货架工具栏" class="pointer-events-none sticky top-0 z-30">
     <div
-      class="grid grid-cols-1 transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
-      :class="filtersOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
-      :inert="filtersOpen ? undefined : true"
-      :aria-hidden="!filtersOpen"
-    >
-      <div ref="content" class="pointer-events-auto min-h-0 overflow-clip">
-        <ShelfFilterPanel
-          v-model:category="category"
-          v-model:family="family"
-          v-model:features="features"
-          :products="products"
-        />
-      </div>
-    </div>
-    <div
       class="h-[var(--shelf-toolbar-height)] border-b px-2 sm:px-6"
-      :class="
-        filtersOpen || !scrolled ? 'border-line bg-white' : 'border-transparent bg-transparent'
-      "
+      :class="[
+        filtersOpen || !scrolled ? 'bg-white' : 'bg-transparent',
+        filtersOpen || scrolled ? 'border-transparent' : 'border-line',
+      ]"
     >
       <div
         class="relative grid h-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3"
@@ -287,7 +275,7 @@ onUnmounted(() => {
             ref="sortMenu"
             role="menu"
             aria-label="排序方式"
-            class="pointer-events-auto absolute top-full right-0 mt-2 w-52 rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)]"
+            class="pointer-events-auto absolute top-full right-0 z-10 mt-2 w-52 rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)]"
             @keydown="moveSortFocus"
           >
             <button
@@ -362,6 +350,29 @@ onUnmounted(() => {
           </template>
         </div>
       </div>
+    </div>
+    <div
+      class="grid grid-cols-1 transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none"
+      :class="filtersOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'"
+      :inert="filtersOpen ? undefined : true"
+      :aria-hidden="!filtersOpen"
+    >
+      <div ref="content" class="pointer-events-auto min-h-0 overflow-clip">
+        <ShelfFilterPanel
+          v-model:category="category"
+          v-model:family="family"
+          v-model:features="features"
+          :products="products"
+        />
+      </div>
+    </div>
+    <!-- Extend the shadow past both edges and clip it to the strip below the panel. -->
+    <div
+      aria-hidden="true"
+      class="absolute inset-x-0 top-full h-2 overflow-hidden transition-opacity duration-200 ease-out motion-reduce:transition-none"
+      :class="filtersOpen ? 'opacity-100' : 'opacity-0'"
+    >
+      <div class="absolute -inset-x-2 bottom-full h-2 shadow-sm"></div>
     </div>
   </header>
 </template>
