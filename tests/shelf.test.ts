@@ -180,6 +180,7 @@ describe("产品货架", () => {
       )!;
     const toolbarFilters = element('header [aria-label="产品筛选"]');
     const trigger = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
+    const clearSelector = 'header [aria-label="清除全部筛选"]';
     expect(Array.from(toolbarFilters.querySelectorAll("button"))).toEqual([trigger]);
     window.scrollTo(0, 240);
     window.dispatchEvent(new Event("scroll"));
@@ -226,9 +227,8 @@ describe("产品货架", () => {
       cards.every((card) => catalog.byId.get(card.dataset.product!)?.features.includes("Wi-Fi")),
     ).toBe(true);
     const active = element('header [aria-label="已选筛选项"]');
-    const clear = element<HTMLButtonElement>('header [aria-label="清除筛选"]');
     expect(active.parentElement).toBe(toolbarFilters);
-    expect(active.nextElementSibling).toBe(clear);
+    expect(toolbarFilters.nextElementSibling).toBe(element(clearSelector));
     expect(
       Array.from(active.querySelectorAll("button")).map((item) => item.textContent?.trim()),
     ).toEqual(["开发板", "Atom", "Wi-Fi"]);
@@ -243,10 +243,12 @@ describe("产品货架", () => {
     expect(atom.checked).toBe(true);
     expect(location.search).not.toContain("type=");
     expect(location.search).toContain("family=atom");
+    expect(document.querySelector(clearSelector)).toBeNull();
 
     boards.click();
     wifi.click();
     await nextTick();
+    const clear = element<HTMLButtonElement>(clearSelector);
     clear.click();
     await nextTick();
     expect(location.search).toBe("?q=atom&sort=release");
@@ -265,6 +267,7 @@ describe("产品货架", () => {
 
   it("returns from a product to the same position after using the drawer mid-list", async () => {
     await mount("/?type=boards&family=core");
+    expect(document.querySelector('header [aria-label="清除全部筛选"]')).toBeNull();
     window.scrollTo(0, 280);
     window.dispatchEvent(new Event("scroll"));
     element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();

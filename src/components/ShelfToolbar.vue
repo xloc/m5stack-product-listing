@@ -82,6 +82,7 @@ const activeFilters = computed(() => {
   }
   return filters;
 });
+const showClearFilters = computed(() => filtersOpen.value && activeFilters.value.length > 1);
 const island = computed(() => [
   "pointer-events-auto flex h-10 min-w-0 items-center rounded-full border border-neutral-200 bg-white text-sm sm:h-11",
   !filtersOpen.value && "shadow-sm",
@@ -197,7 +198,12 @@ onUnmounted(() => {
       ]"
     >
       <div
-        class="relative grid h-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3"
+        class="relative grid h-full items-center gap-1.5 sm:gap-3"
+        :class="
+          showClearFilters
+            ? 'grid-cols-[auto_auto_minmax(0,1fr)_auto]'
+            : 'grid-cols-[auto_auto_minmax(0,1fr)]'
+        "
       >
         <div
           role="search"
@@ -319,36 +325,45 @@ onUnmounted(() => {
             <IconAdjustmentsHorizontal :size="17" stroke="1.8" aria-hidden="true" />
             <span class="hidden sm:inline">筛选</span>
           </button>
-          <template v-if="activeFilters.length">
-            <div
-              role="group"
-              aria-label="已选筛选项"
-              class="flex min-w-0 items-center gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              <button
-                v-for="filter in activeFilters"
-                :key="filter.key"
-                type="button"
-                :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
-                class="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-                :class="filter.tone"
-                @click="filter.remove"
-              >
-                {{ filter.label }} <IconX :size="12" aria-hidden="true" />
-              </button>
-            </div>
+          <div
+            v-if="activeFilters.length"
+            role="group"
+            aria-label="已选筛选项"
+            class="flex min-w-0 items-center gap-1.5 overflow-x-auto py-1 pr-0.5 [scrollbar-width:none] sm:pr-2 [&::-webkit-scrollbar]:hidden"
+          >
             <button
+              v-for="filter in activeFilters"
+              :key="filter.key"
               type="button"
-              aria-label="清除筛选"
-              title="清除筛选"
-              class="flex h-full shrink-0 cursor-pointer items-center rounded-r-full px-1.5 text-xs text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
-              @click="clearFilters"
+              :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
+              class="group/filter-chip relative inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+              :class="filter.tone"
+              @click="filter.remove"
             >
-              <IconFilterOff :size="15" aria-hidden="true" class="lg:hidden" />
-              <span class="hidden whitespace-nowrap lg:inline">清除</span>
+              <span
+                class="pointer-fine:group-hover/filter-chip:opacity-0 pointer-fine:group-focus-visible/filter-chip:opacity-0"
+              >
+                {{ filter.label }}
+              </span>
+              <IconX
+                :size="12"
+                aria-hidden="true"
+                class="pointer-events-none opacity-50 group-focus-visible/filter-chip:opacity-100 pointer-fine:absolute pointer-fine:inset-0 pointer-fine:m-auto pointer-fine:size-3.5 pointer-fine:opacity-0 pointer-fine:group-hover/filter-chip:opacity-100"
+              />
             </button>
-          </template>
+          </div>
         </div>
+        <button
+          v-if="showClearFilters"
+          type="button"
+          aria-label="清除全部筛选"
+          title="清除全部筛选"
+          class="pointer-events-auto inline-flex h-8 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-1.5 text-xs text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
+          @click="clearFilters"
+        >
+          <IconFilterOff :size="15" aria-hidden="true" class="lg:hidden" />
+          <span class="hidden lg:inline">清除全部</span>
+        </button>
       </div>
     </div>
     <div
