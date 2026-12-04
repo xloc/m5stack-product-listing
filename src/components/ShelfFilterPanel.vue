@@ -26,6 +26,10 @@ const features = defineModel<string[]>("features", { required: true });
 const emit = defineEmits<{ close: [] }>();
 
 const featureQuery = ref("");
+const featureGroupOrder = [
+  "compute",
+  ...groups.filter((id) => id !== "featured" && id !== "compute"),
+] as const;
 const familyOptions = computed(() => {
   const available = new Set(props.products.map(productFamily));
   return families.filter((id) => id === "all" || available.has(id));
@@ -45,8 +49,7 @@ const orderedFeatures = computed(() => {
 const groupOptions = computed(() => {
   const search = normalize(featureQuery.value);
   const labels = orderedFeatures.value.filter((label) => normalize(label).includes(search));
-  return groups
-    .filter((id) => id !== "featured")
+  return featureGroupOrder
     .map((id) => ({
       id,
       features: labels.filter((label) => featureGroup(label) === id),
@@ -156,7 +159,7 @@ function reset() {
             :aria-labelledby="'shelf-feature-group-' + group.id"
             class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[5rem_minmax(0,1fr)] @2xl:gap-x-2 @6xl:grid-cols-1"
             :class="
-              group.id === 'connection' || group.id === 'other' ? '@6xl:flex-[1.3]' : '@6xl:flex-1'
+              group.id === 'connection' || group.id === 'other' ? '@6xl:flex-[1.5]' : '@6xl:flex-1'
             "
           >
             <h4
