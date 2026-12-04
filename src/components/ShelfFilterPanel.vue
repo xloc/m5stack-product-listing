@@ -57,7 +57,7 @@ const hasSelection = computed(
   () => category.value !== "all" || family.value !== "all" || features.value.length > 0,
 );
 const segmentRow =
-  "flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-lg bg-neutral-100 p-1 [scrollbar-width:thin]";
+  "flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-lg bg-neutral-100 [scrollbar-width:thin]";
 const segment =
   "flex min-h-8 cursor-pointer items-center whitespace-nowrap rounded-md px-2.5 py-1 text-sm leading-5 text-muted hover:text-ink peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-accent";
 const chipRow = "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]";
