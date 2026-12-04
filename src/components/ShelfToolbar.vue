@@ -34,13 +34,22 @@ const features = defineModel<string[]>("features", { required: true });
 
 const scrolled = ref(false);
 const popup = ref<"filters" | "sort" | null>(null);
-const panelExpanded = ref(false);
+const inlineOpen = ref(false);
+const inlineFilters = ref<HTMLElement | null>(null);
+const filtersOpen = computed(() => inlineOpen.value || popup.value === "filters");
 const input = ref<HTMLInputElement | null>(null);
 const sortButton = ref<HTMLButtonElement | null>(null);
 const sortMenu = ref<HTMLElement | null>(null);
 const filterButton = ref<HTMLButtonElement | null>(null);
 const filterGroup = ref<HTMLElement | null>(null);
 const panel = ref<HTMLElement | null>(null);
+const shortSortLabels: Record<Sort, string> = {
+  name: "名称",
+  sku: "型号",
+  family: "系列",
+  release: "最新发布",
+  "release-asc": "最早发布",
+};
 const activeFilters = computed(() => {
   const filters = features.value.map((feature) => ({
     key: "feature:" + feature,
@@ -82,7 +91,35 @@ let overscrollDistance = 0;
 let lastWheelTime = 0;
 
 function updateScroll() {
-  scrolled.value = window.scrollY > 0;
+  const region = inlineFilters.value;
+  if (inlineOpen.value && region?.offsetHeight && window.scrollY >= region.offsetHeight) {
+    collapseInline(region.contains(document.activeElement));
+    return;
+  }
+  scrolled.value = shelfScrollY() > 0;
+}
+function shelfScrollY() {
+  return Math.max(0, window.scrollY - (inlineFilters.value?.offsetHeight ?? 0));
+}
+defineExpose({ shelfScrollY });
+
+function revealInline(focusPanel = false) {
+  popup.value = null;
+  inlineOpen.value = true;
+  if (focusPanel) {
+    void nextTick(() => inlineFilters.value?.querySelector("h2")?.focus({ preventScroll: true }));
+  }
+}
+function collapseInline(restoreFocus = false) {
+  const top = shelfScrollY();
+  inlineOpen.value = false;
+  // Keep the same part of the list visible after removing the above-header area.
+  void nextTick(() => {
+    if (!filterButton.value) return;
+    window.scrollTo(0, top);
+    scrolled.value = window.scrollY > 0;
+    if (restoreFocus) filterButton.value.focus({ preventScroll: true });
+  });
 }
 function dismissOutside(event: Event) {
   const target = event.target;
@@ -107,19 +144,18 @@ function closePopup() {
   popup.value = null;
   trigger?.focus({ preventScroll: true });
 }
-function showFilters() {
-  panelExpanded.value = !scrolled.value;
-  popup.value = "filters";
-}
 function toggleFilters() {
-  if (popup.value === "filters") closePopup();
-  else showFilters();
+  if (inlineOpen.value) collapseInline(true);
+  else if (popup.value === "filters") closePopup();
+  else if (window.scrollY <= 0) revealInline(true);
+  else popup.value = "filters";
 }
 function escape(event: KeyboardEvent) {
-  if (event.key === "Escape" && popup.value && !event.defaultPrevented) {
-    event.preventDefault();
-    closePopup();
-  }
+  if (event.key !== "Escape" || event.defaultPrevented || (!popup.value && !inlineOpen.value))
+    return;
+  event.preventDefault();
+  if (popup.value) closePopup();
+  else collapseInline(true);
 }
 function showSort() {
   popup.value = "sort";
@@ -162,7 +198,7 @@ function selectSort(key: Sort) {
 }
 function pullDownStart(event: TouchEvent) {
   pullStart = undefined;
-  if (popup.value || window.scrollY > 0 || event.touches.length !== 1) return;
+  if (popup.value || inlineOpen.value || window.scrollY > 0 || event.touches.length !== 1) return;
   if (event.target instanceof HTMLElement && event.target.closest("input, select, button")) return;
   const touch = event.touches[0];
   pullStart = { x: touch.clientX, y: touch.clientY };
@@ -178,13 +214,14 @@ function pullDownMove(event: TouchEvent) {
   if (downward <= Math.abs(touch.clientX - pullStart.x)) return;
   if (downward > 12 && event.cancelable) event.preventDefault();
   if (downward >= 80) {
-    showFilters();
+    revealInline();
     pullStart = undefined;
   }
 }
 function wheelUpAtTop(event: WheelEvent) {
   if (
     popup.value ||
+    inlineOpen.value ||
     window.scrollY > 0 ||
     event.ctrlKey ||
     event.deltaY >= 0 ||
@@ -198,7 +235,7 @@ function wheelUpAtTop(event: WheelEvent) {
   const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
   overscrollDistance -= event.deltaY * unit;
   if (overscrollDistance >= 150) {
-    showFilters();
+    revealInline();
     overscrollDistance = 0;
   }
 }
@@ -224,18 +261,29 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <div v-if="inlineOpen" ref="inlineFilters" class="border-b border-line bg-white px-2 sm:px-6">
+    <ShelfFilterPanel
+      v-model:category="category"
+      v-model:family="family"
+      v-model:features="features"
+      :products="products"
+      inline
+      class="mx-auto max-w-[1160px]"
+      @close="collapseInline(true)"
+    />
+  </div>
   <header
     aria-label="货架工具栏"
-    class="pointer-events-none sticky top-0 z-30 border-b px-2 py-2 sm:px-6 sm:py-2.5"
+    class="pointer-events-none sticky top-0 z-30 h-[var(--shelf-toolbar-height)] border-b px-2 sm:px-6"
     :class="scrolled ? 'border-transparent bg-transparent' : 'border-line bg-white'"
   >
     <div
-      class="relative mx-auto grid max-w-[1160px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 sm:gap-3"
+      class="relative mx-auto grid h-full max-w-[1160px] grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3"
     >
       <div
         role="search"
         :class="island"
-        class="w-[min(15rem,52vw)] gap-1.5 px-2 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:px-3"
+        class="w-[min(15rem,42vw)] gap-1.5 px-1.5 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:px-3"
       >
         <IconSearch :size="16" stroke="1.8" aria-hidden="true" class="shrink-0" />
         <input
@@ -267,53 +315,13 @@ onUnmounted(() => {
         </output>
       </div>
 
-      <div
-        ref="filterGroup"
-        role="group"
-        aria-label="产品筛选"
-        :class="island"
-        class="max-w-full justify-self-start"
-      >
-        <button
-          ref="filterButton"
-          type="button"
-          class="flex h-full shrink-0 cursor-pointer items-center gap-2 rounded-full px-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-3.5"
-          :class="popup === 'filters' && 'bg-neutral-100'"
-          aria-label="筛选"
-          aria-controls="shelf-filters"
-          :aria-expanded="popup === 'filters'"
-          @click="toggleFilters"
-        >
-          <IconAdjustmentsHorizontal :size="17" stroke="1.8" aria-hidden="true" />
-          <span class="hidden sm:inline">筛选</span>
-        </button>
-        <div
-          v-if="activeFilters.length"
-          role="group"
-          aria-label="已选筛选项"
-          class="flex min-w-0 items-center gap-1.5 overflow-x-auto rounded-r-full border-l border-neutral-200 px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <button
-            v-for="filter in activeFilters"
-            :key="filter.key"
-            type="button"
-            :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
-            class="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-            :class="filter.tone"
-            @click="filter.remove"
-          >
-            {{ filter.label }} <IconX :size="12" aria-hidden="true" />
-          </button>
-        </div>
-      </div>
-
       <div class="relative">
         <button
           ref="sortButton"
           type="button"
           :class="island"
-          class="cursor-pointer justify-center gap-2 px-2.5 focus-visible:outline-2 focus-visible:outline-accent sm:px-3.5"
-          aria-label="排序"
+          class="w-20 cursor-pointer justify-between gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:w-44 md:gap-1.5 md:px-3"
+          :aria-label="'排序 · ' + sortLabels[sort]"
           aria-haspopup="menu"
           aria-controls="shelf-sort"
           :aria-expanded="popup === 'sort'"
@@ -322,9 +330,17 @@ onUnmounted(() => {
           @keydown.down.prevent="showSort"
           @keydown.up.prevent="showSort"
         >
-          <IconArrowsSort :size="17" stroke="1.8" aria-hidden="true" />
-          <span class="hidden sm:inline">排序</span>
-          <IconChevronDown :size="13" aria-hidden="true" class="hidden text-muted sm:block" />
+          <IconArrowsSort
+            :size="16"
+            stroke="1.8"
+            aria-hidden="true"
+            class="hidden shrink-0 md:block"
+          />
+          <span class="whitespace-nowrap text-xs md:hidden">{{ shortSortLabels[sort] }}</span>
+          <span class="hidden min-w-0 flex-1 truncate text-left md:block">{{
+            sortLabels[sort]
+          }}</span>
+          <IconChevronDown :size="13" aria-hidden="true" class="shrink-0 text-muted" />
         </button>
         <div
           v-if="popup === 'sort'"
@@ -358,6 +374,46 @@ onUnmounted(() => {
       </div>
 
       <div
+        ref="filterGroup"
+        role="group"
+        aria-label="产品筛选"
+        :class="island"
+        class="max-w-full justify-self-start"
+      >
+        <button
+          ref="filterButton"
+          type="button"
+          class="flex h-full shrink-0 cursor-pointer items-center gap-2 rounded-full px-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-3.5"
+          :class="filtersOpen && 'bg-neutral-100'"
+          aria-label="筛选"
+          aria-controls="shelf-filters"
+          :aria-expanded="filtersOpen"
+          @click="toggleFilters"
+        >
+          <IconAdjustmentsHorizontal :size="17" stroke="1.8" aria-hidden="true" />
+          <span class="hidden sm:inline">筛选</span>
+        </button>
+        <div
+          v-if="activeFilters.length"
+          role="group"
+          aria-label="已选筛选项"
+          class="flex min-w-0 items-center gap-1.5 overflow-x-auto rounded-r-full border-l border-neutral-200 px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <button
+            v-for="filter in activeFilters"
+            :key="filter.key"
+            type="button"
+            :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
+            class="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            :class="filter.tone"
+            @click="filter.remove"
+          >
+            {{ filter.label }} <IconX :size="12" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div
         v-if="popup === 'filters'"
         ref="panel"
         class="pointer-events-auto absolute inset-x-0 top-full mt-2"
@@ -367,7 +423,6 @@ onUnmounted(() => {
           v-model:family="family"
           v-model:features="features"
           :products="products"
-          :expanded="panelExpanded"
           @close="closePopup"
         />
       </div>

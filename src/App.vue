@@ -36,6 +36,7 @@ const zoom = ref(
 const pageSize = 72;
 const limit = ref<number>(Math.max(pageSize, Number(history.state?.shelfLimit) || 0));
 const grid = ref<HTMLElement | null>(null);
+const toolbar = ref<InstanceType<typeof ShelfToolbar> | null>(null);
 const more = ref<HTMLElement | null>(null);
 const route = ref(location.hash);
 const inDetails = computed(() => route.value.startsWith("#/product/"));
@@ -97,7 +98,12 @@ function openProduct(p: Product, event: MouseEvent) {
     return;
   event.preventDefault();
   history.replaceState(
-    { ...history.state, shelfY: scrollY, shelfLimit: limit.value, focusId: p.id },
+    {
+      ...history.state,
+      shelfY: toolbar.value?.shelfScrollY() ?? scrollY,
+      shelfLimit: limit.value,
+      focusId: p.id,
+    },
     "",
   );
   history.pushState({ fromShelf: true }, "", "#/product/" + encodeURIComponent(p.id));
@@ -162,9 +168,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main v-show="!inDetails" aria-label="M5Stack 产品货架" class="w-full">
+  <main
+    v-show="!inDetails"
+    aria-label="M5Stack 产品货架"
+    class="w-full [--shelf-toolbar-height:3.5rem] [overflow-anchor:none] sm:[--shelf-toolbar-height:4rem]"
+  >
     <ShelfToolbar
       v-if="!inDetails"
+      ref="toolbar"
       v-model:query="query"
       v-model:sort="sort"
       v-model:category="category"
@@ -173,52 +184,54 @@ onUnmounted(() => {
       :products="catalog.products"
       :result-count="results.length"
     />
-    <div
-      ref="grid"
-      class="grid touch-pan-y"
-      :style="{
-        gridTemplateColumns: 'repeat(' + columns + ', minmax(0, 1fr))',
-      }"
-      @touchstart.passive="touchStart"
-      @touchmove="touchMove"
-      @touchend.passive="touchEnd"
-      @touchcancel.passive="touchEnd"
-      @wheel="wheel"
-    >
-      <ProductCard
-        v-for="(p, index) in visible"
-        :key="p.id"
-        :product="p"
-        :group="group"
-        :selected="selected"
-        :compact="compact"
-        :eager="index < 8"
-        @open="openProduct"
-      />
-    </div>
-    <section
-      v-if="!results.length"
-      class="grid justify-items-center gap-3 bg-white p-8 text-center sm:p-14"
-    >
-      <IconFilterOff :size="30" stroke="1.5" class="text-muted" />
-      <h2 class="text-xl font-semibold">没有找到匹配的产品</h2>
-      <button
-        v-if="isFiltered"
-        @click="resetFilters"
-        class="cursor-pointer rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent"
+    <div class="min-h-[calc(100dvh-var(--shelf-toolbar-height))]">
+      <div
+        ref="grid"
+        class="grid touch-pan-y"
+        :style="{
+          gridTemplateColumns: 'repeat(' + columns + ', minmax(0, 1fr))',
+        }"
+        @touchstart.passive="touchStart"
+        @touchmove="touchMove"
+        @touchend.passive="touchEnd"
+        @touchcancel.passive="touchEnd"
+        @wheel="wheel"
       >
-        清除搜索与筛选
-      </button>
-    </section>
-    <div ref="more" class="flex justify-center">
-      <button
-        v-if="visible.length < results.length"
-        type="button"
-        @click="loadMore"
-        class="my-5 cursor-pointer rounded-md border border-line bg-white px-4 py-2 text-sm hover:border-ink"
+        <ProductCard
+          v-for="(p, index) in visible"
+          :key="p.id"
+          :product="p"
+          :group="group"
+          :selected="selected"
+          :compact="compact"
+          :eager="index < 8"
+          @open="openProduct"
+        />
+      </div>
+      <section
+        v-if="!results.length"
+        class="grid justify-items-center gap-3 bg-white p-8 text-center sm:p-14"
       >
-        显示更多产品
-      </button>
+        <IconFilterOff :size="30" stroke="1.5" class="text-muted" />
+        <h2 class="text-xl font-semibold">没有找到匹配的产品</h2>
+        <button
+          v-if="isFiltered"
+          @click="resetFilters"
+          class="cursor-pointer rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent"
+        >
+          清除搜索与筛选
+        </button>
+      </section>
+      <div ref="more" class="flex justify-center">
+        <button
+          v-if="visible.length < results.length"
+          type="button"
+          @click="loadMore"
+          class="my-5 cursor-pointer rounded-md border border-line bg-white px-4 py-2 text-sm hover:border-ink"
+        >
+          显示更多产品
+        </button>
+      </div>
     </div>
   </main>
   <ProductDetail v-if="inDetails" :key="route" :product="product" @back="back" />

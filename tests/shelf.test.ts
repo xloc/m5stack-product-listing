@@ -104,8 +104,7 @@ describe("产品货架", () => {
     const card = element("[data-product]");
     const grid = card.parentElement!;
     expect(main.firstElementChild?.tagName).toBe("HEADER");
-    expect(main.firstElementChild?.nextElementSibling).toBe(grid);
-    expect(grid.parentElement).toBe(main);
+    expect(main.firstElementChild?.nextElementSibling).toBe(grid.parentElement);
     expect(element<HTMLInputElement>('input[aria-label="搜索产品"]').value).toBe("K128");
     expect(element('header [role="search"] output').textContent).toContain(
       String(catalog.matchingProducts("K128", "boards", ["触摸屏"]).length),
@@ -119,13 +118,14 @@ describe("产品货架", () => {
     expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
   });
 
-  it("shows separate sticky controls when scrolled and opens filters when overscrolled at the top", async () => {
+  it("reveals filters above the toolbar at the top and scrolls them away without moving the list", async () => {
     await mount();
     const header = element("header");
     const filter = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
     expect(header.classList.contains("bg-white")).toBe(true);
     window.scrollTo(0, 240);
     window.dispatchEvent(new Event("scroll"));
+    window.dispatchEvent(new WheelEvent("wheel", { deltaY: -170 }));
     await nextTick();
     expect(header.classList.contains("bg-transparent")).toBe(true);
     expect(filter.getAttribute("aria-expanded")).toBe("false");
@@ -136,12 +136,22 @@ describe("产品货架", () => {
     await nextTick();
     expect(header.classList.contains("bg-white")).toBe(true);
     expect(filter.getAttribute("aria-expanded")).toBe("true");
-    expect(element("#shelf-filters")).toBeTruthy();
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
+    const region = element("#shelf-filters").parentElement!;
+    expect(region.nextElementSibling).toBe(header);
+    vi.spyOn(region, "offsetHeight", "get").mockReturnValue(320);
+    window.scrollTo(0, 160);
+    window.dispatchEvent(new Event("scroll"));
+    await nextTick();
+    expect(region.isConnected).toBe(true);
+    window.scrollTo(0, 375);
+    window.dispatchEvent(new Event("scroll"));
     await nextTick();
     expect(document.querySelector("#shelf-filters")).toBeNull();
-    expect(document.activeElement).toBe(filter);
+    expect(window.scrollY).toBe(55);
+    expect(filter.getAttribute("aria-expanded")).toBe("false");
 
+    window.scrollTo(0, 0);
+    window.dispatchEvent(new Event("scroll"));
     const touch = (type: string, y: number) => {
       const event = new Event(type, { cancelable: true });
       Object.defineProperty(event, "touches", { value: [{ clientX: 50, clientY: y }] });
@@ -152,6 +162,11 @@ describe("产品货架", () => {
     expect(touch("touchmove", 250).defaultPrevented).toBe(true);
     await nextTick();
     expect(filter.getAttribute("aria-expanded")).toBe("true");
+    expect(element("#shelf-filters").parentElement?.nextElementSibling).toBe(header);
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
+    await nextTick();
+    expect(document.querySelector("#shelf-filters")).toBeNull();
+    expect(document.activeElement).toBe(filter);
   });
 
   it("applies filters without moving their controls and shows only active chips beside the trigger", async () => {
@@ -168,6 +183,7 @@ describe("产品货架", () => {
     trigger.click();
     await nextTick();
     const panel = element("#shelf-filters");
+    expect(element("header").contains(panel)).toBe(true);
     const panelButtons = Array.from(panel.querySelectorAll("fieldset button"));
     button(panel, "开发板").click();
     await nextTick();
@@ -205,9 +221,33 @@ describe("产品货架", () => {
     expect(location.search).not.toContain("feature=");
   });
 
+  it("returns from a product to the list position without counting the revealed area", async () => {
+    await mount("/?q=K128");
+    element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
+    await nextTick();
+    const region = element("#shelf-filters").parentElement!;
+    vi.spyOn(region, "offsetHeight", "get").mockReturnValue(320);
+    expect(document.activeElement).toBe(element("#shelf-filter-heading"));
+    window.scrollTo(0, 280);
+    window.dispatchEvent(new Event("scroll"));
+    element<HTMLAnchorElement>("[data-product]").click();
+    await nextTick();
+    expect(element("#details h1").textContent).toBe("CoreS3");
+    element<HTMLButtonElement>("#details button").click();
+    await vi.waitFor(() => expect(document.querySelector("#details")).toBeNull());
+    expect(document.querySelector("#shelf-filters")).toBeNull();
+    expect(window.scrollY).toBe(0);
+  });
+
   it("offers both date orders in the custom sort menu with unknown dates at the end", async () => {
     await mount();
-    const sortButton = element<HTMLButtonElement>('button[aria-label="排序"]');
+    const sortButton = element<HTMLButtonElement>('button[aria-controls="shelf-sort"]');
+    const search = element('header [role="search"]');
+    const toolbarFilters = element('header [aria-label="产品筛选"]');
+    expect(search.nextElementSibling).toBe(sortButton.parentElement);
+    expect(sortButton.parentElement?.nextElementSibling).toBe(toolbarFilters);
+    expect(sortButton.textContent).toContain("产品名称");
+    const sizeClasses = sortButton.className;
     sortButton.click();
     await nextTick();
     expect(document.querySelector("header select")).toBeNull();
@@ -220,6 +260,8 @@ describe("产品货架", () => {
     await nextTick();
     expect(document.querySelector('[role="menu"]')).toBeNull();
     expect(document.activeElement).toBe(sortButton);
+    expect(sortButton.textContent).toContain("发布日期 · 旧到新");
+    expect(sortButton.className).toBe(sizeClasses);
     expect(location.search).toContain("sort=release-asc");
     const ascending = sortProducts(catalog.products, "release-asc");
     expect(element("[data-product]").dataset.product).toBe(ascending[0].id);
@@ -235,6 +277,8 @@ describe("产品货架", () => {
     newest.click();
     await nextTick();
     expect(location.search).toBe("?sort=release");
+    expect(sortButton.textContent).toContain("发布日期 · 新到旧");
+    expect(sortButton.className).toBe(sizeClasses);
     const descending = sortProducts(catalog.products, "release");
     expect(element("[data-product]").dataset.product).toBe(descending[0].id);
     expect(descending.flatMap((product) => product.releaseDate ?? [])).toEqual(
@@ -261,7 +305,7 @@ describe("产品货架", () => {
     await mount("/?q=nonexistent-product-zzzz&type=boards&family=atom&feature=Wi-Fi");
     expect(document.querySelector("[data-product]")).toBeNull();
     expect(document.body.textContent).toContain("没有找到匹配的产品");
-    element<HTMLButtonElement>("main > section button").click();
+    element<HTMLButtonElement>("main > div > section button").click();
     await nextTick();
     expect(location.search).toBe("");
     expect(document.querySelectorAll("[data-product]").length).toBeGreaterThan(1);

@@ -19,7 +19,7 @@ import ShelfFilterChip from "./ShelfFilterChip.vue";
 
 const props = defineProps<{
   products: Product[];
-  expanded: boolean;
+  inline?: boolean;
 }>();
 const category = defineModel<Category>("category", { required: true });
 const family = defineModel<Family>("family", { required: true });
@@ -57,6 +57,11 @@ const groupOptions = computed(() => {
 const hasSelection = computed(
   () => category.value !== "all" || family.value !== "all" || features.value.length > 0,
 );
+const chipRow = computed(() =>
+  props.inline
+    ? "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]"
+    : "flex flex-wrap gap-1.5",
+);
 function toggleFeature(feature: string) {
   features.value = features.value.includes(feature)
     ? features.value.filter((value) => value !== feature)
@@ -73,10 +78,14 @@ function reset() {
   <section
     id="shelf-filters"
     aria-labelledby="shelf-filter-heading"
-    class="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_14px_42px_rgba(30,40,33,0.16)]"
+    class="bg-white"
+    :class="
+      !inline &&
+      'overflow-hidden rounded-2xl border border-neutral-200 shadow-[0_14px_42px_rgba(30,40,33,0.16)]'
+    "
   >
     <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
-      <h2 id="shelf-filter-heading" class="text-sm font-semibold">筛选产品</h2>
+      <h2 id="shelf-filter-heading" tabindex="-1" class="text-sm font-semibold">筛选产品</h2>
       <button
         type="button"
         :disabled="!hasSelection"
@@ -95,13 +104,15 @@ function reset() {
       </button>
     </div>
     <div
-      class="space-y-5 overflow-auto overscroll-contain p-4 sm:px-5"
-      :class="expanded ? 'max-h-[min(74dvh,40rem)]' : 'max-h-[min(62dvh,32rem)]'"
+      class="p-4 sm:px-5"
+      :class="
+        inline ? 'space-y-3' : 'max-h-[min(62dvh,32rem)] space-y-5 overflow-auto overscroll-contain'
+      "
     >
       <div class="grid gap-4 sm:grid-cols-[1fr_1.35fr] sm:gap-6">
         <fieldset class="min-w-0">
           <legend class="mb-2 text-sm font-medium text-muted">产品类型</legend>
-          <div class="flex flex-wrap gap-1.5">
+          <div :class="chipRow">
             <ShelfFilterChip
               v-for="item in categories"
               :key="item.id"
@@ -114,7 +125,7 @@ function reset() {
         </fieldset>
         <fieldset class="min-w-0">
           <legend class="mb-2 text-sm font-medium text-muted">产品系列</legend>
-          <div class="flex flex-wrap gap-1.5">
+          <div :class="chipRow">
             <ShelfFilterChip
               v-for="id in familyOptions"
               :key="id"
@@ -145,7 +156,7 @@ function reset() {
         <div class="grid gap-4 sm:grid-cols-2 sm:gap-x-6">
           <fieldset v-for="group in groupOptions" :key="group.id" class="min-w-0">
             <legend class="mb-2 text-sm font-medium text-muted">{{ groupLabels[group.id] }}</legend>
-            <div class="flex flex-wrap gap-1.5">
+            <div :class="chipRow">
               <ShelfFilterChip
                 v-for="feature in group.features"
                 :key="feature"
