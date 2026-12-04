@@ -132,7 +132,7 @@ function reset() {
           </div>
         </fieldset>
       </div>
-      <section class="border-t border-line pt-4" aria-labelledby="shelf-feature-heading">
+      <section class="@container border-t border-line pt-4" aria-labelledby="shelf-feature-heading">
         <div class="mb-3 flex items-center justify-between gap-2">
           <h3 id="shelf-feature-heading" class="text-sm font-semibold">功能</h3>
           <label
@@ -148,34 +148,35 @@ function reset() {
             />
           </label>
         </div>
-        <div>
-          <span
+        <div class="grid grid-cols-1 gap-3 @6xl:flex @6xl:items-start @6xl:gap-4">
+          <div
             v-for="group in groupOptions"
             :key="group.id"
             role="group"
             :aria-labelledby="'shelf-feature-group-' + group.id"
+            class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[5rem_minmax(0,1fr)] @2xl:gap-x-2 @6xl:grid-cols-1"
+            :class="
+              group.id === 'connection' || group.id === 'other' ? '@6xl:flex-[1.3]' : '@6xl:flex-1'
+            "
           >
-            <span
-              v-for="(feature, index) in group.features"
-              :key="feature"
-              class="mr-1.5 mb-1.5 inline-flex max-w-full items-center gap-1.5 align-top last:mr-3"
+            <h4
+              :id="'shelf-feature-group-' + group.id"
+              class="text-sm font-semibold @2xl:leading-8 @6xl:leading-5"
             >
-              <span
-                v-if="index === 0"
-                :id="'shelf-feature-group-' + group.id"
-                class="shrink-0 text-sm font-semibold whitespace-nowrap"
-              >
-                {{ groupLabels[group.id] }}
-              </span>
+              {{ groupLabels[group.id] }}
+            </h4>
+            <div class="flex min-w-0 flex-wrap gap-1.5">
               <ShelfFilterChip
+                v-for="feature in group.features"
+                :key="feature"
                 :active="features.includes(feature)"
                 :tone="featureGroupColors[group.id]"
                 @click="toggleFeature(feature)"
               >
                 {{ feature }}
               </ShelfFilterChip>
-            </span>
-          </span>
+            </div>
+          </div>
         </div>
         <p v-if="!groupOptions.length" class="text-sm text-muted">没有匹配的功能。</p>
       </section>
