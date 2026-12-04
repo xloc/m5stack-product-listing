@@ -26,6 +26,11 @@ function element<T extends HTMLElement = HTMLElement>(selector: string) {
 
 beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(980);
+  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(
+    function (this: HTMLElement) {
+      return this.firstElementChild?.id === "shelf-filters" ? 320 : 0;
+    },
+  );
   // The DOM emulator doesn't perform layout. Simulate the shelf width and hit testing.
   vi.spyOn(document, "elementFromPoint").mockReturnValue(null);
 });
@@ -118,54 +123,64 @@ describe("产品货架", () => {
     expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
   });
 
-  it("reveals filters above the toolbar at the top and scrolls them away without moving the list", async () => {
+  it("reveals and folds the above-toolbar filters progressively with wheel or touch", async () => {
     await mount();
-    const header = element("header");
     const filter = element<HTMLButtonElement>('[aria-controls="shelf-filters"]');
-    expect(header.classList.contains("bg-white")).toBe(true);
+    const drawer = element("#shelf-filters").parentElement!.parentElement!;
+    const row = element('header [role="search"]').parentElement!.parentElement!;
+    expect(drawer.nextElementSibling).toBe(row);
+    const wheel = (deltaY: number) => {
+      const event = new WheelEvent("wheel", { deltaY, cancelable: true });
+      window.dispatchEvent(event);
+      return event;
+    };
     window.scrollTo(0, 240);
     window.dispatchEvent(new Event("scroll"));
-    window.dispatchEvent(new WheelEvent("wheel", { deltaY: -170 }));
+    expect(wheel(-30).defaultPrevented).toBe(false);
     await nextTick();
-    expect(header.classList.contains("bg-transparent")).toBe(true);
-    expect(filter.getAttribute("aria-expanded")).toBe("false");
+    expect(drawer.style.height).toBe("0px");
+    expect(drawer.getAttribute("aria-hidden")).toBe("true");
 
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event("scroll"));
-    window.dispatchEvent(new WheelEvent("wheel", { deltaY: -170 }));
+    expect(wheel(-30).defaultPrevented).toBe(true);
     await nextTick();
-    expect(header.classList.contains("bg-white")).toBe(true);
+    expect(drawer.style.height).toBe("30px");
     expect(filter.getAttribute("aria-expanded")).toBe("true");
-    const region = element("#shelf-filters").parentElement!;
-    expect(region.nextElementSibling).toBe(header);
-    vi.spyOn(region, "offsetHeight", "get").mockReturnValue(320);
-    window.scrollTo(0, 160);
-    window.dispatchEvent(new Event("scroll"));
+    wheel(-50);
     await nextTick();
-    expect(region.isConnected).toBe(true);
-    window.scrollTo(0, 375);
-    window.dispatchEvent(new Event("scroll"));
+    expect(drawer.style.height).toBe("80px");
+    wheel(40);
     await nextTick();
-    expect(document.querySelector("#shelf-filters")).toBeNull();
-    expect(window.scrollY).toBe(55);
+    expect(drawer.style.height).toBe("40px");
+    expect(window.scrollY).toBe(0);
+    wheel(65);
+    await nextTick();
+    expect(drawer.style.height).toBe("0px");
+    expect(window.scrollY).toBe(25);
     expect(filter.getAttribute("aria-expanded")).toBe("false");
 
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event("scroll"));
     const touch = (type: string, y: number) => {
       const event = new Event(type, { cancelable: true });
-      Object.defineProperty(event, "touches", { value: [{ clientX: 50, clientY: y }] });
+      Object.defineProperty(event, "touches", {
+        value: [{ clientX: 50, clientY: y, identifier: 1 }],
+      });
       window.dispatchEvent(event);
       return event;
     };
     touch("touchstart", 150);
-    expect(touch("touchmove", 250).defaultPrevented).toBe(true);
+    expect(touch("touchmove", 190).defaultPrevented).toBe(true);
     await nextTick();
-    expect(filter.getAttribute("aria-expanded")).toBe("true");
-    expect(element("#shelf-filters").parentElement?.nextElementSibling).toBe(header);
+    expect(drawer.style.height).toBe("40px");
+    touch("touchmove", 170);
+    await nextTick();
+    expect(drawer.style.height).toBe("20px");
+    touch("touchend", 170);
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", cancelable: true }));
     await nextTick();
-    expect(document.querySelector("#shelf-filters")).toBeNull();
+    expect(drawer.style.height).toBe("0px");
     expect(document.activeElement).toBe(filter);
   });
 
@@ -183,7 +198,11 @@ describe("产品货架", () => {
     trigger.click();
     await nextTick();
     const panel = element("#shelf-filters");
-    expect(element("header").contains(panel)).toBe(true);
+    const drawer = panel.parentElement!.parentElement!;
+    const row = element('header [role="search"]').parentElement!.parentElement!;
+    expect(drawer.nextElementSibling).toBe(row);
+    expect(drawer.style.height).toBe("320px");
+    expect(window.scrollY).toBe(240);
     const panelButtons = Array.from(panel.querySelectorAll("fieldset button"));
     button(panel, "开发板").click();
     await nextTick();
@@ -219,24 +238,35 @@ describe("产品货架", () => {
     await nextTick();
     expect(location.search).toContain("family=atom");
     expect(location.search).not.toContain("feature=");
+
+    vi.spyOn(drawer, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 980, 320));
+    window.dispatchEvent(new WheelEvent("wheel", { deltaY: 70, cancelable: true }));
+    await nextTick();
+    expect(drawer.style.height).toBe("250px");
+    expect(window.scrollY).toBe(240);
+    window.dispatchEvent(new WheelEvent("wheel", { deltaY: 260, cancelable: true }));
+    await nextTick();
+    expect(drawer.style.height).toBe("0px");
+    expect(window.scrollY).toBe(250);
   });
 
-  it("returns from a product to the list position without counting the revealed area", async () => {
-    await mount("/?q=K128");
-    element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
-    await nextTick();
-    const region = element("#shelf-filters").parentElement!;
-    vi.spyOn(region, "offsetHeight", "get").mockReturnValue(320);
-    expect(document.activeElement).toBe(element("#shelf-filter-heading"));
+  it("returns from a product to the same position after using the drawer mid-list", async () => {
+    await mount("/?type=boards&family=core");
     window.scrollTo(0, 280);
     window.dispatchEvent(new Event("scroll"));
-    element<HTMLAnchorElement>("[data-product]").click();
+    element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
+    await nextTick();
+    expect(document.activeElement).toBe(element("#shelf-filter-heading"));
+    const core = catalog.products.find((product) => product.sku === "K128")!;
+    element<HTMLAnchorElement>(`[data-product="${core.id}"]`).click();
     await nextTick();
     expect(element("#details h1").textContent).toBe("CoreS3");
     element<HTMLButtonElement>("#details button").click();
     await vi.waitFor(() => expect(document.querySelector("#details")).toBeNull());
-    expect(document.querySelector("#shelf-filters")).toBeNull();
-    expect(window.scrollY).toBe(0);
+    expect(
+      element("#shelf-filters").parentElement?.parentElement?.getAttribute("aria-hidden"),
+    ).toBe("true");
+    expect(window.scrollY).toBe(280);
   });
 
   it("offers both date orders in the custom sort menu with unknown dates at the end", async () => {

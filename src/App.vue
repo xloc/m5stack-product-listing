@@ -36,7 +36,6 @@ const zoom = ref(
 const pageSize = 72;
 const limit = ref<number>(Math.max(pageSize, Number(history.state?.shelfLimit) || 0));
 const grid = ref<HTMLElement | null>(null);
-const toolbar = ref<InstanceType<typeof ShelfToolbar> | null>(null);
 const more = ref<HTMLElement | null>(null);
 const route = ref(location.hash);
 const inDetails = computed(() => route.value.startsWith("#/product/"));
@@ -100,7 +99,7 @@ function openProduct(p: Product, event: MouseEvent) {
   history.replaceState(
     {
       ...history.state,
-      shelfY: toolbar.value?.shelfScrollY() ?? scrollY,
+      shelfY: scrollY,
       shelfLimit: limit.value,
       focusId: p.id,
     },
@@ -175,7 +174,6 @@ onUnmounted(() => {
   >
     <ShelfToolbar
       v-if="!inDetails"
-      ref="toolbar"
       v-model:query="query"
       v-model:sort="sort"
       v-model:category="category"

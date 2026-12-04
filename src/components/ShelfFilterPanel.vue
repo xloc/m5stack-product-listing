@@ -19,7 +19,6 @@ import ShelfFilterChip from "./ShelfFilterChip.vue";
 
 const props = defineProps<{
   products: Product[];
-  inline?: boolean;
 }>();
 const category = defineModel<Category>("category", { required: true });
 const family = defineModel<Family>("family", { required: true });
@@ -57,11 +56,7 @@ const groupOptions = computed(() => {
 const hasSelection = computed(
   () => category.value !== "all" || family.value !== "all" || features.value.length > 0,
 );
-const chipRow = computed(() =>
-  props.inline
-    ? "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]"
-    : "flex flex-wrap gap-1.5",
-);
+const chipRow = "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]";
 function toggleFeature(feature: string) {
   features.value = features.value.includes(feature)
     ? features.value.filter((value) => value !== feature)
@@ -78,11 +73,7 @@ function reset() {
   <section
     id="shelf-filters"
     aria-labelledby="shelf-filter-heading"
-    class="bg-white"
-    :class="
-      !inline &&
-      'overflow-hidden rounded-2xl border border-neutral-200 shadow-[0_14px_42px_rgba(30,40,33,0.16)]'
-    "
+    class="w-full border-b border-line bg-white"
   >
     <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
       <h2 id="shelf-filter-heading" tabindex="-1" class="text-sm font-semibold">筛选产品</h2>
@@ -103,13 +94,8 @@ function reset() {
         <IconX :size="18" />
       </button>
     </div>
-    <div
-      class="p-4 sm:px-5"
-      :class="
-        inline ? 'space-y-3' : 'max-h-[min(62dvh,32rem)] space-y-5 overflow-auto overscroll-contain'
-      "
-    >
-      <div class="grid gap-4 sm:grid-cols-[1fr_1.35fr] sm:gap-6">
+    <div data-filter-scroll class="max-h-[min(64dvh,36rem)] space-y-3 overflow-y-auto p-4 sm:px-5">
+      <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
         <fieldset class="min-w-0">
           <legend class="mb-2 text-sm font-medium text-muted">产品类型</legend>
           <div :class="chipRow">
