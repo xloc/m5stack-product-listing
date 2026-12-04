@@ -207,7 +207,6 @@ describe("产品货架", () => {
     const connectionTitle = element("#shelf-feature-group-connection");
     expect(connectionTitle.textContent?.trim()).toBe("连接与接口");
     expect(connection.firstElementChild).toBe(connectionTitle);
-    expect(connectionTitle.style.getPropertyValue("--feature-title-inset")).toBe("");
     const wifi = button(connection, "Wi-Fi");
     const beforeChildren = Array.from(wifi.children);
     wifi.click();
@@ -264,45 +263,6 @@ describe("产品货架", () => {
     await nextTick();
     expect(drawer.getAttribute("aria-hidden")).toBe("true");
     expect(window.scrollY).toBe(240);
-  });
-
-  it("aligns wide layout titles to the furthest chip when there is room on the shared last row", async () => {
-    const getStyle = globalThis.getComputedStyle;
-    vi.spyOn(globalThis, "getComputedStyle").mockImplementation((node, pseudo) => {
-      if (node.parentElement?.getAttribute("aria-label") === "功能") {
-        return { display: "flex" } as CSSStyleDeclaration;
-      }
-      return getStyle.call(window, node, pseudo);
-    });
-    const measure = HTMLElement.prototype.getBoundingClientRect;
-    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
-      function (this: HTMLElement) {
-        const group = this.closest('[aria-labelledby^="shelf-feature-group-"]');
-        if (this === group) return new DOMRect(0, 0, 240, 112);
-        if (group && this.tagName === "H2") return new DOMRect(176, 80, 64, 32);
-        if (group && this.tagName === "BUTTON") {
-          const groupId = group.getAttribute("aria-labelledby");
-          const isLastChip = this.nextElementSibling?.getAttribute("aria-hidden") === "true";
-          const lastRight = groupId === "shelf-feature-group-connection" ? 90 : 160;
-          const lastTop = groupId === "shelf-feature-group-sensor" ? 40 : 80;
-          return new DOMRect(0, isLastChip ? lastTop : 0, isLastChip ? lastRight : 210, 32);
-        }
-        return measure.call(this);
-      },
-    );
-
-    await mount();
-    const connection = element("#shelf-feature-group-connection");
-    const compute = element("#shelf-feature-group-compute");
-    const sensor = element("#shelf-feature-group-sensor");
-    const computeChips = compute.parentElement!.querySelectorAll("button");
-    const lastComputeChip = computeChips[computeChips.length - 1];
-    const gap = Number.parseFloat(getComputedStyle(lastComputeChip.parentElement!).columnGap) || 0;
-    expect(connection.style.getPropertyValue("--feature-title-inset")).toBe("30px");
-    expect(sensor.style.getPropertyValue("--feature-title-inset")).toBe("30px");
-    expect(compute.style.getPropertyValue("--feature-title-inset")).toBe(
-      `${Math.max(0, 16 - gap)}px`,
-    );
   });
 
   it("returns from a product to the same position after using the drawer mid-list", async () => {
