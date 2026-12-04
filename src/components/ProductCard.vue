@@ -19,11 +19,9 @@ const props = defineProps<{
   group: Group;
   selected: string[];
   compact: boolean;
-  columns: number;
   eager: boolean;
 }>();
 const failed = ref(false);
-const wide = computed(() => props.product.size === "wide" && props.columns > 2 && !props.compact);
 const chips = computed(() => cardFeatures(props.product, props.group, props.selected));
 const label = computed(() => categoryLabel(props.product.category));
 const family = computed(() => productFamily(props.product));
@@ -40,8 +38,7 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
         .join('，')
     "
     @click="emit('open', product, $event)"
-    class="group relative isolate flex min-h-0 min-w-0 flex-col overflow-hidden border-r border-b border-line bg-white text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-    :class="wide && 'col-span-2'"
+    class="group relative isolate flex aspect-square w-full min-w-0 flex-col self-start overflow-hidden border-r border-b border-line bg-white text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
   >
     <div class="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-[#f2f3ef]">
       <ProductImageLabels v-if="!compact" :product="product" />

@@ -11,9 +11,6 @@ export function useShelfZoom(grid: Ref<HTMLElement | null>, zoom: Ref<number>) {
   });
   const cellWidth = computed(() => width.value / columns.value);
   const compact = computed(() => zoom.value < 80 || cellWidth.value < 140);
-  const rowHeight = computed(() =>
-    Math.round(Math.max(108, cellWidth.value * 0.88) + (compact.value ? 28 : 61)),
-  );
   let observer: ResizeObserver | undefined;
   let revision = 0;
 
@@ -72,5 +69,5 @@ export function useShelfZoom(grid: Ref<HTMLElement | null>, zoom: Ref<number>) {
     observer.observe(grid.value);
   });
   onUnmounted(() => observer?.disconnect());
-  return { columns, rowHeight, compact, touchStart, touchMove, touchEnd, wheel };
+  return { columns, compact, touchStart, touchMove, touchEnd, wheel };
 }

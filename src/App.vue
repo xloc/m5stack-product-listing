@@ -52,10 +52,7 @@ const results = computed(() =>
   candidates.value.filter((p) => selected.value.every((f) => p.features.includes(f))),
 );
 const visible = computed(() => results.value.slice(0, limit.value));
-const { columns, rowHeight, compact, touchStart, touchMove, touchEnd, wheel } = useShelfZoom(
-  grid,
-  zoom,
-);
+const { columns, compact, touchStart, touchMove, touchEnd, wheel } = useShelfZoom(grid, zoom);
 const isFiltered = computed(() =>
   Boolean(
     query.value || selected.value.length || category.value !== "all" || family.value !== "all",
@@ -162,10 +159,9 @@ onUnmounted(() => {
   <main v-show="!inDetails" aria-label="M5Stack 产品货架" class="w-full">
     <div
       ref="grid"
-      class="grid touch-pan-y grid-flow-row-dense items-stretch"
+      class="grid touch-pan-y"
       :style="{
         gridTemplateColumns: 'repeat(' + columns + ', minmax(0, 1fr))',
-        gridAutoRows: rowHeight + 'px',
       }"
       @touchstart.passive="touchStart"
       @touchmove="touchMove"
@@ -180,7 +176,6 @@ onUnmounted(() => {
         :group="group"
         :selected="selected"
         :compact="compact"
-        :columns="columns"
         :eager="index < 8"
         @open="openProduct"
       />

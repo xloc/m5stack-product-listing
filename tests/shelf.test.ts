@@ -165,9 +165,9 @@ describe("产品货架", () => {
     await mount();
     const grid = element("[data-product]").parentElement!;
     const cardputer = catalog.products.find((product) => product.sku === "K132-ADV")!;
-    const wideCard = element(`[data-product="${cardputer.id}"]`);
-    expect(wideCard.classList.contains("col-span-2")).toBe(true);
-    expect(grid.querySelector('[class~="row-span-2"]')).toBeNull();
+    const card = element(`[data-product="${cardputer.id}"]`);
+    expect(card.classList.contains("aspect-square")).toBe(true);
+    expect(grid.querySelector('[class~="col-span-2"], [class~="row-span-2"]')).toBeNull();
     const layout = grid.style.gridTemplateColumns;
     const gesture = (type: string, xs: number[]) => {
       const event = new Event(type, { bubbles: true, cancelable: true });
@@ -182,7 +182,7 @@ describe("产品货架", () => {
     await nextTick();
     expect(location.search).toContain("zoom=60");
     expect(grid.style.gridTemplateColumns).not.toBe(layout);
-    expect(wideCard.classList.contains("col-span-2")).toBe(false);
+    expect(card.classList.contains("aspect-square")).toBe(true);
     gesture("touchend", [140]);
     expect(gesture("touchmove", [130]).defaultPrevented).toBe(false);
   });

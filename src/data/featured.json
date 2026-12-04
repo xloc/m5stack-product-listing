@@ -13,7 +13,6 @@
       "六轴 IMU",
       "microSD"
     ],
-    "size": "normal",
     "image": "/products/K128.webp"
   },
   {
@@ -27,7 +26,6 @@
       "彩屏",
       "Wi-Fi"
     ],
-    "size": "normal",
     "image": "/products/C126.webp"
   },
   {
@@ -41,7 +39,6 @@
       "Wi-Fi",
       "麦克风"
     ],
-    "size": "normal",
     "image": "/products/K016-P-SE.webp"
   },
   {
@@ -56,7 +53,6 @@
       "扬声器",
       "六轴 IMU"
     ],
-    "size": "wide",
     "image": "/products/K132-ADV.webp"
   },
   {
@@ -69,7 +65,6 @@
       "I²C",
       "气体检测"
     ],
-    "size": "normal",
     "image": "/products/U169.webp"
   },
   {
@@ -82,7 +77,6 @@
       "RFID",
       "ESP32-S3"
     ],
-    "size": "normal",
     "image": "/products/K130-V11.webp"
   },
   {
@@ -95,7 +89,6 @@
       "Wi-Fi",
       "RGB LED"
     ],
-    "size": "normal",
     "image": "/products/S007-V033.webp"
   },
   {
@@ -109,7 +102,6 @@
       "麦克风",
       "触摸屏"
     ],
-    "size": "normal",
     "image": "/products/K151.webp"
   },
   {
@@ -123,7 +115,6 @@
       "ESP32-S3",
       "麦克风"
     ],
-    "size": "normal",
     "image": "/products/U174-B.webp"
   },
   {
@@ -137,7 +128,6 @@
       "Wi-Fi",
       "microSD"
     ],
-    "size": "normal",
     "image": "/products/C151.webp"
   },
   {
@@ -149,7 +139,6 @@
       "SPI",
       "SX1262"
     ],
-    "size": "normal",
     "image": "/products/M149.webp"
   },
   {
@@ -161,7 +150,6 @@
       "一分二",
       "20 cm"
     ],
-    "size": "normal",
     "image": "/products/A150.webp"
   },
   {
@@ -175,7 +163,6 @@
       "Wi-Fi",
       "microSD"
     ],
-    "size": "normal",
     "image": "/products/K010-V13.webp"
   },
   {
@@ -188,7 +175,6 @@
       "气压",
       "测距"
     ],
-    "size": "normal",
     "image": "/products/K138-V11.webp"
   },
   {
@@ -201,7 +187,6 @@
       "UART",
       "RGB LED"
     ],
-    "size": "normal",
     "image": "/products/U234.webp"
   },
   {
@@ -214,7 +199,6 @@
       "麦克风",
       "红外发射"
     ],
-    "size": "normal",
     "image": "/products/K129-V11.webp"
   }
 ]

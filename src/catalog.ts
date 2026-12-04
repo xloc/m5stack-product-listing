@@ -46,7 +46,6 @@ export interface Product {
   docs?: string;
   url: string;
   keywords?: string;
-  size?: "wide" | "normal";
   eol?: boolean;
   thumbnail?: string;
   displayImage?: string;
@@ -110,22 +109,11 @@ export function normalize(text: string) {
     .replace(/[\s\p{Pd}_]+/gu, "");
 }
 
-function defaultSize(product: Product): Product["size"] {
-  const dimension = product.specs.find(([key]) =>
-    /^(产品尺寸|外形尺寸|product size|dimensions)$/i.test(key),
-  )?.[1];
-  const match = dimension?.match(/^(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?).*?mm/i);
-  if (!match || product.category === "accessories") return "normal";
-  const long = Math.max(Number(match[1]), Number(match[2]));
-  const short = Math.min(Number(match[1]), Number(match[2]));
-  return long >= 84 && long / short >= 1.5 ? "wide" : "normal";
-}
-
 export function createCatalog(raw: Product[]) {
   const products: Product[] = raw
     .map((product) => {
       const cover = curated.get(product.sku);
-      if (!cover) return { ...product, size: defaultSize(product) };
+      if (!cover) return product;
       return {
         ...product,
         name: cover.name,
@@ -133,7 +121,6 @@ export function createCatalog(raw: Product[]) {
         keywords: [product.name, product.keywords ?? ""].join(" "),
         features: [...new Set([...cover.features, ...product.features])],
         thumbnail: cover.image,
-        size: cover.size as Product["size"],
       };
     })
     .sort((a, b) => rank(a) - rank(b) || Number(!!a.eol) - Number(!!b.eol));

@@ -29,7 +29,7 @@ pnpm preview
 
 ## 产品数据
 
-目录收录同步时 M5Stack 官方商店公开返回的商品，也保留停产条目。一个商品可对应多个销售规格，搜索支持关联的型号。产品分类、功能标签和卡片占格由商店记录、官方文档及精选型号资料整理得出。[M5Stack 商店](https://shop.m5stack.com/collections/all) · [官方产品文档](https://docs.m5stack.com/zh_CN/products)
+目录收录同步时 M5Stack 官方商店公开返回的商品，也保留停产条目。一个商品可对应多个销售规格，搜索支持关联的型号。产品分类和功能标签由商店记录、官方文档及精选型号资料整理得出。[M5Stack 商店](https://shop.m5stack.com/collections/all) · [官方产品文档](https://docs.m5stack.com/zh_CN/products)
 
 产品系列可以和产品类型、功能一起筛选。系列依据商店标签和明确的型号名称整理，Atomic 等专用扩展归入对应的主控体系。缺少明确系列的商品归入「其他」。
 
