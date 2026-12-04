@@ -5,6 +5,7 @@ import {
   IconArrowsSort,
   IconCheck,
   IconChevronDown,
+  IconFilterOff,
   IconSearch,
   IconX,
 } from "@tabler/icons-vue";
@@ -106,6 +107,12 @@ function closeFilters() {
   filtersOpen.value = false;
   filterButton.value?.focus({ preventScroll: true });
 }
+function clearFilters() {
+  category.value = "all";
+  family.value = "all";
+  features.value = [];
+  filterButton.value?.focus({ preventScroll: true });
+}
 function toggleFilters() {
   if (filtersOpen.value) {
     closeFilters();
@@ -113,7 +120,9 @@ function toggleFilters() {
   }
   sortOpen.value = false;
   filtersOpen.value = true;
-  void nextTick(() => content.value?.querySelector("h2")?.focus({ preventScroll: true }));
+  void nextTick(() =>
+    content.value?.querySelector<HTMLElement>("#shelf-filters")?.focus({ preventScroll: true }),
+  );
 }
 function escape(event: KeyboardEvent) {
   if (event.key !== "Escape" || event.defaultPrevented || (!sortOpen.value && !filtersOpen.value))
@@ -190,7 +199,6 @@ onUnmounted(() => {
           v-model:family="family"
           v-model:features="features"
           :products="products"
-          @close="closeFilters"
         />
       </div>
     </div>
@@ -323,24 +331,35 @@ onUnmounted(() => {
             <IconAdjustmentsHorizontal :size="17" stroke="1.8" aria-hidden="true" />
             <span class="hidden sm:inline">筛选</span>
           </button>
-          <div
-            v-if="activeFilters.length"
-            role="group"
-            aria-label="已选筛选项"
-            class="flex min-w-0 items-center gap-1.5 overflow-x-auto rounded-r-full border-l border-neutral-200 px-2 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            <button
-              v-for="filter in activeFilters"
-              :key="filter.key"
-              type="button"
-              :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
-              class="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-              :class="filter.tone"
-              @click="filter.remove"
+          <template v-if="activeFilters.length">
+            <div
+              role="group"
+              aria-label="已选筛选项"
+              class="flex min-w-0 items-center gap-1.5 overflow-x-auto border-l border-neutral-200 py-1 pl-1 [scrollbar-width:none] sm:px-2 [&::-webkit-scrollbar]:hidden"
             >
-              {{ filter.label }} <IconX :size="12" aria-hidden="true" />
+              <button
+                v-for="filter in activeFilters"
+                :key="filter.key"
+                type="button"
+                :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
+                class="inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                :class="filter.tone"
+                @click="filter.remove"
+              >
+                {{ filter.label }} <IconX :size="12" aria-hidden="true" />
+              </button>
+            </div>
+            <button
+              type="button"
+              aria-label="清除筛选"
+              title="清除筛选"
+              class="flex h-full shrink-0 cursor-pointer items-center gap-1 rounded-r-full border-l border-neutral-200 px-1.5 text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
+              @click="clearFilters"
+            >
+              <IconFilterOff :size="15" aria-hidden="true" />
+              <span class="hidden whitespace-nowrap lg:inline">清除筛选</span>
             </button>
-          </div>
+          </template>
         </div>
       </div>
     </div>

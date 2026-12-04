@@ -157,7 +157,7 @@ describe("产品货架", () => {
     await nextTick();
     expect(filter.getAttribute("aria-expanded")).toBe("true");
 
-    element<HTMLButtonElement>('[aria-label="关闭筛选"]').click();
+    filter.click();
     await nextTick();
     expect(filter.getAttribute("aria-expanded")).toBe("false");
     expect(document.activeElement).toBe(filter);
@@ -170,8 +170,8 @@ describe("产品货架", () => {
     expect(document.activeElement).toBe(filter);
   });
 
-  it("applies filters without moving their controls and shows only active chips beside the trigger", async () => {
-    await mount();
+  it("keeps filter controls in place and clears the active chips from the toolbar", async () => {
+    await mount("/?q=atom&sort=release");
     const button = (container: HTMLElement, label: string) =>
       Array.from(container.querySelectorAll("button")).find(
         (item) => item.textContent?.trim() === label,
@@ -184,6 +184,7 @@ describe("产品货架", () => {
     trigger.click();
     await nextTick();
     const panel = element("#shelf-filters");
+    expect(panel.querySelector('input[type="search"]')).toBeNull();
     const drawer = panel.parentElement!.parentElement!;
     const row = element('header [role="search"]').parentElement!.parentElement!;
     expect(drawer.nextElementSibling).toBe(row);
@@ -223,7 +224,9 @@ describe("产品货架", () => {
       cards.every((card) => catalog.byId.get(card.dataset.product!)?.features.includes("Wi-Fi")),
     ).toBe(true);
     const active = element('header [aria-label="已选筛选项"]');
+    const clear = element<HTMLButtonElement>('header [aria-label="清除筛选"]');
     expect(active.parentElement).toBe(toolbarFilters);
+    expect(active.nextElementSibling).toBe(clear);
     expect(
       Array.from(active.querySelectorAll("button")).map((item) => item.textContent?.trim()),
     ).toEqual(["开发板", "Atom", "Wi-Fi"]);
@@ -239,6 +242,19 @@ describe("产品货架", () => {
     expect(location.search).not.toContain("type=");
     expect(location.search).toContain("family=atom");
 
+    boards.click();
+    wifi.click();
+    await nextTick();
+    clear.click();
+    await nextTick();
+    expect(location.search).toBe("?q=atom&sort=release");
+    expect(boards.checked).toBe(false);
+    expect(atom.checked).toBe(false);
+    expect(wifi.getAttribute("aria-pressed")).toBe("false");
+    expect(clear.isConnected).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+
     trigger.click();
     await nextTick();
     expect(drawer.getAttribute("aria-hidden")).toBe("true");
@@ -251,7 +267,7 @@ describe("产品货架", () => {
     window.dispatchEvent(new Event("scroll"));
     element<HTMLButtonElement>('[aria-controls="shelf-filters"]').click();
     await nextTick();
-    expect(document.activeElement).toBe(element("#shelf-filter-heading"));
+    expect(document.activeElement).toBe(element("#shelf-filters"));
     const core = catalog.products.find((product) => product.sku === "K128")!;
     element<HTMLAnchorElement>(`[data-product="${core.id}"]`).click();
     await nextTick();
