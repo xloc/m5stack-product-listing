@@ -208,7 +208,7 @@ onUnmounted(() => {
         <div
           role="search"
           :class="island"
-          class="w-[min(15rem,42vw)] gap-1.5 px-1.5 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:px-3"
+          class="group/search w-[min(15rem,42vw)] gap-1.5 px-1.5 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:px-3"
         >
           <IconSearch :size="16" stroke="1.8" aria-hidden="true" class="shrink-0" />
           <input
@@ -230,7 +230,7 @@ onUnmounted(() => {
             type="button"
             aria-label="清空搜索"
             :disabled="!query"
-            class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-neutral-100 disabled:invisible"
+            class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-ink enabled:hover:bg-neutral-100 disabled:hidden disabled:cursor-default disabled:opacity-40 disabled:group-focus-within/search:grid"
             @click="
               query = '';
               input?.focus();
