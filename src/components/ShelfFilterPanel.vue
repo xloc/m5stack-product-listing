@@ -148,27 +148,34 @@ function reset() {
             />
           </label>
         </div>
-        <div class="flex flex-wrap gap-x-5 gap-y-2">
-          <fieldset v-for="group in groupOptions" :key="group.id" class="w-max min-w-0 max-w-full">
-            <legend class="sr-only">{{ groupLabels[group.id] }}</legend>
-            <div class="flex flex-wrap items-center gap-1.5">
+        <div>
+          <span
+            v-for="group in groupOptions"
+            :key="group.id"
+            role="group"
+            :aria-labelledby="'shelf-feature-group-' + group.id"
+          >
+            <span
+              v-for="(feature, index) in group.features"
+              :key="feature"
+              class="mr-1.5 mb-1.5 inline-flex max-w-full items-center gap-1.5 align-top last:mr-3"
+            >
               <span
-                aria-hidden="true"
-                class="mr-1 shrink-0 text-sm font-semibold whitespace-nowrap"
+                v-if="index === 0"
+                :id="'shelf-feature-group-' + group.id"
+                class="shrink-0 text-sm font-semibold whitespace-nowrap"
               >
                 {{ groupLabels[group.id] }}
               </span>
               <ShelfFilterChip
-                v-for="feature in group.features"
-                :key="feature"
                 :active="features.includes(feature)"
                 :tone="featureGroupColors[group.id]"
                 @click="toggleFeature(feature)"
               >
                 {{ feature }}
               </ShelfFilterChip>
-            </div>
-          </fieldset>
+            </span>
+          </span>
         </div>
         <p v-if="!groupOptions.length" class="text-sm text-muted">没有匹配的功能。</p>
       </section>

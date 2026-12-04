@@ -189,7 +189,9 @@ describe("产品货架", () => {
     expect(drawer.nextElementSibling).toBe(row);
     expect(drawer.getAttribute("aria-hidden")).toBe("false");
     expect(window.scrollY).toBe(240);
-    const panelOptions = Array.from(panel.querySelectorAll("fieldset input, fieldset button"));
+    const options = () =>
+      Array.from(panel.querySelectorAll('fieldset input, [role="group"] button'));
+    const panelOptions = options();
     const boards = element<HTMLInputElement>('input[name="shelf-product-type"][value="boards"]');
     const atom = element<HTMLInputElement>('input[name="shelf-product-family"][value="atom"]');
     boards.click();
@@ -197,9 +199,10 @@ describe("产品货架", () => {
     expect(location.search).toContain("type=boards");
     atom.click();
     await nextTick();
-    const connection = Array.from(panel.querySelectorAll("fieldset")).find(
-      (fieldset) => fieldset.querySelector("legend")?.textContent === "连接与接口",
-    )!;
+    const connection = element('[role="group"][aria-labelledby="shelf-feature-group-connection"]');
+    const connectionTitle = element("#shelf-feature-group-connection");
+    expect(connectionTitle.textContent?.trim()).toBe("连接与接口");
+    expect(connectionTitle.nextElementSibling).toBe(connection.querySelector("button"));
     const wifi = button(connection, "Wi-Fi");
     const beforeChildren = Array.from(wifi.children);
     wifi.click();
@@ -211,9 +214,7 @@ describe("产品货架", () => {
     expect(wifi.getAttribute("aria-pressed")).toBe("true");
     expect(wifi.classList.contains("bg-ink")).toBe(true);
     expect(Array.from(wifi.children)).toEqual(beforeChildren);
-    expect(Array.from(panel.querySelectorAll("fieldset input, fieldset button"))).toEqual(
-      panelOptions,
-    );
+    expect(options()).toEqual(panelOptions);
     expect(window.scrollY).toBe(240);
     expect(panel.isConnected).toBe(true);
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
