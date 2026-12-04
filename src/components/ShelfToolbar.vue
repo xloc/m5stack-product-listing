@@ -214,24 +214,24 @@ onUnmounted(() => {
             autocomplete="off"
             class="w-full min-w-0 text-base text-ink outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
+          <output
+            class="w-8 shrink-0 whitespace-nowrap text-right text-xs tabular-nums sm:w-13"
+            aria-live="polite"
+          >
+            {{ resultCount }} <span class="sr-only sm:not-sr-only">款</span>
+          </output>
           <button
             type="button"
             aria-label="清空搜索"
             :disabled="!query"
-            class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-neutral-100 disabled:invisible"
+            class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-ink hover:bg-neutral-100 disabled:invisible"
             @click="
               query = '';
               input?.focus();
             "
           >
-            <IconX :size="13" />
+            <IconX :size="13" aria-hidden="true" />
           </button>
-          <output
-            class="w-8 shrink-0 whitespace-nowrap border-l border-neutral-200 pl-1.5 text-right text-xs tabular-nums sm:w-13"
-            aria-live="polite"
-          >
-            {{ resultCount }} <span class="sr-only sm:not-sr-only">款</span>
-          </output>
         </div>
 
         <div class="relative">
@@ -323,7 +323,7 @@ onUnmounted(() => {
             <div
               role="group"
               aria-label="已选筛选项"
-              class="flex min-w-0 items-center gap-1.5 overflow-x-auto border-l border-neutral-200 py-1 pl-1 [scrollbar-width:none] sm:px-2 [&::-webkit-scrollbar]:hidden"
+              class="flex min-w-0 items-center gap-1.5 overflow-x-auto py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               <button
                 v-for="filter in activeFilters"
@@ -341,11 +341,11 @@ onUnmounted(() => {
               type="button"
               aria-label="清除筛选"
               title="清除筛选"
-              class="flex h-full shrink-0 cursor-pointer items-center gap-1 rounded-r-full border-l border-neutral-200 px-1.5 text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
+              class="flex h-full shrink-0 cursor-pointer items-center rounded-r-full px-1.5 text-xs text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
               @click="clearFilters"
             >
-              <IconFilterOff :size="15" aria-hidden="true" />
-              <span class="hidden whitespace-nowrap lg:inline">清除筛选</span>
+              <IconFilterOff :size="15" aria-hidden="true" class="lg:hidden" />
+              <span class="hidden whitespace-nowrap lg:inline">清除</span>
             </button>
           </template>
         </div>

@@ -106,7 +106,9 @@ describe("产品货架", () => {
     expect(main.firstElementChild?.tagName).toBe("HEADER");
     expect(main.firstElementChild?.nextElementSibling).toBe(grid.parentElement);
     expect(element<HTMLInputElement>('input[aria-label="搜索产品"]').value).toBe("K128");
-    expect(element('header [role="search"] output').textContent).toContain(
+    const resultCount = element('header [role="search"] output');
+    expect(resultCount.nextElementSibling).toBe(element('[aria-label="清空搜索"]'));
+    expect(resultCount.textContent).toContain(
       String(catalog.matchingProducts("K128", "boards", ["触摸屏"]).length),
     );
     expect(grid.style.gap).toBe("");
