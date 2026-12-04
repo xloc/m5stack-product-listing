@@ -56,6 +56,10 @@ const groupOptions = computed(() => {
 const hasSelection = computed(
   () => category.value !== "all" || family.value !== "all" || features.value.length > 0,
 );
+const segmentRow =
+  "flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-lg bg-neutral-100 p-1 [scrollbar-width:thin]";
+const segment =
+  "flex min-h-8 cursor-pointer items-center whitespace-nowrap rounded-md px-2.5 py-1 text-sm leading-5 text-muted hover:text-ink peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-accent";
 const chipRow = "flex gap-1.5 overflow-x-auto overscroll-x-contain py-1 [scrollbar-width:thin]";
 function toggleFeature(feature: string) {
   features.value = features.value.includes(feature)
@@ -95,31 +99,35 @@ function reset() {
       </button>
     </div>
     <div class="max-h-[min(64dvh,36rem)] space-y-3 overflow-y-auto p-4 sm:px-5">
-      <div class="grid gap-4 sm:grid-cols-2 sm:gap-6">
-        <fieldset class="min-w-0">
-          <legend class="mb-2 text-sm font-medium text-muted">产品类型</legend>
-          <div :class="chipRow">
-            <ShelfFilterChip
-              v-for="item in categories"
-              :key="item.id"
-              :active="category === item.id"
-              @click="category = item.id"
-            >
-              {{ item.label }}
-            </ShelfFilterChip>
+      <div class="flex flex-wrap gap-2">
+        <fieldset class="w-max min-w-0 max-w-full">
+          <legend class="sr-only">产品类型</legend>
+          <div :class="segmentRow">
+            <label v-for="item in categories" :key="item.id" class="relative shrink-0">
+              <input
+                v-model="category"
+                type="radio"
+                name="shelf-product-type"
+                :value="item.id"
+                class="peer sr-only"
+              />
+              <span :class="segment">{{ item.label }}</span>
+            </label>
           </div>
         </fieldset>
-        <fieldset class="min-w-0">
-          <legend class="mb-2 text-sm font-medium text-muted">产品系列</legend>
-          <div :class="chipRow">
-            <ShelfFilterChip
-              v-for="id in familyOptions"
-              :key="id"
-              :active="family === id"
-              @click="family = id"
-            >
-              {{ familyLabels[id] }}
-            </ShelfFilterChip>
+        <fieldset class="w-max min-w-0 max-w-full">
+          <legend class="sr-only">产品系列</legend>
+          <div :class="segmentRow">
+            <label v-for="id in familyOptions" :key="id" class="relative shrink-0">
+              <input
+                v-model="family"
+                type="radio"
+                name="shelf-product-family"
+                :value="id"
+                class="peer sr-only"
+              />
+              <span :class="segment">{{ familyLabels[id] }}</span>
+            </label>
           </div>
         </fieldset>
       </div>

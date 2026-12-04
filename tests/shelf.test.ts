@@ -189,11 +189,13 @@ describe("产品货架", () => {
     expect(drawer.nextElementSibling).toBe(row);
     expect(drawer.getAttribute("aria-hidden")).toBe("false");
     expect(window.scrollY).toBe(240);
-    const panelButtons = Array.from(panel.querySelectorAll("fieldset button"));
-    button(panel, "开发板").click();
+    const panelOptions = Array.from(panel.querySelectorAll("fieldset input, fieldset button"));
+    const boards = element<HTMLInputElement>('input[name="shelf-product-type"][value="boards"]');
+    const atom = element<HTMLInputElement>('input[name="shelf-product-family"][value="atom"]');
+    boards.click();
     await nextTick();
     expect(location.search).toContain("type=boards");
-    button(panel, "Atom").click();
+    atom.click();
     await nextTick();
     const connection = Array.from(panel.querySelectorAll("fieldset")).find(
       (fieldset) => fieldset.querySelector("legend")?.textContent === "连接与接口",
@@ -204,10 +206,14 @@ describe("产品货架", () => {
     await nextTick();
     expect(location.search).toContain("family=atom");
     expect(location.search).toContain("feature=Wi-Fi");
+    expect(boards.checked).toBe(true);
+    expect(atom.checked).toBe(true);
     expect(wifi.getAttribute("aria-pressed")).toBe("true");
     expect(wifi.classList.contains("bg-ink")).toBe(true);
     expect(Array.from(wifi.children)).toEqual(beforeChildren);
-    expect(Array.from(panel.querySelectorAll("fieldset button"))).toEqual(panelButtons);
+    expect(Array.from(panel.querySelectorAll("fieldset input, fieldset button"))).toEqual(
+      panelOptions,
+    );
     expect(window.scrollY).toBe(240);
     expect(panel.isConnected).toBe(true);
     const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
@@ -224,6 +230,13 @@ describe("产品货架", () => {
     await nextTick();
     expect(location.search).toContain("family=atom");
     expect(location.search).not.toContain("feature=");
+
+    element<HTMLInputElement>('input[name="shelf-product-type"][value="all"]').click();
+    await nextTick();
+    expect(boards.checked).toBe(false);
+    expect(atom.checked).toBe(true);
+    expect(location.search).not.toContain("type=");
+    expect(location.search).toContain("family=atom");
 
     trigger.click();
     await nextTick();
