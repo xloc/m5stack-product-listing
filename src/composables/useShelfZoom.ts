@@ -5,12 +5,11 @@ export const maxZoom = 155;
 
 export function useShelfZoom(grid: Ref<HTMLElement | null>, zoom: Ref<number>) {
   const width = ref(0);
-  const gap = computed(() => (width.value < 600 ? 10 : 14));
   const columns = computed(() => {
     const unit = ((width.value < 600 ? 166 : 200) * zoom.value) / 100;
-    return Math.max(1, Math.round((width.value + gap.value) / (unit + gap.value)));
+    return Math.max(1, Math.round(width.value / unit));
   });
-  const cellWidth = computed(() => (width.value - (columns.value - 1) * gap.value) / columns.value);
+  const cellWidth = computed(() => width.value / columns.value);
   const compact = computed(() => zoom.value < 80 || cellWidth.value < 140);
   const rowHeight = computed(() =>
     Math.round(Math.max(108, cellWidth.value * 0.88) + (compact.value ? 28 : 61)),
@@ -73,5 +72,5 @@ export function useShelfZoom(grid: Ref<HTMLElement | null>, zoom: Ref<number>) {
     observer.observe(grid.value);
   });
   onUnmounted(() => observer?.disconnect());
-  return { gap, columns, rowHeight, compact, setZoom, touchStart, touchMove, touchEnd, wheel };
+  return { columns, rowHeight, compact, touchStart, touchMove, touchEnd, wheel };
 }

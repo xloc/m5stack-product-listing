@@ -97,66 +97,55 @@ describe("产品货架", () => {
     expect(catalog.matchingProducts("Core S3", "boards").length).toBeGreaterThan(0);
   });
 
-  it("combines search and feature filters; changing chip preferences keeps the same results", async () => {
-    await mount("/?q=K128&type=boards&feature=" + encodeURIComponent("触摸屏"));
-    const cards = () => Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-product]"));
-    const original = cards().map((c) => c.dataset.product);
-    expect(original.length).toBeGreaterThan(0);
-    const picker = element<HTMLSelectElement>('select[aria-label="卡片显示的功能类别"]');
-    picker.value = "connection";
-    picker.dispatchEvent(new Event("change"));
-    await nextTick();
-    expect(cards().map((c) => c.dataset.product)).toEqual(original);
-    const core = cards().find((c) => c.textContent?.includes("CoreS3"))!;
-    expect(core.textContent).toContain("Wi-Fi");
-    expect(core.textContent).toContain("触摸屏");
-
-    const input = element<HTMLInputElement>("input[type=search]");
-    input.value = "nonexistent-product-zzzz";
-    input.dispatchEvent(new Event("input"));
-    await nextTick();
-    expect(cards()).toHaveLength(0);
-    expect(document.body.textContent).toContain("没有找到匹配的产品");
-    element<HTMLButtonElement>("main section button").click();
-    await nextTick();
-    expect(cards().length).toBeGreaterThan(1);
+  it("uses the full-width grid without navigation or filter controls and applies search URLs", async () => {
+    await mount("/?q=K128&type=boards&labels=connection&feature=" + encodeURIComponent("触摸屏"));
+    const main = element('main[aria-label="M5Stack 产品货架"]');
+    const card = element("[data-product]");
+    const grid = card.parentElement!;
+    expect(main.firstElementChild).toBe(grid);
+    expect(document.querySelector("header, nav, aside, dialog, input, select")).toBeNull();
+    expect(grid.style.gap).toBe("");
+    expect(card.classList.contains("border-r")).toBe(true);
+    expect(card.classList.contains("border-b")).toBe(true);
+    expect(card.textContent).toContain("CoreS3");
+    expect(card.textContent).toContain("Wi-Fi");
+    expect(card.textContent).toContain("触摸屏");
+    expect(card.querySelector('[data-feature="摄像头"]')).toBeNull();
   });
 
-  it("combines series with product type and features and allows removing the series", async () => {
+  it("combines series with product type and features from the URL", async () => {
     await mount("/?type=boards&family=atom&feature=Wi-Fi");
-    const series = element<HTMLSelectElement>('select[aria-label="产品系列"]');
-    const cards = () =>
-      Array.from(document.querySelectorAll<HTMLElement>("[data-product]")).map((card) =>
-        catalog.byId.get(card.dataset.product!)!,
-      );
-    expect(series.value).toBe("atom");
-    expect(cards().some((p) => p.sku === "C126")).toBe(true);
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]")).map((card) =>
+      catalog.byId.get(card.dataset.product!)!,
+    );
+    expect(cards.some((p) => p.sku === "C126")).toBe(true);
     expect(
-      cards().every(
+      cards.every(
         (p) => p.family === "atom" && p.category === "boards" && p.features.includes("Wi-Fi"),
       ),
     ).toBe(true);
     expect(element('[title="产品系列 · Atom"]')).toBeTruthy();
+  });
 
-    series.value = "core";
-    series.dispatchEvent(new Event("change"));
+  it("recovers from an empty result reached through a filtered link", async () => {
+    await mount("/?q=nonexistent-product-zzzz&type=boards&family=atom&feature=Wi-Fi");
+    expect(document.querySelector("[data-product]")).toBeNull();
+    expect(document.body.textContent).toContain("没有找到匹配的产品");
+    element<HTMLButtonElement>("main section button").click();
     await nextTick();
-    expect(location.search).toContain("family=core");
-    expect(cards().some((p) => p.sku === "K128")).toBe(true);
-    element<HTMLButtonElement>('[aria-label="移除系列筛选：Core"]').click();
-    await nextTick();
-    expect(location.search).not.toContain("family=");
-    expect(cards().some((p) => p.sku === "K128")).toBe(true);
-    expect(cards().some((p) => p.sku === "C126")).toBe(true);
+    expect(location.search).toBe("");
+    expect(document.querySelectorAll("[data-product]").length).toBeGreaterThan(1);
   });
 
   it("changes grid density and restores the shelf entry, focus and filters after detail navigation", async () => {
     await mount("/?type=boards");
-    const slider = element<HTMLInputElement>("input[type=range]");
-    slider.value = "65";
-    slider.dispatchEvent(new Event("input"));
+    const grid = element("[data-product]").parentElement!;
+    const zoomWheel = new WheelEvent("wheel", { deltaY: 112, cancelable: true });
+    Object.defineProperty(zoomWheel, "ctrlKey", { value: true });
+    grid.dispatchEvent(zoomWheel);
     await nextTick();
     expect(location.search).toContain("zoom=65");
+    const layout = grid.style.gridTemplateColumns;
     const card = element<HTMLAnchorElement>("[data-product]");
     window.scrollTo(0, 650);
     card.click();
@@ -166,7 +155,8 @@ describe("产品货架", () => {
     element<HTMLButtonElement>("#details button").click();
     await vi.waitFor(() => expect(document.querySelector("#details")).toBeNull());
     expect(location.search).toContain("type=boards");
-    expect(slider.value).toBe("65");
+    expect(location.search).toContain("zoom=65");
+    expect(grid.style.gridTemplateColumns).toBe(layout);
     expect(document.activeElement).toBe(card);
     expect(scrollY).toBe(650);
   });
@@ -190,7 +180,7 @@ describe("产品货架", () => {
     gesture("touchstart", [100, 300]);
     expect(gesture("touchmove", [140, 260]).defaultPrevented).toBe(true);
     await nextTick();
-    expect(element<HTMLInputElement>("input[type=range]").value).toBe("60");
+    expect(location.search).toContain("zoom=60");
     expect(grid.style.gridTemplateColumns).not.toBe(layout);
     expect(wideCard.classList.contains("col-span-2")).toBe(false);
     gesture("touchend", [140]);
