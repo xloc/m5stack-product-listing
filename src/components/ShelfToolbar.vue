@@ -201,7 +201,7 @@ onUnmounted(() => {
       "
     >
       <div
-        class="relative mx-auto grid h-full max-w-[1160px] grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3"
+        class="relative grid h-full grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-3"
       >
         <div
           role="search"
