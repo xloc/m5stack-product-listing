@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
 import {
   categories,
   families,
@@ -47,6 +47,51 @@ const groupOptions = computed(() => {
     }))
     .filter((group) => group.features.length);
 });
+const featureGroups = ref<HTMLElement | null>(null);
+
+function alignFeatureTitles(container: HTMLElement) {
+  if (getComputedStyle(container).display !== "flex") return;
+
+  const positions: { title: HTMLElement; inset: number }[] = [];
+  for (const group of container.children) {
+    const title = group.querySelector("h2");
+    const chips = Array.from(group.querySelectorAll("button"));
+    const lastChip = chips.pop();
+    if (!title || !lastChip?.parentElement) continue;
+
+    const titleBounds = title.getBoundingClientRect();
+    const groupBounds = group.getBoundingClientRect();
+    const lastChipBounds = lastChip.getBoundingClientRect();
+    const rightmostChip = Math.max(
+      lastChipBounds.right,
+      ...chips.map((chip) => chip.getBoundingClientRect().right),
+    );
+    const gap = Number.parseFloat(getComputedStyle(lastChip.parentElement).columnGap) || 0;
+    // Shorter columns have no chips on the shared bottom row.
+    const availableLeft =
+      lastChipBounds.bottom > titleBounds.top ? lastChipBounds.right + gap : groupBounds.left;
+    const titleEdge = Math.max(rightmostChip, availableLeft + titleBounds.width);
+    const inset = Math.max(0, groupBounds.right - titleEdge);
+    positions.push({ title, inset });
+  }
+  for (const { title, inset } of positions) {
+    title.style.setProperty("--feature-title-inset", `${inset}px`);
+  }
+}
+
+watch(
+  [featureGroups, groupOptions],
+  ([container], _, onCleanup) => {
+    if (!container) return;
+    const observer = new ResizeObserver(() => alignFeatureTitles(container));
+    observer.observe(container);
+    for (const element of container.querySelectorAll("button, h2")) observer.observe(element);
+    alignFeatureTitles(container);
+    onCleanup(() => observer.disconnect());
+  },
+  { flush: "post" },
+);
+
 const segmentRow =
   "flex gap-0.5 overflow-x-auto overscroll-x-contain rounded-lg bg-neutral-100 [scrollbar-width:thin]";
 const segment =
@@ -101,33 +146,47 @@ function toggleFeature(feature: string) {
         </fieldset>
       </div>
       <section v-if="groupOptions.length" class="@container" aria-label="功能">
-        <div class="grid grid-cols-1 gap-3 @6xl:flex @6xl:items-start @6xl:gap-4">
+        <div
+          ref="featureGroups"
+          class="grid grid-cols-1 gap-3 @6xl:flex @6xl:items-stretch @6xl:gap-4"
+        >
           <div
             v-for="group in groupOptions"
             :key="group.id"
             role="group"
             :aria-labelledby="'shelf-feature-group-' + group.id"
-            class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[5rem_minmax(0,1fr)] @2xl:gap-x-2 @6xl:grid-cols-1"
+            class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[5rem_minmax(0,1fr)] @2xl:gap-x-2 @6xl:relative @6xl:block"
             :class="
               group.id === 'connection' || group.id === 'other' ? '@6xl:flex-[1.5]' : '@6xl:flex-1'
             "
           >
             <h2
               :id="'shelf-feature-group-' + group.id"
-              class="text-sm font-semibold @2xl:leading-8 @6xl:leading-5"
+              class="text-sm font-semibold @2xl:leading-8 @6xl:absolute @6xl:right-0 @6xl:bottom-0 @6xl:flex @6xl:h-8 @6xl:-translate-x-[var(--feature-title-inset,0px)] @6xl:items-center @6xl:leading-5 @6xl:whitespace-nowrap"
             >
               {{ groupLabels[group.id] }}
             </h2>
             <div class="flex min-w-0 flex-wrap gap-1.5">
-              <ShelfFilterChip
-                v-for="feature in group.features"
+              <div
+                v-for="(feature, index) in group.features"
                 :key="feature"
-                :active="features.includes(feature)"
-                :tone="featureGroupColors[group.id]"
-                @click="toggleFeature(feature)"
+                class="flex max-w-full items-center gap-1.5"
               >
-                {{ feature }}
-              </ShelfFilterChip>
+                <ShelfFilterChip
+                  :active="features.includes(feature)"
+                  :tone="featureGroupColors[group.id]"
+                  @click="toggleFeature(feature)"
+                >
+                  {{ feature }}
+                </ShelfFilterChip>
+                <span
+                  v-if="index === group.features.length - 1"
+                  aria-hidden="true"
+                  class="invisible hidden shrink-0 text-sm font-semibold whitespace-nowrap @6xl:inline"
+                >
+                  {{ groupLabels[group.id] }}
+                </span>
+              </div>
             </div>
           </div>
         </div>
