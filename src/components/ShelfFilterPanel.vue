@@ -20,7 +20,6 @@ import ShelfFilterChip from "./ShelfFilterChip.vue";
 const props = defineProps<{
   candidates: Product[];
   availableFamilies: ReadonlySet<ProductFamily>;
-  resultCount: number;
   expanded: boolean;
 }>();
 const category = defineModel<Category>("category", { required: true });
@@ -74,7 +73,6 @@ function reset() {
   >
     <div class="flex items-center gap-2 border-b border-line px-4 py-2.5 sm:px-5">
       <h2 id="shelf-filter-heading" class="text-sm font-semibold">筛选产品</h2>
-      <output aria-live="polite" class="text-xs text-muted">{{ resultCount }} 款</output>
       <button
         type="button"
         :disabled="!hasSelection"

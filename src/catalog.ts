@@ -37,7 +37,8 @@ export const sortLabels = {
   name: "产品名称",
   sku: "产品型号",
   family: "产品系列",
-  release: "发布日期",
+  release: "发布日期 · 新到旧",
+  "release-asc": "发布日期 · 旧到新",
 } as const;
 export type Sort = keyof typeof sortLabels;
 export const sorts = Object.keys(sortLabels) as Sort[];
@@ -114,12 +115,14 @@ export const productFamily = (p: Product): ProductFamily => p.family ?? "other";
 const sortCollator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
 
 export function sortProducts(products: Product[], sort: Sort) {
-  if (sort === "release") {
-    return [...products].sort(
-      (a, b) =>
-        (b.releaseDate ?? "").localeCompare(a.releaseDate ?? "") ||
-        sortCollator.compare(a.name, b.name),
-    );
+  if (sort === "release" || sort === "release-asc") {
+    const direction = sort === "release" ? -1 : 1;
+    return [...products].sort((a, b) => {
+      const missing = Number(!a.releaseDate) - Number(!b.releaseDate);
+      if (missing) return missing;
+      const date = a.releaseDate && b.releaseDate ? a.releaseDate.localeCompare(b.releaseDate) : 0;
+      return direction * date || sortCollator.compare(a.name, b.name);
+    });
   }
   if (sort === "family") {
     return [...products].sort(

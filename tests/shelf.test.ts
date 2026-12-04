@@ -104,8 +104,12 @@ describe("产品货架", () => {
     const card = element("[data-product]");
     const grid = card.parentElement!;
     expect(main.firstElementChild?.tagName).toBe("HEADER");
+    expect(main.firstElementChild?.nextElementSibling).toBe(grid);
     expect(grid.parentElement).toBe(main);
     expect(element<HTMLInputElement>('input[aria-label="搜索产品"]').value).toBe("K128");
+    expect(element("header label output").textContent).toContain(
+      String(catalog.matchingProducts("K128", "boards", ["触摸屏"]).length),
+    );
     expect(grid.style.gap).toBe("");
     expect(card.classList.contains("border-r")).toBe(true);
     expect(card.classList.contains("border-b")).toBe(true);
@@ -178,28 +182,49 @@ describe("产品货架", () => {
     expect(
       cards.every((card) => catalog.byId.get(card.dataset.product!)?.features.includes("Wi-Fi")),
     ).toBe(true);
+    expect(element('header [aria-label="移除系列筛选 · Atom"]')).toBeTruthy();
+    element<HTMLButtonElement>('header [aria-label="移除功能筛选 · Wi-Fi"]').click();
+    await nextTick();
+    expect(location.search).toContain("family=atom");
+    expect(location.search).not.toContain("feature=");
   });
 
-  it("sorts by the official release date with unknown dates at the end", async () => {
+  it("offers both date orders in the custom sort menu with unknown dates at the end", async () => {
     await mount();
-    const picker = element<HTMLSelectElement>('select[aria-label="排序"]');
-    expect(picker.value).toBe("name");
-    expect(Array.from(picker.options).map((option) => option.value)).toEqual([
-      "name",
-      "sku",
-      "family",
-      "release",
-    ]);
-    picker.value = "release";
-    picker.dispatchEvent(new Event("change"));
+    const sortButton = element<HTMLButtonElement>('button[aria-label="排序"]');
+    sortButton.click();
     await nextTick();
-    expect(location.search).toContain("sort=release");
-    const firstCard = element("[data-product]");
-    const all = sortProducts(catalog.products, "release");
-    const dates = all.map((product) => product.releaseDate ?? "");
-    expect(dates).toEqual([...dates].sort().reverse());
-    expect(firstCard.dataset.product).toBe(all[0].id);
-    expect(dates.at(-1)).toBe("");
+    expect(document.querySelector("header select")).toBeNull();
+    const menu = element('[role="menu"]');
+    expect(menu.querySelector('[aria-checked="true"]')?.textContent?.trim()).toBe("产品名称");
+    menu.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    const oldest = document.activeElement as HTMLButtonElement;
+    expect(oldest.textContent?.trim()).toBe("发布日期 · 旧到新");
+    oldest.click();
+    await nextTick();
+    expect(document.querySelector('[role="menu"]')).toBeNull();
+    expect(document.activeElement).toBe(sortButton);
+    expect(location.search).toContain("sort=release-asc");
+    const ascending = sortProducts(catalog.products, "release-asc");
+    expect(element("[data-product]").dataset.product).toBe(ascending[0].id);
+    const knownDates = ascending.flatMap((product) => product.releaseDate ?? []);
+    expect(knownDates).toEqual([...knownDates].sort());
+    expect(ascending.at(-1)?.releaseDate).toBeUndefined();
+
+    sortButton.click();
+    await nextTick();
+    const newest = Array.from(element('[role="menu"]').querySelectorAll("button")).find(
+      (item) => item.textContent?.trim() === "发布日期 · 新到旧",
+    )!;
+    newest.click();
+    await nextTick();
+    expect(location.search).toBe("?sort=release");
+    const descending = sortProducts(catalog.products, "release");
+    expect(element("[data-product]").dataset.product).toBe(descending[0].id);
+    expect(descending.flatMap((product) => product.releaseDate ?? [])).toEqual(
+      knownDates.reverse(),
+    );
+    expect(descending.at(-1)?.releaseDate).toBeUndefined();
   });
 
   it("combines series with product type and features from the URL", async () => {

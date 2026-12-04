@@ -33,7 +33,7 @@ pnpm preview
 
 产品系列可以和产品类型、功能一起筛选。系列依据商店标签和明确的型号名称整理，Atomic 等专用扩展归入对应的主控体系。缺少明确系列的商品归入「其他」。
 
-已知的发布日期按 SKU 对照官方发布历史。按发布日期排序时，较新的产品排在前面，缺少日期的产品排在末尾。[M5Stack 产品发布历史](https://docs.m5stack.com/zh_CN/history)
+已知的发布日期按 SKU 对照官方发布历史。发布日期支持从新到旧、从旧到新排序，缺少日期的产品均排在末尾。[M5Stack 产品发布历史](https://docs.m5stack.com/zh_CN/history)
 
 在可访问官方商店与文档的网络环境中运行 `pnpm catalog:sync`，即可用 Python 3 更新 `src/data/catalog.json`。更新脚本先生成完整快照，再替换旧文件。部分产品的中文介绍、精选标签和本地图片路径在 `src/data/featured.json` 中维护，本地实物图位于 `public/products/`。其他产品图片从官方商店 CDN 加载，并按照片分别裁切以突出产品。
 
