@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { IconChevronLeft, IconBook2, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
+import { IconBook2, IconChevronLeft, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
 import {
   categoryLabel,
   featureGroup,
@@ -9,51 +9,49 @@ import {
   groups,
   imageClipPath,
   imageUrl,
-  productFamily,
   type Product,
 } from "../catalog";
+import { groupSpecifications, highlightSpecifications } from "../productSpecifications";
 import ProductImageLabels from "./ProductImageLabels.vue";
 
 const props = defineProps<{ product?: Product }>();
 const emit = defineEmits<{ back: [] }>();
 const failed = ref(false);
-const family = computed(() => (props.product ? productFamily(props.product) : "other"));
-const specifications = computed(() => {
-  const product = props.product;
-  if (!product) return [];
-  const rows = [["产品型号", product.sku]];
-  if (product.releaseDate) rows.push(["发布日期", product.releaseDate]);
-  return [...rows, ...product.specs];
-});
-const sections = computed(() =>
-  groups
-    .filter((g) => g !== "featured")
-    .map((g) => ({
-      id: g,
-      name: groupLabels[g],
-      features: props.product?.features.filter((f) => featureGroup(f) === g) ?? [],
+const specificationGroups = computed(() => groupSpecifications(props.product?.specs ?? []));
+const highlights = computed(() => (props.product ? highlightSpecifications(props.product) : []));
+const featureGroupOrder = [
+  "compute",
+  ...groups.filter((id) => id !== "featured" && id !== "compute"),
+] as const;
+const featureSections = computed(() =>
+  featureGroupOrder
+    .map((id) => ({
+      id,
+      name: groupLabels[id],
+      features: props.product?.features.filter((feature) => featureGroup(feature) === id) ?? [],
     }))
-    .filter((g) => g.features.length),
+    .filter(({ features }) => features.length),
 );
+const actionClass =
+  "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-neutral-200 px-3 text-sm hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent";
 </script>
 
 <template>
-  <main id="details" class="mx-auto max-w-[1300px] px-4 py-7 sm:px-8 lg:px-12">
-    <button
-      type="button"
-      @click="emit('back')"
-      class="mb-6 inline-flex cursor-pointer items-center gap-1 rounded-md py-1 pr-3 text-sm text-muted hover:text-accent"
-    >
-      <IconChevronLeft :size="17" />返回货架
-    </button>
+  <main id="details" class="flex min-h-dvh flex-col bg-white">
+    <header class="mx-auto flex h-14 w-full max-w-7xl items-center px-4 sm:h-16 sm:px-6 lg:px-8">
+      <button type="button" :class="actionClass" @click="emit('back')">
+        <IconChevronLeft :size="16" aria-hidden="true" />
+        返回货架
+      </button>
+    </header>
     <template v-if="product">
-      <div class="grid gap-7 lg:grid-cols-[minmax(300px,0.95fr)_1.05fr] lg:gap-12">
+      <div class="mx-auto grid w-full max-w-7xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <figure
-          class="relative isolate aspect-[5/4] min-h-60 w-full min-w-0 self-start overflow-hidden rounded-2xl border border-line bg-[#f2f3ef]"
+          class="relative isolate mx-auto aspect-[5/4] min-h-60 w-full min-w-0 max-w-[30rem] overflow-hidden lg:aspect-auto lg:min-h-[25rem]"
         >
           <ProductImageLabels :product="product" class="sm:px-4 sm:pt-4" />
           <div
-            class="absolute inset-x-5 top-10 bottom-5 grid place-items-center sm:inset-x-9 sm:top-12 sm:bottom-9"
+            class="absolute inset-x-4 top-10 bottom-4 grid place-items-center sm:inset-x-8 sm:top-12 sm:bottom-8"
           >
             <img
               v-if="!failed"
@@ -67,82 +65,127 @@ const sections = computed(() =>
             <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
           </div>
         </figure>
-        <section class="self-center">
-          <div
-            v-if="family !== 'other' || product.eol"
-            class="mb-3 flex items-center gap-2 text-sm"
-          >
-            <span v-if="family !== 'other'" class="rounded bg-accent-soft px-2 py-1 text-accent">{{
+        <section
+          id="detail-intro"
+          class="min-w-0 px-4 py-5 sm:px-6 lg:px-8 lg:py-7"
+          aria-labelledby="detail-name"
+        >
+          <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span class="rounded bg-neutral-100 px-1.5 py-0.5">{{
               categoryLabel(product.category)
-            }}</span
-            ><span
-              v-if="product.eol"
-              class="rounded border border-line px-2 py-1 text-xs text-muted"
-              >已停产</span
+            }}</span>
+            <time v-if="product.releaseDate" :datetime="product.releaseDate"
+              >{{ product.releaseDate }} 发布</time
             >
+            <span v-if="product.eol" class="rounded bg-neutral-100 px-1.5 py-0.5">已停产</span>
           </div>
           <h1
+            id="detail-name"
             tabindex="-1"
-            class="text-3xl leading-tight font-bold tracking-tight outline-none sm:text-5xl"
+            class="text-3xl leading-tight font-semibold tracking-tight wrap-anywhere outline-none sm:text-4xl"
           >
             {{ product.name }}
           </h1>
-          <p v-if="product.summary" class="mt-4 max-w-prose text-base leading-relaxed text-muted">
+          <p
+            v-if="product.summary"
+            class="mt-2 max-w-prose text-sm leading-relaxed wrap-anywhere text-muted"
+          >
             {{ product.summary }}
           </p>
-          <div class="mt-6 flex flex-wrap gap-2">
+          <div class="mt-4 flex flex-wrap gap-2">
             <a
               v-if="product.docs"
               :href="product.docs"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent"
-              ><IconBook2 :size="17" />产品文档</a
+              :class="actionClass"
+              class="text-accent"
             >
-            <a
-              :href="product.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium hover:border-ink"
-              >官方产品页<IconExternalLink :size="15"
-            /></a>
+              <IconBook2 :size="16" aria-hidden="true" />
+              产品文档
+            </a>
+            <a :href="product.url" target="_blank" rel="noopener noreferrer" :class="actionClass">
+              官方产品页
+              <IconExternalLink :size="15" aria-hidden="true" />
+            </a>
           </div>
+          <section
+            v-if="featureSections.length"
+            class="mt-5 space-y-2"
+            aria-labelledby="detail-features"
+          >
+            <h2 id="detail-features" class="text-base font-semibold">功能特性</h2>
+            <div
+              v-for="section in featureSections"
+              :key="section.id"
+              class="grid grid-cols-[5.25rem_minmax(0,1fr)] items-start gap-2"
+            >
+              <h3 class="text-xs leading-6 font-medium text-muted">{{ section.name }}</h3>
+              <div class="flex min-w-0 flex-wrap gap-1">
+                <span
+                  v-for="feature in section.features"
+                  :key="feature"
+                  class="max-w-full rounded px-1.5 py-1 text-xs leading-4 wrap-anywhere"
+                  :class="featureGroupColors[section.id]"
+                >
+                  {{ feature }}
+                </span>
+              </div>
+            </div>
+          </section>
         </section>
       </div>
-      <div
-        class="mt-9 grid items-start gap-7 border-t border-line pt-7 lg:grid-cols-[1fr_1.3fr] lg:gap-12"
+      <section
+        v-if="specificationGroups.length"
+        class="grow bg-neutral-50"
+        aria-labelledby="detail-specifications"
       >
-        <section v-if="sections.length">
-          <h2 class="mb-4 text-xl font-semibold">功能特性</h2>
-          <div v-for="section in sections" :key="section.name" class="mb-4">
-            <h3 class="mb-2 text-sm font-medium text-muted">{{ section.name }}</h3>
-            <div class="flex flex-wrap gap-1.5">
-              <span
-                v-for="f in section.features"
-                :key="f"
-                class="rounded px-2 py-1 text-sm"
-                :class="featureGroupColors[section.id]"
-                >{{ f }}</span
+        <div class="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
+          <h2 id="detail-specifications" class="text-lg font-semibold">产品规格</h2>
+          <dl
+            v-if="highlights.length"
+            aria-label="重点规格"
+            class="grid gap-x-5 gap-y-4 py-1 sm:grid-cols-[repeat(var(--spec-count),minmax(0,1fr))]"
+            :class="highlights.length === 1 ? 'grid-cols-1' : 'grid-cols-2'"
+            :style="{ '--spec-count': highlights.length }"
+          >
+            <div v-for="(item, index) in highlights" :key="index" class="min-w-0 space-y-1">
+              <dt class="text-xs text-muted">{{ item.label }}</dt>
+              <dd
+                :title="item.value"
+                class="line-clamp-2 text-base leading-snug font-semibold wrap-anywhere sm:text-lg"
               >
-            </div>
-          </div>
-        </section>
-        <section class="min-w-0">
-          <h2 class="mb-4 text-xl font-semibold">产品规格</h2>
-          <dl class="overflow-hidden rounded-lg border border-line bg-white">
-            <div
-              v-for="([k, v], index) in specifications"
-              :key="index"
-              class="grid grid-cols-[minmax(88px,35%)_1fr] text-sm leading-relaxed even:bg-[#f4f6f2]"
-            >
-              <dt class="px-3 py-2.5 font-medium wrap-anywhere">{{ k }}</dt>
-              <dd class="px-3 py-2.5 wrap-anywhere text-muted">{{ v }}</dd>
+                {{ item.value }}
+              </dd>
+              <dd v-if="item.detail" class="text-xs wrap-anywhere text-muted">{{ item.detail }}</dd>
             </div>
           </dl>
-        </section>
-      </div>
+          <div class="grid gap-x-8 gap-y-6 pt-2 md:grid-cols-2">
+            <section
+              v-for="(section, index) in specificationGroups"
+              :key="section.label"
+              class="min-w-0 space-y-2"
+              :aria-labelledby="'detail-spec-topic-' + index"
+            >
+              <h3 :id="'detail-spec-topic-' + index" class="text-sm font-semibold">
+                {{ section.label }}
+              </h3>
+              <dl class="space-y-1.5">
+                <div
+                  v-for="([label, value], rowIndex) in section.rows"
+                  :key="rowIndex"
+                  class="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] gap-3 text-sm"
+                >
+                  <dt class="wrap-anywhere text-muted">{{ label }}</dt>
+                  <dd class="wrap-anywhere whitespace-pre-line">{{ value }}</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </section>
     </template>
-    <div v-else class="py-16">
+    <div v-else class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <h1 tabindex="-1" class="text-3xl font-bold">找不到这个产品</h1>
       <p class="mt-3 text-muted">可以返回货架，通过型号或名称查找。</p>
     </div>

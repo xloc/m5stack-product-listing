@@ -277,6 +277,25 @@ describe("产品货架", () => {
     element<HTMLAnchorElement>(`[data-product="${core.id}"]`).click();
     await nextTick();
     expect(element("#details h1").textContent).toBe("CoreS3");
+    const productInfo = element("#detail-intro");
+    expect(productInfo.querySelector("#detail-features")?.textContent).toBe("功能特性");
+    expect(productInfo.textContent).toContain("运动传感器");
+    const highlights = element('#details [aria-label="重点规格"]');
+    expect(Array.from(highlights.querySelectorAll("dt"), (label) => label.textContent)).toEqual([
+      "主控",
+      "屏幕",
+      "存储",
+      "无线",
+    ]);
+    expect(highlights.textContent).toContain("320 × 240");
+    const specifications = element('#details [aria-labelledby="detail-specifications"]');
+    expect(specifications.querySelector("details")).toBeNull();
+    const groupedSpecs = Array.from(
+      specifications.querySelectorAll(":scope section > dl > div"),
+      (row) => Array.from(row.children, (cell) => cell.textContent?.trim()),
+    );
+    expect(groupedSpecs).toHaveLength(core.specs.length);
+    expect(groupedSpecs).toEqual(expect.arrayContaining(core.specs));
     element<HTMLButtonElement>("#details button").click();
     await vi.waitFor(() => expect(document.querySelector("#details")).toBeNull());
     expect(
@@ -441,7 +460,8 @@ describe("产品货架", () => {
     card.click();
     await nextTick();
     expect(labels(element("#details figure"))).toEqual(cardLabels);
-    expect(element("#details dl").textContent).toContain("2026-11-27");
+    expect(element("#details time").getAttribute("datetime")).toBe("2026-11-27");
+    expect(element('#details [aria-label="重点规格"]').textContent).toContain("照度输出范围");
     const detailPhoto = new URL(element<HTMLImageElement>("#details figure img").src);
     expect(detailPhoto.searchParams.get("width")).toBe("1000");
     expect(detailPhoto.searchParams.get("crop_width")).toBe(
