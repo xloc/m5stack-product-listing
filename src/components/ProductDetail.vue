@@ -65,7 +65,7 @@ const actionClass =
 <template>
   <main id="details" class="flex min-h-dvh flex-col bg-white">
     <header class="mx-auto flex h-14 w-full max-w-7xl items-center px-4 sm:h-16 sm:px-6 lg:px-8">
-      <button type="button" :class="actionClass" @click="emit('back')">
+      <button type="button" class="h-11" :class="actionClass" @click="emit('back')">
         <IconChevronLeft :size="16" aria-hidden="true" />
         {{ t("Back to shelf") }}
       </button>
@@ -146,18 +146,20 @@ const actionClass =
           </div>
           <section
             v-if="featureSections.length"
-            class="mt-5 space-y-2"
+            class="mt-5 grid grid-cols-[fit-content(45%)_minmax(0,1fr)] gap-2"
             aria-labelledby="detail-features"
           >
-            <h2 id="detail-features" class="text-base font-semibold">
+            <h2 id="detail-features" class="col-span-full text-base font-semibold">
               {{ t("Product features") }}
             </h2>
             <div
               v-for="section in featureSections"
               :key="section.id"
-              class="grid grid-cols-[5.25rem_minmax(0,1fr)] items-start gap-2"
+              class="col-span-full grid grid-cols-subgrid items-start"
             >
-              <h3 class="text-xs leading-6 font-medium text-muted">{{ t(section.name) }}</h3>
+              <h3 class="py-1 text-xs leading-4 font-medium wrap-anywhere text-muted">
+                {{ t(section.name) }}
+              </h3>
               <div class="flex min-w-0 flex-wrap gap-1">
                 <span
                   v-for="feature in section.features"

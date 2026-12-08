@@ -283,7 +283,7 @@ onUnmounted(() => {
             ref="sortMenu"
             role="menu"
             :aria-label="t('Sort order')"
-            class="pointer-events-auto absolute top-full left-0 z-10 mt-2 w-56 max-w-[calc(100vw-1rem)] rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)] sm:right-0 sm:left-auto"
+            class="pointer-events-auto absolute top-full left-0 z-10 mt-2 w-max max-w-full rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)] sm:right-0 sm:left-auto sm:max-w-[calc(100vw-3rem)]"
             @keydown="moveSortFocus"
           >
             <button
@@ -297,8 +297,9 @@ onUnmounted(() => {
               :class="sort === key && 'bg-neutral-100'"
               @click="selectSort(key)"
             >
-              {{ t(sortLabels[key]) }}
+              <span class="min-w-0 wrap-anywhere">{{ t(sortLabels[key]) }}</span>
               <IconCheck
+                class="shrink-0"
                 :class="sort !== key && 'invisible'"
                 :size="16"
                 stroke="2"
