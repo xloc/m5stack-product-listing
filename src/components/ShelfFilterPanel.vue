@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 import {
   categories,
   families,
@@ -13,6 +14,7 @@ import {
   type Family,
   type Product,
 } from "../catalog";
+import { featureLabel } from "../catalogLocalization";
 import ShelfFilterChip from "./ShelfFilterChip.vue";
 
 const props = defineProps<{
@@ -21,6 +23,7 @@ const props = defineProps<{
 const category = defineModel<Category>("category", { required: true });
 const family = defineModel<Family>("family", { required: true });
 const features = defineModel<string[]>("features", { required: true });
+const { t, locale } = useI18n({ useScope: "global" });
 const featureGroupOrder = [
   "compute",
   ...groups.filter((id) => id !== "featured" && id !== "compute"),
@@ -61,7 +64,7 @@ function toggleFeature(feature: string) {
 <template>
   <section
     id="shelf-filters"
-    aria-label="筛选产品"
+    :aria-label="t('Filter products')"
     tabindex="-1"
     class="flex max-h-[calc(100dvh-var(--shelf-toolbar-height))] w-full flex-col bg-white"
   >
@@ -70,7 +73,7 @@ function toggleFeature(feature: string) {
     >
       <div class="flex flex-wrap gap-2">
         <fieldset class="w-max min-w-0 max-w-full">
-          <legend class="sr-only">产品类型</legend>
+          <legend class="sr-only">{{ t("Product Type") }}</legend>
           <div :class="segmentRow">
             <label v-for="item in categories" :key="item.id" class="relative shrink-0">
               <input
@@ -80,12 +83,12 @@ function toggleFeature(feature: string) {
                 :value="item.id"
                 class="peer sr-only"
               />
-              <span :class="segment">{{ item.label }}</span>
+              <span :class="segment">{{ t(item.label) }}</span>
             </label>
           </div>
         </fieldset>
         <fieldset class="w-max min-w-0 max-w-full">
-          <legend class="sr-only">产品系列</legend>
+          <legend class="sr-only">{{ t("Product Series") }}</legend>
           <div :class="segmentRow">
             <label v-for="id in familyOptions" :key="id" class="relative shrink-0">
               <input
@@ -95,28 +98,28 @@ function toggleFeature(feature: string) {
                 :value="id"
                 class="peer sr-only"
               />
-              <span :class="segment">{{ familyLabels[id] }}</span>
+              <span :class="segment">{{ t(familyLabels[id]) }}</span>
             </label>
           </div>
         </fieldset>
       </div>
-      <section v-if="groupOptions.length" class="@container" aria-label="功能">
+      <section v-if="groupOptions.length" class="@container" :aria-label="t('Features')">
         <div class="grid grid-cols-1 gap-3 @6xl:flex @6xl:items-start @6xl:gap-4">
           <div
             v-for="group in groupOptions"
             :key="group.id"
             role="group"
             :aria-labelledby="'shelf-feature-group-' + group.id"
-            class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[5rem_minmax(0,1fr)] @2xl:gap-x-2 @6xl:grid-cols-1"
+            class="grid min-w-0 grid-cols-1 items-start gap-1.5 @2xl:grid-cols-[minmax(5rem,22%)_minmax(0,1fr)] @2xl:gap-x-2 @6xl:grid-cols-1"
             :class="
               group.id === 'connection' || group.id === 'other' ? '@6xl:flex-[1.5]' : '@6xl:flex-1'
             "
           >
             <h2
               :id="'shelf-feature-group-' + group.id"
-              class="text-sm font-semibold @2xl:leading-8 @6xl:leading-5"
+              class="text-sm font-semibold wrap-anywhere @2xl:py-1.5 @6xl:py-0"
             >
-              {{ groupLabels[group.id] }}
+              {{ t(groupLabels[group.id]) }}
             </h2>
             <div class="flex min-w-0 flex-wrap gap-1.5">
               <ShelfFilterChip
@@ -126,7 +129,7 @@ function toggleFeature(feature: string) {
                 :tone="featureGroupColors[group.id]"
                 @click="toggleFeature(feature)"
               >
-                {{ feature }}
+                {{ featureLabel(feature, locale) }}
               </ShelfFilterChip>
             </div>
           </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { IconBook2, IconChevronLeft, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
+import { useI18n } from "vue-i18n";
 import {
   categoryLabel,
   featureGroup,
@@ -11,14 +12,39 @@ import {
   imageUrl,
   type Product,
 } from "../catalog";
+import {
+  featureLabel,
+  productDocs,
+  productSummary,
+  specificationLabel,
+} from "../catalogLocalization";
+import type { Locale } from "../i18n";
 import { groupSpecifications, highlightSpecifications } from "../productSpecifications";
+import LanguageSelect from "./LanguageSelect.vue";
 import ProductImageLabels from "./ProductImageLabels.vue";
 
 const props = defineProps<{ product?: Product }>();
 const emit = defineEmits<{ back: [] }>();
+const language = defineModel<Locale>("language", { required: true });
+const { t } = useI18n({ useScope: "global" });
 const failed = ref(false);
+const summary = computed(() => props.product && productSummary(props.product, language.value));
+const documentation = computed(() => props.product && productDocs(props.product, language.value));
+const releaseDate = computed(() => {
+  const date = props.product?.releaseDate;
+  if (!date) return;
+  return new Intl.DateTimeFormat(language.value, { dateStyle: "medium", timeZone: "UTC" }).format(
+    new Date(date),
+  );
+});
 const specificationGroups = computed(() => groupSpecifications(props.product?.specs ?? []));
-const highlights = computed(() => (props.product ? highlightSpecifications(props.product) : []));
+const highlights = computed(() =>
+  props.product
+    ? highlightSpecifications(props.product, (message, values) =>
+        values ? t(message, values) : t(message),
+      )
+    : [],
+);
 const featureGroupOrder = [
   "compute",
   ...groups.filter((id) => id !== "featured" && id !== "compute"),
@@ -41,8 +67,9 @@ const actionClass =
     <header class="mx-auto flex h-14 w-full max-w-7xl items-center px-4 sm:h-16 sm:px-6 lg:px-8">
       <button type="button" :class="actionClass" @click="emit('back')">
         <IconChevronLeft :size="16" aria-hidden="true" />
-        返回货架
+        {{ t("Back to shelf") }}
       </button>
+      <LanguageSelect v-model="language" class="ml-auto" />
     </header>
     <template v-if="product">
       <div class="mx-auto grid w-full max-w-7xl lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -62,7 +89,12 @@ const actionClass =
               @error="failed = true"
               class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full object-contain"
             />
-            <IconPhotoOff v-else :size="48" class="text-muted" aria-label="图片暂不可用" />
+            <IconPhotoOff
+              v-else
+              :size="48"
+              class="text-muted"
+              :aria-label="t('Image unavailable')"
+            />
           </div>
         </figure>
         <section
@@ -72,12 +104,14 @@ const actionClass =
         >
           <div class="mb-2 flex flex-wrap items-center gap-2 text-xs text-muted">
             <span class="rounded bg-neutral-100 px-1.5 py-0.5">{{
-              categoryLabel(product.category)
+              t(categoryLabel(product.category))
             }}</span>
-            <time v-if="product.releaseDate" :datetime="product.releaseDate"
-              >{{ product.releaseDate }} 发布</time
-            >
-            <span v-if="product.eol" class="rounded bg-neutral-100 px-1.5 py-0.5">已停产</span>
+            <time v-if="releaseDate" :datetime="product.releaseDate">
+              {{ t("Released {date}", { date: releaseDate }) }}
+            </time>
+            <span v-if="product.eol" class="rounded bg-neutral-100 px-1.5 py-0.5">
+              {{ t("Discontinued") }}
+            </span>
           </div>
           <h1
             id="detail-name"
@@ -87,25 +121,26 @@ const actionClass =
             {{ product.name }}
           </h1>
           <p
-            v-if="product.summary"
+            v-if="summary?.text"
+            :lang="summary.lang"
             class="mt-2 max-w-prose text-sm leading-relaxed wrap-anywhere text-muted"
           >
-            {{ product.summary }}
+            {{ summary.text }}
           </p>
           <div class="mt-4 flex flex-wrap gap-2">
             <a
-              v-if="product.docs"
-              :href="product.docs"
+              v-if="documentation"
+              :href="documentation"
               target="_blank"
               rel="noopener noreferrer"
               :class="actionClass"
               class="text-accent"
             >
               <IconBook2 :size="16" aria-hidden="true" />
-              产品文档
+              {{ t("Product documentation") }}
             </a>
             <a :href="product.url" target="_blank" rel="noopener noreferrer" :class="actionClass">
-              官方产品页
+              {{ t("Official product page") }}
               <IconExternalLink :size="15" aria-hidden="true" />
             </a>
           </div>
@@ -114,13 +149,15 @@ const actionClass =
             class="mt-5 space-y-2"
             aria-labelledby="detail-features"
           >
-            <h2 id="detail-features" class="text-base font-semibold">功能特性</h2>
+            <h2 id="detail-features" class="text-base font-semibold">
+              {{ t("Product features") }}
+            </h2>
             <div
               v-for="section in featureSections"
               :key="section.id"
               class="grid grid-cols-[5.25rem_minmax(0,1fr)] items-start gap-2"
             >
-              <h3 class="text-xs leading-6 font-medium text-muted">{{ section.name }}</h3>
+              <h3 class="text-xs leading-6 font-medium text-muted">{{ t(section.name) }}</h3>
               <div class="flex min-w-0 flex-wrap gap-1">
                 <span
                   v-for="feature in section.features"
@@ -128,7 +165,7 @@ const actionClass =
                   class="max-w-full rounded px-1.5 py-1 text-xs leading-4 wrap-anywhere"
                   :class="featureGroupColors[section.id]"
                 >
-                  {{ feature }}
+                  {{ featureLabel(feature, language) }}
                 </span>
               </div>
             </div>
@@ -141,16 +178,18 @@ const actionClass =
         aria-labelledby="detail-specifications"
       >
         <div class="mx-auto max-w-7xl space-y-4 px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
-          <h2 id="detail-specifications" class="text-lg font-semibold">产品规格</h2>
+          <h2 id="detail-specifications" class="text-lg font-semibold">
+            {{ t("Specifications") }}
+          </h2>
           <dl
             v-if="highlights.length"
-            aria-label="重点规格"
+            :aria-label="t('Key specifications')"
             class="grid gap-x-5 gap-y-4 py-1 sm:grid-cols-[repeat(var(--spec-count),minmax(0,1fr))]"
             :class="highlights.length === 1 ? 'grid-cols-1' : 'grid-cols-2'"
             :style="{ '--spec-count': highlights.length }"
           >
             <div v-for="(item, index) in highlights" :key="index" class="min-w-0 space-y-1">
-              <dt class="text-xs text-muted">{{ item.label }}</dt>
+              <dt class="text-xs text-muted">{{ specificationLabel(item.label, language) }}</dt>
               <dd
                 :title="item.value"
                 class="line-clamp-2 text-base leading-snug font-semibold wrap-anywhere sm:text-lg"
@@ -168,7 +207,7 @@ const actionClass =
               :aria-labelledby="'detail-spec-topic-' + index"
             >
               <h3 :id="'detail-spec-topic-' + index" class="text-sm font-semibold">
-                {{ section.label }}
+                {{ t(section.label) }}
               </h3>
               <dl class="space-y-1.5">
                 <div
@@ -176,7 +215,9 @@ const actionClass =
                   :key="rowIndex"
                   class="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] gap-3 text-sm"
                 >
-                  <dt class="wrap-anywhere text-muted">{{ label }}</dt>
+                  <dt class="wrap-anywhere text-muted">
+                    {{ specificationLabel(label, language) }}
+                  </dt>
                   <dd class="wrap-anywhere whitespace-pre-line">{{ value }}</dd>
                 </div>
               </dl>
@@ -186,8 +227,8 @@ const actionClass =
       </section>
     </template>
     <div v-else class="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 tabindex="-1" class="text-3xl font-bold">找不到这个产品</h1>
-      <p class="mt-3 text-muted">可以返回货架，通过型号或名称查找。</p>
+      <h1 tabindex="-1" class="text-3xl font-bold">{{ t("Product not found") }}</h1>
+      <p class="mt-3 text-muted">{{ t("Return to the shelf to search by name or model.") }}</p>
     </div>
   </main>
 </template>

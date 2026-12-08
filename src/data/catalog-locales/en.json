@@ -1,0 +1,23 @@
+{
+  "m5stack-cores3-esp32s3-iotdevelopment-kit": {
+    "summary": "An ESP32-S3 development kit with a 2-inch touchscreen, a camera, and built-in Wi-Fi.",
+    "source": {
+      "type": "official-docs",
+      "url": "https://docs.m5stack.com/en/core/CoreS3"
+    }
+  },
+  "cardputer-mesh-kit-for-meshtastic-esp32-s3": {
+    "summary": "A portable communications kit combining the Cardputer-Adv controller with LoRa mesh networking and satellite positioning.",
+    "source": {
+      "type": "official-docs",
+      "url": "https://docs.m5stack.com/en/core/Cardputer_Mesh_Kit"
+    }
+  },
+  "chain-dlight-ltr-308als-01": {
+    "summary": "A digital ambient light sensor for the M5Stack Chain series, with configurable measurement settings and illuminance thresholds.",
+    "source": {
+      "type": "official-docs",
+      "url": "https://docs.m5stack.com/en/chain/Chain_DLight"
+    }
+  }
+}

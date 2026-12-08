@@ -1,19 +1,22 @@
 import featured from "./data/featured.json";
+import ja from "./locales/ja.json";
+import zhCN from "./locales/zh-CN.json";
+import { catalogSearchTerms } from "./catalogLocalization";
 
 export const categories = [
-  { id: "all", label: "全部产品" },
-  { id: "boards", label: "开发板" },
-  { id: "units", label: "功能单元" },
-  { id: "modules", label: "扩展模块" },
-  { id: "kits", label: "套件" },
-  { id: "accessories", label: "配件" },
+  { id: "all", label: "All Products" },
+  { id: "boards", label: "Development Boards" },
+  { id: "units", label: "Units" },
+  { id: "modules", label: "Modules" },
+  { id: "kits", label: "Kits" },
+  { id: "accessories", label: "Accessories" },
 ] as const;
 
 export type Category = (typeof categories)[number]["id"];
 export type ProductCategory = Exclude<Category, "all">;
 
 export const familyLabels = {
-  all: "全部系列",
+  all: "All Series",
   core: "Core",
   atom: "Atom",
   stick: "Stick",
@@ -27,18 +30,18 @@ export const familyLabels = {
   stack: "Stack",
   stackchan: "StackChan",
   ai: "AI Hardware",
-  other: "其他",
+  other: "Other",
 } as const;
 export type Family = keyof typeof familyLabels;
 export type ProductFamily = Exclude<Family, "all">;
 export const families = Object.keys(familyLabels) as Family[];
 
 export const sortLabels = {
-  name: "产品名称",
-  sku: "产品型号",
-  family: "产品系列",
-  release: "发布日期 · 新到旧",
-  "release-asc": "发布日期 · 旧到新",
+  name: "Product Name",
+  sku: "Model",
+  family: "Product Series",
+  release: "Release Date · Newest First",
+  "release-asc": "Release Date · Oldest First",
 } as const;
 export type Sort = keyof typeof sortLabels;
 export const sorts = Object.keys(sortLabels) as Sort[];
@@ -65,12 +68,12 @@ export interface Product {
 }
 
 export const groupLabels = {
-  featured: "精选功能",
-  connection: "连接与接口",
-  interaction: "显示与交互",
-  sensor: "传感器",
-  compute: "主控与存储",
-  other: "其他功能",
+  featured: "Featured Features",
+  connection: "Connectivity and Interfaces",
+  interaction: "Display and Interaction",
+  sensor: "Sensors",
+  compute: "Processor and Storage",
+  other: "Other Features",
 } as const;
 export type Group = keyof typeof groupLabels;
 export type FeatureGroup = Exclude<Group, "featured">;
@@ -111,6 +114,7 @@ export function featureGroup(feature: string): FeatureGroup {
 const curated = new Map(featured.map((item) => [item.sku, item]));
 export const categoryLabel = (id: Category) => categories.find((c) => c.id === id)?.label ?? id;
 export const productFamily = (p: Product): ProductFamily => p.family ?? "other";
+const searchMessages: Record<string, string>[] = [zhCN, ja];
 
 const sortCollator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
 
@@ -173,8 +177,10 @@ export function createCatalog(raw: Product[]) {
           p.summary,
           p.category,
           categoryLabel(p.category),
+          ...searchMessages.map((messages) => messages[categoryLabel(p.category)]),
           p.family && p.family !== "other" ? familyLabels[p.family] : "",
           ...p.features,
+          ...catalogSearchTerms(p),
         ].join(" "),
       ),
     ]),

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { IconPhotoOff } from "@tabler/icons-vue";
 import {
   cardFeatures,
@@ -22,6 +23,7 @@ const props = defineProps<{
   eager: boolean;
 }>();
 const failed = ref(false);
+const { t } = useI18n({ useScope: "global" });
 const chips = computed(() => cardFeatures(props.product, props.group, props.selected));
 const label = computed(() => categoryLabel(props.product.category));
 const family = computed(() => productFamily(props.product));
@@ -33,9 +35,9 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
     :href="'#/product/' + encodeURIComponent(product.id)"
     :data-product="product.id"
     :aria-label="
-      [product.name, label, family !== 'other' && familyLabels[family], '查看详情']
+      [product.name, t(label), family !== 'other' && t(familyLabels[family]), t('View details')]
         .filter(Boolean)
-        .join('，')
+        .join(', ')
     "
     @click="emit('open', product, $event)"
     class="relative isolate flex aspect-square w-full min-w-0 flex-col self-start overflow-hidden border-r border-b border-line bg-white text-left focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
@@ -57,7 +59,12 @@ const emit = defineEmits<{ open: [Product, MouseEvent] }>();
           class="absolute inset-0 m-auto h-auto max-h-full w-auto max-w-full"
           @error="failed = true"
         />
-        <IconPhotoOff v-else :size="30" class="text-[#8b9389]" aria-label="图片暂不可用" />
+        <IconPhotoOff
+          v-else
+          :size="30"
+          class="text-[#8b9389]"
+          :aria-label="t('Image unavailable')"
+        />
       </div>
     </div>
     <div class="shrink-0" :class="compact ? 'px-2 py-1.5' : 'px-3 py-2.5'">

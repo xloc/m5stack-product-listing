@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import { featureGroup, featureGroupColors, groupLabels } from "../catalog";
+import { featureLabel } from "../catalogLocalization";
 
 const props = defineProps<{ features: string[]; selected: string[] }>();
+const { t, locale } = useI18n({ useScope: "global" });
 const row = ref<HTMLElement | null>(null);
 const digit = ref<HTMLElement | null>(null);
 const count = ref<number>();
@@ -37,7 +40,7 @@ function fit() {
 
 let observer: ResizeObserver | undefined;
 watch(
-  [row, () => props.features],
+  [row, () => props.features, locale],
   ([element]) => {
     if (!element) return;
     fit();
@@ -63,7 +66,7 @@ onUnmounted(() => observer?.disconnect());
       v-for="(feature, index) in features"
       :key="feature"
       :data-feature="feature"
-      :title="groupLabels[featureGroup(feature)]"
+      :title="t(groupLabels[featureGroup(feature)])"
       :aria-hidden="count !== undefined && index >= count"
       class="w-max max-w-full flex-none truncate rounded-[4px] px-1.5 py-0.5 text-[11px] leading-[15px]"
       :class="[
@@ -71,11 +74,11 @@ onUnmounted(() => observer?.disconnect());
         featureGroupColors[featureGroup(feature)],
         selected.includes(feature) && 'font-semibold',
       ]"
-      >{{ feature }}</span
+      >{{ featureLabel(feature, locale) }}</span
     >
     <span
       v-if="hidden"
-      :aria-label="'另有 ' + hidden + ' 个功能标签'"
+      :aria-label="t('{count} more feature | {count} more features', hidden)"
       class="flex-none font-mono text-[11px] leading-4 text-muted"
       >+{{ hidden }}</span
     >

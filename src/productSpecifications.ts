@@ -2,6 +2,7 @@ import type { Product, ProductCategory } from "./catalog";
 
 type Specification = Product["specs"][number];
 type Highlight = { label: string; value: string; detail?: string };
+type Translate = (message: string, values?: Record<string, string | number>) => string;
 
 const highlightFields = {
   processor: /^(?:SoC|MCU|CPU|主控(?:芯片)?|处理器)$/i,
@@ -29,23 +30,26 @@ const priorities: Record<ProductCategory, HighlightField[]> = {
 function formatHighlight(
   field: HighlightField,
   [label, value]: Specification,
+  translate: Translate,
   extra?: Specification,
 ): Highlight {
   if (field === "processor") {
     const model = value.split(/\s+@\s+|[；;]/, 1)[0].trim();
     const clock = value.match(/(\d+(?:\.\d+)?)\s*([MG]Hz)/i);
     const detail = clock
-      ? [value.includes("双核") && "双核", `${clock[1]} ${clock[2]}`].filter(Boolean).join(" · ")
+      ? [value.includes("双核") && translate("Dual-core"), `${clock[1]} ${clock[2]}`]
+          .filter(Boolean)
+          .join(" · ")
       : undefined;
-    return { label: "主控", value: model || value, detail };
+    return { label: translate("Processor"), value: model || value, detail };
   }
   if (field === "display") {
     const inches = value.match(/(\d+(?:\.\d+)?)\s*(?:英寸|["″])/);
     if (inches) {
       const resolution = value.match(/(\d{2,4})\s*(?:[x×]|\\?\*)\s*(\d{2,4})/i);
       return {
-        label: "屏幕",
-        value: `${Number(inches[1])} 英寸`,
+        label: translate("Display"),
+        value: translate("{size} in", { size: Number(inches[1]) }),
         detail: resolution ? `${resolution[1]} × ${resolution[2]}` : undefined,
       };
     }
@@ -53,12 +57,16 @@ function formatHighlight(
   if (field === "memory" && extra) {
     const capacity = ([name, amount]: Specification) =>
       amount.toLowerCase().includes(name.toLowerCase()) ? amount : `${amount} ${name}`;
-    return { label: "存储", value: capacity([label, value]), detail: capacity(extra) };
+    return {
+      label: translate("Storage"),
+      value: capacity([label, value]),
+      detail: capacity(extra),
+    };
   }
-  return { label: field === "wireless" ? "无线" : label, value };
+  return { label: field === "wireless" ? translate("Wireless") : label, value };
 }
 
-export function highlightSpecifications(product: Product): Highlight[] {
+export function highlightSpecifications(product: Product, translate: Translate): Highlight[] {
   const rows = product.specs.filter(([label, value]) => value.trim() && !/包装|毛重/.test(label));
   const used = new Set<Specification>();
   const highlights: Highlight[] = [];
@@ -70,7 +78,7 @@ export function highlightSpecifications(product: Product): Highlight[] {
     const first = matches[0];
     if (!first) continue;
     const extra = field === "memory" ? matches.find((row) => row[0] !== first[0]) : undefined;
-    highlights.push(formatHighlight(field, first, extra));
+    highlights.push(formatHighlight(field, first, translate, extra));
     used.add(first);
     if (extra) used.add(extra);
     if (highlights.length === 4) return highlights;
@@ -82,20 +90,23 @@ export function highlightSpecifications(product: Product): Highlight[] {
 
 const specificationTopics = [
   {
-    label: "主控、存储与显示",
+    label: "Processor, Storage and Display",
     matches: /SoC|MCU|CPU|主控|处理器|Flash|PSRAM|SRAM|存储|内存|屏幕|显示屏|LCD|OLED|TFT/i,
   },
   {
-    label: "供电与接口",
+    label: "Power and Interfaces",
     matches:
       /电源|供电|电压|电流|功耗|电池|接口|通讯|通信|连接|Wi[ -]?Fi|蓝牙|天线|频段|灵敏度|调制|USB/i,
   },
   {
-    label: "传感器与音频",
+    label: "Sensors and Audio",
     matches: /传感器|测量|量程|摄像头|麦克风|扬声器|音频|磁力计|IMU|照度|蜂鸣器|^MIC$/i,
   },
-  { label: "尺寸与重量", matches: /^(?:产品|包装|整机|主体|外壳)?尺寸|产品重量|毛重|净重|^重量$/ },
-  { label: "其他规格" },
+  {
+    label: "Dimensions and Weight",
+    matches: /^(?:产品|包装|整机|主体|外壳)?尺寸|产品重量|毛重|净重|^重量$/,
+  },
+  { label: "Other Specifications" },
 ];
 
 export function groupSpecifications(specs: Product["specs"]) {

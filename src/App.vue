@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { IconFilterOff } from "@tabler/icons-vue";
+import { useI18n } from "vue-i18n";
 import ProductCard from "./components/ProductCard.vue";
 import ProductDetail from "./components/ProductDetail.vue";
 import ShelfToolbar from "./components/ShelfToolbar.vue";
@@ -19,8 +20,25 @@ import {
   type Sort,
 } from "./catalog";
 import { maxZoom, minZoom, useShelfZoom } from "./composables/useShelfZoom";
+import { isLocale, preferredLocale, useLanguagePreference, type Locale } from "./i18n";
 
 const { catalog } = defineProps<{ catalog: Catalog }>();
+const { t, locale } = useI18n({ useScope: "global" });
+const savedLanguage = useLanguagePreference();
+const language = computed<Locale>({
+  get: () => preferredLocale(savedLanguage.value),
+  set: (value) => {
+    if (isLocale(value)) savedLanguage.value = value;
+  },
+});
+watch(
+  language,
+  (value) => {
+    locale.value = value;
+    document.documentElement.lang = value;
+  },
+  { immediate: true },
+);
 const { allFeatures, byId, matchingProducts } = catalog;
 const params = new URLSearchParams(location.search);
 const query = ref(params.get("q") ?? "");
@@ -134,10 +152,19 @@ function changeRoute() {
   });
 }
 watch(
-  [inDetails, product],
+  [inDetails, product, locale],
   () => {
     document.title =
-      (inDetails.value ? (product.value?.name ?? "未找到产品") : "产品货架") + " · M5Stack";
+      (inDetails.value ? (product.value?.name ?? t("Product not found")) : t("Product shelf")) +
+      " · M5Stack";
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        t(
+          "Browse M5Stack development boards, units, modules, kits, and accessories by model and feature.",
+        ),
+      );
   },
   { immediate: true },
 );
@@ -169,11 +196,12 @@ onUnmounted(() => {
 <template>
   <main
     v-show="!inDetails"
-    aria-label="M5Stack 产品货架"
+    :aria-label="t('M5Stack product shelf')"
     class="w-full [--shelf-toolbar-height:3.5rem] [overflow-anchor:none] sm:[--shelf-toolbar-height:4rem]"
   >
     <ShelfToolbar
       v-if="!inDetails"
+      v-model:language="language"
       v-model:query="query"
       v-model:sort="sort"
       v-model:category="category"
@@ -211,13 +239,13 @@ onUnmounted(() => {
         class="grid justify-items-center gap-3 bg-white p-8 text-center sm:p-14"
       >
         <IconFilterOff :size="30" stroke="1.5" class="text-muted" />
-        <h2 class="text-xl font-semibold">没有找到匹配的产品</h2>
+        <h2 class="text-xl font-semibold">{{ t("No matching products") }}</h2>
         <button
           v-if="isFiltered"
           @click="resetFilters"
           class="cursor-pointer rounded-md bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-accent"
         >
-          清除搜索与筛选
+          {{ t("Clear search and filters") }}
         </button>
       </section>
       <div ref="more" class="flex justify-center">
@@ -227,10 +255,16 @@ onUnmounted(() => {
           @click="loadMore"
           class="my-5 cursor-pointer rounded-md border border-line bg-white px-4 py-2 text-sm hover:border-ink"
         >
-          显示更多产品
+          {{ t("Show more products") }}
         </button>
       </div>
     </div>
   </main>
-  <ProductDetail v-if="inDetails" :key="route" :product="product" @back="back" />
+  <ProductDetail
+    v-if="inDetails"
+    :key="route"
+    v-model:language="language"
+    :product="product"
+    @back="back"
+  />
 </template>

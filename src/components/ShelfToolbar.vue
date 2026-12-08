@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import {
   IconAdjustmentsHorizontal,
   IconArrowsSort,
@@ -21,6 +22,10 @@ import {
   type Product,
   type Sort,
 } from "../catalog";
+import { featureLabel } from "../catalogLocalization";
+import { usePopoverDismiss } from "../composables/usePopoverDismiss";
+import type { Locale } from "../i18n";
+import LanguageSelect from "./LanguageSelect.vue";
 import ShelfFilterPanel from "./ShelfFilterPanel.vue";
 
 defineProps<{
@@ -32,37 +37,45 @@ const sort = defineModel<Sort>("sort", { required: true });
 const category = defineModel<Category>("category", { required: true });
 const family = defineModel<Family>("family", { required: true });
 const features = defineModel<string[]>("features", { required: true });
+const language = defineModel<Locale>("language", { required: true });
+const { t, n } = useI18n({ useScope: "global" });
 
 const scrolled = ref(false);
 const sortOpen = ref(false);
 const filtersOpen = ref(false);
 const content = ref<HTMLElement | null>(null);
 const input = ref<HTMLInputElement | null>(null);
+const sortControl = ref<HTMLElement | null>(null);
 const sortButton = ref<HTMLButtonElement | null>(null);
 const sortMenu = ref<HTMLElement | null>(null);
 const filterButton = ref<HTMLButtonElement | null>(null);
+usePopoverDismiss(sortControl, sortOpen, closeSort);
 const shortSortLabels: Record<Sort, string> = {
-  name: "名称",
-  sku: "型号",
-  family: "系列",
-  release: "最新发布",
-  "release-asc": "最早发布",
+  name: "Name",
+  sku: "SKU",
+  family: "Series",
+  release: "Newest",
+  "release-asc": "Oldest",
 };
 const activeFilters = computed(() => {
-  const filters = features.value.map((feature) => ({
-    key: "feature:" + feature,
-    label: feature,
-    type: "功能",
-    tone: featureGroupColors[featureGroup(feature)],
-    remove: () => {
-      features.value = features.value.filter((value) => value !== feature);
-    },
-  }));
+  const filters = features.value.map((feature) => {
+    const label = featureLabel(feature, language.value);
+    return {
+      key: "feature:" + feature,
+      label,
+      removeLabel: t("Remove feature filter · {label}", { label }),
+      tone: featureGroupColors[featureGroup(feature)],
+      remove: () => {
+        features.value = features.value.filter((value) => value !== feature);
+      },
+    };
+  });
   if (family.value !== "all") {
+    const label = t(familyLabels[family.value]);
     filters.unshift({
       key: "family",
-      label: familyLabels[family.value],
-      type: "系列",
+      label,
+      removeLabel: t("Remove series filter · {label}", { label }),
       tone: "bg-neutral-100 text-ink",
       remove: () => {
         family.value = "all";
@@ -70,10 +83,11 @@ const activeFilters = computed(() => {
     });
   }
   if (category.value !== "all") {
+    const label = t(categoryLabel(category.value));
     filters.unshift({
       key: "type",
-      label: categoryLabel(category.value),
-      type: "类型",
+      label,
+      removeLabel: t("Remove type filter · {label}", { label }),
       tone: "bg-neutral-100 text-ink",
       remove: () => {
         category.value = "all";
@@ -90,17 +104,6 @@ const island = computed(() => [
 
 function updateScroll() {
   scrolled.value = window.scrollY > 0;
-}
-function dismissSort(event: Event) {
-  const target = event.target;
-  if (
-    sortOpen.value &&
-    target instanceof Node &&
-    !sortMenu.value?.contains(target) &&
-    !sortButton.value?.contains(target)
-  ) {
-    sortOpen.value = false;
-  }
 }
 function closeSort() {
   sortOpen.value = false;
@@ -176,20 +179,16 @@ function selectSort(key: Sort) {
 onMounted(() => {
   updateScroll();
   window.addEventListener("scroll", updateScroll, { passive: true });
-  document.addEventListener("pointerdown", dismissSort);
-  document.addEventListener("focusin", dismissSort);
   document.addEventListener("keydown", escape);
 });
 onUnmounted(() => {
   window.removeEventListener("scroll", updateScroll);
-  document.removeEventListener("pointerdown", dismissSort);
-  document.removeEventListener("focusin", dismissSort);
   document.removeEventListener("keydown", escape);
 });
 </script>
 
 <template>
-  <header aria-label="货架工具栏" class="pointer-events-none sticky top-0 z-30">
+  <header :aria-label="t('Shelf toolbar')" class="pointer-events-none sticky top-0 z-30">
     <div
       class="h-[var(--shelf-toolbar-height)] border-b px-2 sm:px-6"
       :class="[
@@ -198,37 +197,40 @@ onUnmounted(() => {
       ]"
     >
       <div
-        class="relative grid h-full items-center gap-1.5 sm:gap-3"
+        class="relative grid h-full items-center gap-1 sm:gap-3"
         :class="
           showClearFilters
-            ? 'grid-cols-[auto_auto_minmax(0,1fr)_auto]'
-            : 'grid-cols-[auto_auto_minmax(0,1fr)]'
+            ? 'grid-cols-[auto_auto_minmax(0,1fr)_auto_auto]'
+            : 'grid-cols-[auto_auto_minmax(0,1fr)_auto]'
         "
       >
         <div
           role="search"
           :class="island"
-          class="group/search w-[min(15rem,42vw)] gap-1.5 px-1.5 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:px-3"
+          class="group/search w-[min(15rem,42vw,calc(100vw-14rem))] gap-1 px-1.5 text-muted focus-within:border-accent sm:w-[min(24rem,45vw)] sm:gap-1.5 sm:px-3"
         >
           <IconSearch :size="16" stroke="1.8" aria-hidden="true" class="shrink-0" />
           <input
             ref="input"
             v-model="query"
             type="search"
-            aria-label="搜索产品"
-            placeholder="搜索"
+            :aria-label="t('Search products')"
+            :placeholder="t('Search')"
             autocomplete="off"
             class="w-full min-w-0 text-base text-ink outline-none sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           <output
-            class="w-8 shrink-0 whitespace-nowrap text-right text-xs tabular-nums sm:w-13"
+            class="shrink-0 whitespace-nowrap text-right text-xs tabular-nums"
             aria-live="polite"
           >
-            {{ resultCount }} <span class="sr-only sm:not-sr-only">款</span>
+            <span class="sm:hidden" aria-hidden="true">{{ n(resultCount) }}</span>
+            <span class="sr-only sm:not-sr-only">
+              {{ t("{count} product | {count} products", resultCount) }}
+            </span>
           </output>
           <button
             type="button"
-            aria-label="清空搜索"
+            :aria-label="t('Clear search')"
             :disabled="!query"
             class="grid size-5 shrink-0 cursor-pointer place-items-center rounded-full text-ink enabled:hover:bg-neutral-100 disabled:hidden disabled:cursor-default disabled:opacity-40 disabled:group-focus-within/search:grid"
             @click="
@@ -240,17 +242,17 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <div class="relative">
+        <div ref="sortControl" class="sm:relative">
           <button
             ref="sortButton"
             type="button"
             :class="island"
-            class="cursor-pointer gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent md:gap-1.5 md:px-3"
-            :aria-label="'排序 · ' + sortLabels[sort]"
+            class="cursor-pointer gap-1 px-2 focus-visible:outline-2 focus-visible:outline-accent lg:gap-1.5 lg:px-3"
+            :aria-label="t('Sort by {order}', { order: t(sortLabels[sort]) })"
             aria-haspopup="menu"
             aria-controls="shelf-sort"
             :aria-expanded="sortOpen"
-            :title="'排序 · ' + sortLabels[sort]"
+            :title="t('Sort by {order}', { order: t(sortLabels[sort]) })"
             @click="toggleSort"
             @keydown.down.prevent="showSort"
             @keydown.up.prevent="showSort"
@@ -259,7 +261,7 @@ onUnmounted(() => {
               :size="16"
               stroke="1.8"
               aria-hidden="true"
-              class="hidden shrink-0 md:block"
+              class="hidden shrink-0 lg:block"
             />
             <span aria-hidden="true" class="grid text-left whitespace-nowrap">
               <!-- The longest label sizes this cell even when another label is selected. -->
@@ -269,8 +271,8 @@ onUnmounted(() => {
                 class="col-start-1 row-start-1"
                 :class="key !== sort && 'invisible'"
               >
-                <span class="block text-xs md:hidden">{{ shortSortLabels[key] }}</span>
-                <span class="hidden md:block">{{ sortLabels[key] }}</span>
+                <span class="block text-xs lg:hidden">{{ t(shortSortLabels[key]) }}</span>
+                <span class="hidden lg:block">{{ t(sortLabels[key]) }}</span>
               </span>
             </span>
             <IconChevronDown :size="13" aria-hidden="true" class="shrink-0 text-muted" />
@@ -280,8 +282,8 @@ onUnmounted(() => {
             id="shelf-sort"
             ref="sortMenu"
             role="menu"
-            aria-label="排序方式"
-            class="pointer-events-auto absolute top-full right-0 z-10 mt-2 w-52 rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)]"
+            :aria-label="t('Sort order')"
+            class="pointer-events-auto absolute top-full left-0 z-10 mt-2 w-56 max-w-[calc(100vw-1rem)] rounded-xl border border-neutral-200 bg-white p-1.5 shadow-[0_14px_42px_rgba(30,40,33,0.16)] sm:right-0 sm:left-auto"
             @keydown="moveSortFocus"
           >
             <button
@@ -295,7 +297,7 @@ onUnmounted(() => {
               :class="sort === key && 'bg-neutral-100'"
               @click="selectSort(key)"
             >
-              {{ sortLabels[key] }}
+              {{ t(sortLabels[key]) }}
               <IconCheck
                 :class="sort !== key && 'invisible'"
                 :size="16"
@@ -308,7 +310,7 @@ onUnmounted(() => {
 
         <div
           role="group"
-          aria-label="产品筛选"
+          :aria-label="t('Product filters')"
           :class="island"
           class="max-w-full justify-self-start"
         >
@@ -317,25 +319,25 @@ onUnmounted(() => {
             type="button"
             class="flex h-full shrink-0 cursor-pointer items-center gap-2 rounded-full px-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:px-3.5"
             :class="filtersOpen && 'text-accent'"
-            aria-label="筛选"
+            :aria-label="t('Filter')"
             aria-controls="shelf-filters"
             :aria-expanded="filtersOpen"
             @click="toggleFilters"
           >
             <IconAdjustmentsHorizontal :size="17" stroke="1.8" aria-hidden="true" />
-            <span class="hidden sm:inline">筛选</span>
+            <span class="hidden sm:inline">{{ t("Filter") }}</span>
           </button>
           <div
             v-if="activeFilters.length"
             role="group"
-            aria-label="已选筛选项"
+            :aria-label="t('Active filters')"
             class="flex min-w-0 items-center gap-1.5 overflow-x-auto py-1 pr-0.5 [scrollbar-width:none] sm:pr-2 [&::-webkit-scrollbar]:hidden"
           >
             <button
               v-for="filter in activeFilters"
               :key="filter.key"
               type="button"
-              :aria-label="'移除' + filter.type + '筛选 · ' + filter.label"
+              :aria-label="filter.removeLabel"
               class="group/filter-chip relative inline-flex min-h-7 shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-2 py-1 text-xs focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
               :class="filter.tone"
               @click="filter.remove"
@@ -353,14 +355,15 @@ onUnmounted(() => {
         <button
           v-if="showClearFilters"
           type="button"
-          aria-label="清除全部筛选"
-          title="清除全部筛选"
+          :aria-label="t('Clear all filters')"
+          :title="t('Clear all filters')"
           class="pointer-events-auto inline-flex h-8 cursor-pointer items-center justify-center whitespace-nowrap rounded-full px-1.5 text-xs text-muted hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent lg:px-3"
           @click="clearFilters"
         >
           <IconFilterOff :size="15" aria-hidden="true" class="lg:hidden" />
-          <span class="hidden lg:inline">清除全部</span>
+          <span class="hidden lg:inline">{{ t("Clear all") }}</span>
         </button>
+        <LanguageSelect v-model="language" :class="!filtersOpen && 'shadow-sm'" />
       </div>
     </div>
     <div

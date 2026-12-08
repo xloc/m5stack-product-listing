@@ -16,7 +16,9 @@
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.46.0",
-    "vue": "^3.5.13"
+    "@vueuse/core": "^15.1.0",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.4.26"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -5,15 +5,17 @@ import App from "../src/App.vue";
 import ProductFeatures from "../src/components/ProductFeatures.vue";
 import { createCatalog, sortProducts, type Product } from "../src/catalog";
 import snapshot from "../src/data/catalog.json";
+import { createShelfI18n, languageStorageKey } from "../src/i18n";
 
 const catalog = createCatalog(snapshot as unknown as Product[]);
 let app: VueApp | undefined;
 
 async function mount(url = "/") {
+  app?.unmount();
   history.replaceState({}, "", url);
   window.scrollTo(0, 0);
   document.body.innerHTML = '<div id="mount"></div>';
-  app = createApp(App, { catalog });
+  app = createApp(App, { catalog }).use(createShelfI18n());
   app.mount("#mount");
   await nextTick();
 }
@@ -24,17 +26,136 @@ function element<T extends HTMLElement = HTMLElement>(selector: string) {
   return found;
 }
 
+async function selectLanguage(label: string, code: string) {
+  const trigger = element<HTMLButtonElement>(`header button[aria-label="${label}"]`);
+  trigger.click();
+  await nextTick();
+  element<HTMLButtonElement>(`[role="menuitemradio"][lang="${code}"]`).click();
+  await nextTick();
+  expect(trigger.getAttribute("aria-expanded")).toBe("false");
+  expect(document.activeElement).toBe(trigger);
+}
+
 beforeEach(() => {
+  localStorage.removeItem(languageStorageKey);
+  vi.spyOn(navigator, "languages", "get").mockReturnValue(["zh-CN"]);
   vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(980);
   // The DOM emulator doesn't perform layout. Simulate the shelf width and hit testing.
   vi.spyOn(document, "elementFromPoint").mockReturnValue(null);
 });
 afterEach(() => {
   app?.unmount();
+  app = undefined;
   vi.restoreAllMocks();
 });
 
 describe("产品货架", () => {
+  it("matches the first supported browser language without saving an inferred preference", async () => {
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["fr-CA", "ja-JP", "en-US"]);
+    await mount();
+    expect(element('header button[aria-label="言語"]').textContent).toContain("日本語");
+    expect(document.documentElement.lang).toBe("ja");
+    expect(localStorage.getItem(languageStorageKey)).toBeNull();
+
+    vi.spyOn(navigator, "languages", "get").mockReturnValue(["fr-CA"]);
+    await mount("/?q=K128");
+    expect(element('header button[aria-label="Language"]').textContent).toContain("English");
+    expect(element('header [role="search"] output').textContent).toMatch(/\b\d+ products\b/);
+    expect(element('header [role="search"] output span:first-child').textContent).toMatch(/^\d+$/);
+    expect(document.documentElement.lang).toBe("en");
+  });
+
+  it("persists a manual selection across visits and keeps the current product and filters", async () => {
+    const url = "/?q=K128&feature=" + encodeURIComponent("触摸屏");
+    await mount(url);
+    await selectLanguage("语言", "en");
+    expect(element('[aria-label="Remove feature filter · Touchscreen"]').textContent).toContain(
+      "Touchscreen",
+    );
+    expect(location.search).toBe(url.slice(1));
+    expect(localStorage.getItem(languageStorageKey)).toBe("en");
+
+    element<HTMLAnchorElement>("[data-product]").click();
+    await nextTick();
+    const productUrl = location.pathname + location.search + location.hash;
+    expect(element("#detail-intro p").getAttribute("lang")).toBe("en");
+    await selectLanguage("Language", "ja");
+    expect(element("#detail-intro p").getAttribute("lang")).toBe("ja");
+    expect(element("#detail-specifications").textContent).toBe("製品仕様");
+    expect(element<HTMLAnchorElement>("#detail-intro a").href).toContain("/ja/core/CoreS3");
+    expect(location.pathname + location.search + location.hash).toBe(productUrl);
+
+    await mount(url);
+    expect(element('header button[aria-label="言語"]').textContent).toContain("日本語");
+    expect(document.documentElement.lang).toBe("ja");
+  });
+
+  it("opens the language menu with the keyboard and dismisses it without altering filters", async () => {
+    await mount("/?q=K128");
+    const filters = element<HTMLButtonElement>('header button[aria-controls="shelf-filters"]');
+    const trigger = element<HTMLButtonElement>('header button[aria-label="语言"]');
+    filters.click();
+    await nextTick();
+
+    trigger.focus();
+    trigger.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+    await nextTick();
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    const current = element('[role="menu"] [aria-checked="true"]');
+    expect(current.getAttribute("lang")).toBe("zh-CN");
+    expect(document.activeElement).toBe(current);
+    current.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
+    expect(document.activeElement?.getAttribute("lang")).toBe("en");
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+    await nextTick();
+    expect(document.querySelector('[role="menu"]')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+    expect(filters.getAttribute("aria-expanded")).toBe("true");
+    expect(document.documentElement.lang).toBe("zh-CN");
+
+    trigger.click();
+    await nextTick();
+    filters.click();
+    await nextTick();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    expect(filters.getAttribute("aria-expanded")).toBe("true");
+    expect(localStorage.getItem(languageStorageKey)).toBeNull();
+  });
+
+  it.each(['header button[aria-controls="shelf-sort"]', 'header button[aria-label="语言"]'])(
+    "consumes the click that dismisses %s above a product tile",
+    async (selector) => {
+      await mount("/?q=K128");
+      const trigger = element<HTMLButtonElement>(selector);
+      const card = element<HTMLAnchorElement>("[data-product]");
+      const action = vi.fn();
+      card.addEventListener("click", action);
+
+      trigger.click();
+      await nextTick();
+      const pointerDown = new PointerEvent("pointerdown", { bubbles: true, cancelable: true });
+      expect(card.dispatchEvent(pointerDown)).toBe(false);
+      expect(trigger.getAttribute("aria-expanded")).toBe("true");
+      expect(card.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }))).toBe(
+        false,
+      );
+      await nextTick();
+      expect(trigger.getAttribute("aria-expanded")).toBe("false");
+      expect(document.activeElement).toBe(trigger);
+      expect(action).not.toHaveBeenCalled();
+      expect(location.hash).toBe("");
+      expect(document.querySelector("#details")).toBeNull();
+
+      card.click();
+      await nextTick();
+      expect(action).toHaveBeenCalledOnce();
+      expect(location.hash).toBe(card.hash);
+      expect(document.querySelector("#details")).not.toBeNull();
+    },
+  );
+
   it("fills one row of colored feature labels and reserves space for the hidden count", async () => {
     const features = ["触摸屏", "Wi-Fi", "蓝牙", "摄像头", "RTC", "USB-C", "Grove", "microSD"];
     let width = 130;
@@ -54,7 +175,9 @@ describe("产品货架", () => {
       return observer;
     });
     document.body.innerHTML = '<div id="mount"></div>';
-    app = createApp(ProductFeatures, { features, selected: ["触摸屏"] });
+    app = createApp(ProductFeatures, { features, selected: ["触摸屏"] }).use(
+      createShelfI18n("zh-CN"),
+    );
     app.mount("#mount");
     const visibleFeatures = () =>
       Array.from(document.querySelectorAll('[data-feature][aria-hidden="false"]')).map(
@@ -319,8 +442,8 @@ describe("产品货架", () => {
     const sizeClasses = sortButton.className;
     sortButton.click();
     await nextTick();
-    expect(document.querySelector("header select")).toBeNull();
     const menu = element('[role="menu"]');
+    expect(menu.querySelector("select")).toBeNull();
     expect(menu.querySelector('[aria-checked="true"]')?.textContent?.trim()).toBe("产品名称");
     menu.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
     const oldest = document.activeElement as HTMLButtonElement;
