@@ -1,0 +1,2445 @@
+{
+  "1-27-header-bus-socket-smd-for-m5stamps3-10-sets": {
+    "rows": [
+      [
+        "排母塑高",
+        "4.6mm",
+        "ヘッダー高さ",
+        null
+      ],
+      [
+        "间距",
+        "1.27mm",
+        "ピッチ",
+        null
+      ],
+      [
+        "单个净重",
+        "0.4g (17p)/0.1g (11p)",
+        "単体重量",
+        null
+      ],
+      [
+        "产品重量",
+        "6.7g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "8.7g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/1.27-Socket_Kit_for_Stamp-S3"
+  },
+  "13-56mhz-rfid-card-f08-chip-5pcs": {
+    "rows": [
+      [
+        "工作频率",
+        "13.56MHz",
+        "動作周波数",
+        null
+      ],
+      [
+        "存储容量",
+        "1024 字节",
+        "メモリ容量",
+        "1024 バイト"
+      ],
+      [
+        "读写距离",
+        "0 ~ 5cm（与读写设备有关）",
+        "読取距離",
+        "0 ~ 5cm（リーダー装置による）"
+      ],
+      [
+        "读写时间",
+        "1 ~ 2m （与读卡设备有关）",
+        "読取時間",
+        "1 ~ 2m（リーダー装置による）"
+      ],
+      [
+        "读写寿命",
+        ">100,000 次（指的是感应次数）",
+        "読取寿命",
+        ">100,000 回（感知回数を指す）"
+      ],
+      [
+        "材料",
+        "PVC",
+        "材質",
+        null
+      ],
+      [
+        "单品尺寸",
+        "85.5 x 54.0 x 1.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "单品重量",
+        "5.3g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 5.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "33.8g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/RFID_Card_13.56MHz"
+  },
+  "1515-cutting-aluminum-profile-100-200-500-1000mm-used-in-assembling-device": {
+    "contextualRows": [
+      [
+        "产品尺寸 / 包装尺寸",
+        "A061：50.0 x 15.0 x 16.0mm；A062：100.0 x 15.0 x 16.0mm ；A063：200.0 x 15.0 x 16.0mm ；A064：500.0 x 15.0 x 16.0mm；A065：1000.0 x 15.0 x 16.0mm",
+        null,
+        "A061：50.0 x 15.0 x 16.0mm; A062：100.0 x 15.0 x 16.0mm; A063：200.0 x 15.0 x 16.0mm; A064：500.0 x 15.0 x 16.0mm; A065：1000.0 x 15.0 x 16.0mm"
+      ],
+      [
+        "产品重量 / 毛重",
+        "A061：117.8g；A062：245.0g ；A063：487.8g ；A064：390.0g；A065：211.5g",
+        null,
+        "A061：117.8g; A062：245.0g; A063：487.8g; A064：390.0g; A065：211.5g"
+      ]
+    ],
+    "rows": [
+      [
+        "产品尺寸 / 包装尺寸",
+        "A061：50.0 x 15.0 x 16.0mm；A062：100.0 x 15.0 x 16.0mm ；A063：200.0 x 15.0 x 16.0mm ；A064：500.0 x 15.0 x 16.0mm；A065：1000.0 x 15.0 x 16.0mm",
+        "製品サイズ / 梱包サイズ",
+        null
+      ],
+      [
+        "产品重量 / 毛重",
+        "A061：117.8g；A062：245.0g ；A063：487.8g ；A064：390.0g；A065：211.5g",
+        "製品重量 / 梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/1515/Aluminium_Extrusions"
+  },
+  "2-15-pin-header-socket-for-13-2-module-10pcs": {
+    "rows": [
+      [
+        "排母",
+        "2 x 15P",
+        "列母",
+        null
+      ],
+      [
+        "针长",
+        "6.6mm",
+        "針の長さ",
+        null
+      ],
+      [
+        "间距",
+        "2.54mm",
+        "ピッチ",
+        null
+      ],
+      [
+        "产品重量",
+        "32.9g",
+        "重量",
+        null
+      ],
+      [
+        "毛重",
+        "35.2g",
+        "梱包重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "39 x 5 x 16mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138 x 90 x 15mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Bus_Socket_DIP_13.2"
+  },
+  "2-✖-15-pinheader-bus-socket-smd-for-13-2-module-10-sets": {
+    "rows": [
+      [
+        "贴片排母",
+        "2x15P",
+        "表面実装ソケット",
+        null
+      ],
+      [
+        "排母塑高",
+        "9.2mm",
+        "ソケット高さ",
+        null
+      ],
+      [
+        "排针高度",
+        "3.0mm 镀金，卧贴",
+        "ピンヘッダー高さ",
+        "3.0mm 金メッキ、横型"
+      ],
+      [
+        "间距",
+        "2.54mm",
+        "ピッチ",
+        null
+      ],
+      [
+        "产品尺寸",
+        "9.8 x 39.0 x 5.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "单个净重",
+        "2.7g",
+        "単体重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 6.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "49.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Bus_Socket_SMD_13.2"
+  },
+  "24awg-4-core-shielded-twisted-pair-cable": {
+    "contextualRows": [
+      [
+        "产品长度",
+        "SKU：A088（0.2m）；SKU：A088-A（0.5m）；SKU：A088-B（1m）；SKU：A088-C（5m）",
+        null,
+        "SKU：A088（0.2m）; SKU：A088-A（0.5m）; SKU：A088-B（1m）; SKU：A088-C（5m）"
+      ],
+      [
+        "产品重量",
+        "SKU：A088（13.8g）；SKU：A088-A（20.0g）；SKU：A088-B（41.5g）；SKU：A088-C（209.0g）",
+        null,
+        "SKU：A088（13.8g）; SKU：A088-A（20.0g）; SKU：A088-B（41.5g）; SKU：A088-C（209.0g）"
+      ],
+      [
+        "包装尺寸",
+        "SKU：A088（138.0 x 93.0 x 12.0mm）；SKU：A088-A（170.0 x 120.0 x 14.0mm）；SKU：A088-B（170.0 x 120.0 x 25.0mm）；SKU：A088-C（200.0 x 180.0 x 28.0mm）",
+        null,
+        "SKU：A088（138.0 x 93.0 x 12.0mm）; SKU：A088-A（170.0 x 120.0 x 14.0mm）; SKU：A088-B（170.0 x 120.0 x 25.0mm）; SKU：A088-C（200.0 x 180.0 x 28.0mm）"
+      ],
+      [
+        "毛重",
+        "SKU：A088（16.2g）；SKU：A088-A（29.6g）；SKU：A088-B（47.3g）；SKU：A088-C（221.3g）",
+        null,
+        "SKU：A088（16.2g）; SKU：A088-A（29.6g）; SKU：A088-B（47.3g）; SKU：A088-C（221.3g）"
+      ]
+    ],
+    "rows": [
+      [
+        "产品长度",
+        "SKU：A088（0.2m）；SKU：A088-A（0.5m）；SKU：A088-B（1m）；SKU：A088-C（5m）",
+        "製品長さ",
+        null
+      ],
+      [
+        "产品重量",
+        "SKU：A088（13.8g）；SKU：A088-A（20.0g）；SKU：A088-B（41.5g）；SKU：A088-C（209.0g）",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "SKU：A088（138.0 x 93.0 x 12.0mm）；SKU：A088-A（170.0 x 120.0 x 14.0mm）；SKU：A088-B（170.0 x 120.0 x 25.0mm）；SKU：A088-C（200.0 x 180.0 x 28.0mm）",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "SKU：A088（16.2g）；SKU：A088-A（29.6g）；SKU：A088-B（47.3g）；SKU：A088-C（221.3g）",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/cable/Shielded_Twisted_Pair_Cable"
+  },
+  "2x15-pin-headers-socket": {
+    "rows": [
+      [
+        "排母",
+        "定位柱：直径 0.9mm，高 1.0mm；间距：2.54mm",
+        "ピンソケット",
+        "ガイドポスト：直径 0.9mm、高さ 1.0mm；ピッチ：2.54mm"
+      ],
+      [
+        "产品尺寸",
+        "38.0 x 8.0 x 5.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "20.1g (10 pcs)",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136.0 x 92.0 x 10.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "22.5g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Bus_Socket"
+  },
+  "5v-buck-converter-unitme3116am6g": {
+    "rows": [
+      [
+        "降压芯片",
+        "ME3116AM6G",
+        "降圧チップ",
+        null
+      ],
+      [
+        "输出能力",
+        "5V (±5%) @1A",
+        "出力能力",
+        null
+      ],
+      [
+        "DC 5V 输出接口规格",
+        "HY2.0-4P",
+        "DC 5V 出力端子仕様",
+        null
+      ],
+      [
+        "DC 母座规格",
+        "输入电压 DC 6 ~ 24V，适配 DC35135 3.5 x 1.35mm（内正外负）",
+        "DC メス端子",
+        "入力電圧：DC 6 ~ 24V、DC35135 3.5 x 1.35mm（センタープラス・アウターマイナス）対応"
+      ],
+      [
+        "产品尺寸",
+        "40.3 x 14.0 x 12.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "4.4g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 13.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "5.1g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/unit/Unit_Power"
+  },
+  "atomic-tochain-base": {
+    "rows": [
+      [
+        "产品尺寸",
+        "31.0 x 24.0 x 11.8mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "4.3g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 13.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "7.7g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Atomic_ToChain_Base"
+  },
+  "atomic-tounit-base": {
+    "rows": [
+      [
+        "产品尺寸",
+        "30.2 x 24.0 x 13.1mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "4.6g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 13.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "7.8g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Atomic_ToUnit_Base"
+  },
+  "bavg2-socket": {
+    "rows": [
+      [
+        "产品重量",
+        "6.7g",
+        "正味重量",
+        null
+      ],
+      [
+        "毛重",
+        "10.7g",
+        "梱包重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "17 x 30 x 10mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136 x 92 x 11mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/BAVG_to_Socket"
+  },
+  "camera-module-8mp-for-llm630-kit-sc850sl": {
+    "rows": [
+      [
+        "图像传感器",
+        "SmartSens SC850SL CMOS",
+        "画像センサー",
+        null
+      ],
+      [
+        "分辨率",
+        "8 MP",
+        "解像度",
+        null
+      ],
+      [
+        "像素阵列",
+        "3856H × 2176V",
+        "画素アレイ",
+        null
+      ],
+      [
+        "像素尺寸",
+        "2.0 µm × 2.0 µm",
+        "画素サイズ",
+        null
+      ],
+      [
+        "光学规格",
+        "1/1.8″",
+        "光学仕様",
+        null
+      ],
+      [
+        "最大帧率",
+        "3840 × 2160 @ 60 fps",
+        "最大フレームレート",
+        null
+      ],
+      [
+        "输出接口",
+        "MIPI CS1-2 (4 Lanes)",
+        "出力インターフェース",
+        null
+      ],
+      [
+        "图像格式",
+        "RAW RGB",
+        "画像形式",
+        null
+      ],
+      [
+        "对角视场角 (DFoV)",
+        "110.8°",
+        "対角視野角 (DFoV)",
+        null
+      ],
+      [
+        "光敏度",
+        "5034 mV/（Lux・s）",
+        "感度",
+        null
+      ],
+      [
+        "动态范围",
+        "HDR 模式最高可达 100dB；线性模式 75 dB",
+        "ダイナミックレンジ",
+        "HDR モードで最大 100dB；線形モード 75 dB"
+      ],
+      [
+        "信噪比（SNR）",
+        "39 dB",
+        "信号対雑音比 (SNR)",
+        null
+      ],
+      [
+        "最佳图像质量温度",
+        "–20 °C ~ +60 °C",
+        "最適画像品質温度",
+        null
+      ],
+      [
+        "镜头规格",
+        "M16",
+        "レンズ仕様",
+        null
+      ],
+      [
+        "接口方式",
+        "200mm FPC Cable",
+        "インターフェース方式",
+        null
+      ],
+      [
+        "产品尺寸",
+        "28.0 x 23.5 x 33.9mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "单摄像头：13.0g",
+        "製品重量",
+        "単体カメラ：13.0g"
+      ],
+      [
+        "包装尺寸",
+        "80.0 x 52.0 x 22.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "27.3g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/CamModule_SC850SL"
+  },
+  "cardputer-accessory-kit": {
+    "rows": [
+      [
+        "产品尺寸",
+        "Stamp-S3 PIN1.27: 26 x 18 x 4.6mm；1.14inch ST7789v2 屏幕: 17.6 x 31 x 1.6mm",
+        "製品サイズ",
+        "Stamp-S3 PIN1.27: 26 x 18 x 4.6mm；1.14 インチ ST7789v2 ディスプレイ: 17.6 x 31 x 1.6mm"
+      ],
+      [
+        "包装尺寸",
+        "133 x 95 x 52mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "Stamp-S3 PIN1.27: 3.1g；1.14inch ST7789v2 屏幕: 1.7g",
+        "製品重量",
+        "Stamp-S3 PIN1.27: 3.1g；1.14 インチ ST7789v2 ディスプレイ: 1.7g"
+      ],
+      [
+        "毛重",
+        "20.6g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Cardputer_Accessory_Kit"
+  },
+  "cardputer-accessory-kit-v1-1-m5stamps3a-display": {
+    "rows": [
+      [
+        "产品尺寸",
+        "Stamp-S3A：26.0 x 18.0 x 4.7mm ；1.14 Inch 屏幕：17.6 x 31 x 1.6mm",
+        "製品サイズ",
+        "Stamp-S3A：26.0 x 18.0 x 4.7mm ；1.14 Inch スクリーン：17.6 x 31 x 1.6mm"
+      ],
+      [
+        "产品重量",
+        "Stamp-S3A: 3.4g；1.14 Inch 屏幕: 1.7g",
+        "製品重量",
+        "Stamp-S3A: 3.4g；1.14 Inch スクリーン: 1.7g"
+      ],
+      [
+        "包装尺寸",
+        "94.0 x 64.0 x 26.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "27.6g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Cardputer_Accessory_Kit_v1.1"
+  },
+  "cardputerzero-lcd-repair-kit": {
+    "rows": [
+      [
+        "产品重量",
+        "12.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "显示屏",
+        "1.9\" LCD 屏幕",
+        "ディスプレイ",
+        "1.9\" LCD ディスプレイ"
+      ],
+      [
+        "显示驱动芯片",
+        "ST7789v3",
+        "ディスプレイドライバ IC",
+        null
+      ],
+      [
+        "分辨率",
+        "320 x 170",
+        "解像度",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/CardputerZero_LCD_Repair_Kit"
+  },
+  "chain-blank-proto-with-chain-bridge": {
+    "rows": [
+      [
+        "产品尺寸",
+        "23.9 x 23.9 x 16.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "5.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 14.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "8.2g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/chain/Chain_Blank"
+  },
+  "chain-bridge-connector-for-chain-series": {
+    "rows": [
+      [
+        "产品尺寸",
+        "14.0 x 10.0 x 9.3mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "11.0g (10 pcs)",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "93.0 x 138.0 x 10.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "14.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/Chain_Bridge"
+  },
+  "chain-mount-brick-with-chain-bridge": {
+    "rows": [
+      [
+        "产品尺寸",
+        "23.9 x 23.9 x 16.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "5.7g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 13.0",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "9.0g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/chain/Chain_Mount"
+  },
+  "chain-return-connector-for-chain-series": {
+    "rows": [
+      [
+        "产品尺寸",
+        "48.0 x 14.9 x 9.3mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "15.0g (5 pcs)",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "93.0 x 138.0 x 10.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "18.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/Chain_Return"
+  },
+  "connector-grove-to-4-pin-10pcs": {
+    "rows": [
+      [
+        "引脚间距",
+        "2.5mm",
+        "PIN ピッチ",
+        null
+      ],
+      [
+        "产品尺寸",
+        "25.3 x 10.3 x 1.0mm/1 pcs",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "12.3g/1 pcs",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136.0 x 92.0 x 12.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "124.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/Grove_to_4P"
+  },
+  "connector-grove-to-usb-c": {
+    "rows": [
+      [
+        "产品尺寸",
+        "20 x 13 x 7mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136 x 92 x 20mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "6.6g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "8.7g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Grove_to_USBC"
+  },
+  "core-development-of-proto-board": {
+    "rows": [
+      [
+        "产品尺寸",
+        "50.0 x 50.0 x 7.0 mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "5.9g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 8.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "包装重量",
+        "8.1g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Proto_Board"
+  },
+  "coreink-proto-base": {
+    "rows": [
+      [
+        "外壳材质",
+        "Plastic (PC)",
+        "筐体材質",
+        null
+      ],
+      [
+        "产品尺寸",
+        "56.0 x 40.0 x 21.5mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "31.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "83.0 x 54.0 x 26.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "52.0g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/coreink/CoreInk_Proto_Base"
+  },
+  "development-board-watch-kit-excluding-core": {
+    "rows": [
+      [
+        "表带",
+        "260 x 22mm 18.0g",
+        "バンド",
+        null
+      ],
+      [
+        "底座",
+        "54.3 x 54.3 x 7mm /25.0g",
+        "ベース",
+        null
+      ],
+      [
+        "毛重",
+        "87.0g",
+        "梱包重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.3 x 54.3 x 7mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "125 x 67 x 23mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Watch"
+  },
+  "display-1-14-inch-for-stickc-series": {
+    "rows": [
+      [
+        "屏幕类型",
+        "1.14 英寸透射式 TFT",
+        "ディスプレイタイプ",
+        "1.14 インチ透過型 TFT"
+      ],
+      [
+        "驱动芯片",
+        "ST7789V2",
+        "ドライバ IC",
+        null
+      ],
+      [
+        "分辨率",
+        "135 × 240",
+        "解像度",
+        null
+      ],
+      [
+        "显示色彩",
+        "262K 色",
+        "表示色数",
+        "262K カラー"
+      ],
+      [
+        "有效显示区域",
+        "14.864 × 24.912mm",
+        "有効表示エリア",
+        null
+      ],
+      [
+        "通信接口",
+        "4 线 SPI",
+        "通信インターフェース",
+        "4 線 SPI"
+      ],
+      [
+        "接口规格",
+        "0.5mm 间距 / 8Pin",
+        "インターフェース仕様",
+        "0.5mm ピッチ / 8Pin"
+      ],
+      [
+        "电源电压",
+        "2.4V ~ 3.3V",
+        "電源電圧",
+        null
+      ],
+      [
+        "产品尺寸",
+        "17.6 x 31.0 x 1.6mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "1.5g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 9.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "5.6g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/display/Display_1.14_Inch"
+  },
+  "display-1-14-inch-for-sticks3": {
+    "rows": [
+      [
+        "屏幕类型",
+        "1.14 英寸透射式 TFT",
+        "画面タイプ",
+        "1.14インチ透過型 TFT"
+      ],
+      [
+        "驱动芯片",
+        "ST7789P3",
+        "ドライバIC",
+        null
+      ],
+      [
+        "分辨率",
+        "135 x 240",
+        "解像度",
+        null
+      ],
+      [
+        "显示色彩",
+        "262K 色",
+        "表示色",
+        "262K 色"
+      ],
+      [
+        "有效显示区域",
+        "14.864 × 24.912mm",
+        "有効表示エリア",
+        null
+      ],
+      [
+        "连接方式",
+        "0.4mm-12P B2B 连接器",
+        "接続方式",
+        "0.4mm-12P B2Bコネクタ"
+      ],
+      [
+        "电源电压",
+        "DC 3.3V",
+        "電源電圧",
+        null
+      ],
+      [
+        "产品尺寸",
+        "60.0 x 17.6 x 1.6mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "1.8g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 13.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "5.6g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/display/Display_1.14_For_StickS3"
+  },
+  "esp32-downloader-kit": {
+    "rows": [
+      [
+        "USB 接口类型",
+        "Type-C",
+        "USB インターフェース種類",
+        null
+      ],
+      [
+        "波特率",
+        "300bps to 2Mbps",
+        "ボーレート",
+        null
+      ],
+      [
+        "支持的数据格式",
+        "数据位：5、6、7 和 8；停止位：1、1.5 和 2；奇偶校验：奇数，偶数，标记，空格，无奇偶校验",
+        "対応データ形式",
+        "データビット：5、6、7、8 ストップビット：1、1.5、2 パリティ：奇数、偶数、マーク、スペース、なし"
+      ],
+      [
+        "缓冲区",
+        "576 字节的接收缓冲区，576 字节发送缓冲区",
+        "バッファ",
+        "576 バイト受信バッファ、576 バイト送信バッファ"
+      ],
+      [
+        "产品尺寸",
+        "33.0 x 16.0 x 3.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "10.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 6.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "11.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/ESP32_Downloader_Kit"
+  },
+  "frame-panel-extended-install-components": {
+    "rows": [
+      [
+        "产品尺寸",
+        "72.0 x 72.0 x 12.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 14.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "22.1g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Frame"
+  },
+  "glass-panel-repair-kit": {
+    "rows": [
+      [
+        "产品尺寸",
+        "50 x 50 x 0.5mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "95 x 65 x 25mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Glass_Panel_Repair_Kit"
+  },
+  "grove-2-to-1-converter-with-usb-c": {
+    "rows": [
+      [
+        "供电接口",
+        "USB Type-C、Grove",
+        "給電インターフェース",
+        null
+      ],
+      [
+        "产品尺寸",
+        "28.0 x 24.0 x 24.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "7.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 25.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "15.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Grove_Converter"
+  },
+  "grove-female-header-hy2-0-4p-smd-with-locating-pins-20pcs": {
+    "rows": [
+      [
+        "间距",
+        "2.0mm",
+        "ピッチ",
+        null
+      ],
+      [
+        "绝缘电阻",
+        "≥1000MΩ",
+        "絶縁抵抗",
+        null
+      ],
+      [
+        "产品尺寸",
+        "56 x 24 x 9.6 mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "单个净重",
+        "0.4g",
+        "単体重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 9.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "11.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/HY2.0-4P_SMD"
+  },
+  "grove-t-connector-5pcs-a-pack": {
+    "rows": [
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 16.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "4.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "19.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/converter/Grove_T"
+  },
+  "grove-y-cable-20cm-5pcs": {
+    "rows": [
+      [
+        "线缆规格",
+        "HY2.0-4P 线缆 (20cm)",
+        "ケーブル仕様",
+        "HY2.0-4P ケーブル (20cm)"
+      ],
+      [
+        "产品重量",
+        "4.6g / 每条",
+        "製品重量",
+        "4.6g / 本"
+      ],
+      [
+        "包装尺寸",
+        "243.0 x 93.0 x 8.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "27.3g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/cable/Grove_Y_Cable"
+  },
+  "grove2dupont-conversion-cable-20cm-5pairs": {
+    "rows": [
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 18.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "38.2g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/cable/Grove_to_Dupont"
+  },
+  "m5-box": {
+    "rows": [
+      [
+        "材质",
+        "PP塑料",
+        "材質",
+        "PPプラスチック"
+      ],
+      [
+        "产品尺寸",
+        "144.0 x 90.0 x 40.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "75.8g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "144.0 x 90.0 x 40.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "包装重量",
+        "78.2g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/M5Box"
+  },
+  "m5stack-clip-a-brick-kit": {
+    "rows": [
+      [
+        "包装尺寸",
+        "136 x 92 x 17mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "8.8g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "11.1g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/CLIP-A"
+  },
+  "m5stack-clip-b-brick-kit": {
+    "rows": [
+      [
+        "包装尺寸",
+        "136 x 92 x 17mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "16.9g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "19.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/CLIP-B"
+  },
+  "m5stack-keycaps-9pcs": {
+    "rows": [
+      [
+        "材质",
+        "Plastic (PC)",
+        "材質",
+        null
+      ],
+      [
+        "内部贴纸大小",
+        "12 x 12mm",
+        "内部ステッカーサイズ",
+        null
+      ],
+      [
+        "产品尺寸",
+        "18.5 x 18.5 x 10.3mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "1.3g (单个)",
+        "製品重量",
+        "1.3g（単体）"
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 11.3mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "18.2g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/KeyCap"
+  },
+  "m5stack-magnetic-type-c-cable-with-connector-1m": {
+    "rows": [
+      [
+        "工作电流",
+        "< 2500mA",
+        "動作電流",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136 x 92 x 13.7mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "25.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "27.2g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Magnetic_Type-C_Cable"
+  },
+  "m5stack-rs485t": {
+    "rows": [
+      [
+        "产品尺寸",
+        "56.0 x 26.0 x 17.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "15.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 16.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "24.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/485T"
+  },
+  "magnet-nut-kit-10pcs": {
+    "rows": [
+      [
+        "产品尺寸",
+        "5.8 x 7.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "1.0g/个",
+        "製品重量",
+        "1.0g/個"
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 14.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "14.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Magnet_Nut"
+  },
+  "panel-frame-for-m5core": {
+    "rows": [
+      [
+        "产品尺寸",
+        "72.0 x 64.0 x 18.4mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "6.7g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 18.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "20.9g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Panel_Frame"
+  },
+  "plane-l-plastic-corner-connector-for-1515-aluminum-profile": {
+    "contextualRows": [
+      [
+        "产品重量",
+        "A060：2.6g ；A059：2.5g ；A058：3.8g ；A057：3.5g ；A056：5.2g ；A055：2.3g ；A054：2.5g ；A053：3.0g ；A052：2.9g",
+        null,
+        "A060：2.6g; A059：2.5g; A058：3.8g; A057：3.5g; A056：5.2g; A055：2.3g; A054：2.5g; A053：3.0g; A052：2.9g"
+      ],
+      [
+        "毛重",
+        "A060：72.4g ；A059：57.5g ；A058：60.0g ；A057：63.0g ；A056：64.0g ；A055：112.0g ；A054：113.0g ；A053：112.1g ；A052：63.1g",
+        null,
+        "A060：72.4g; A059：57.5g; A058：60.0g; A057：63.0g; A056：64.0g; A055：112.0g; A054：113.0g; A053：112.1g; A052：63.1g"
+      ]
+    ],
+    "rows": [
+      [
+        "产品重量",
+        "A060：2.6g ；A059：2.5g ；A058：3.8g ；A057：3.5g ；A056：5.2g ；A055：2.3g ；A054：2.5g ；A053：3.0g ；A052：2.9g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "A060：72.4g ；A059：57.5g ；A058：60.0g ；A057：63.0g ；A056：64.0g ；A055：112.0g ；A054：113.0g ；A053：112.1g ；A052：63.1g",
+        "梱包重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "198.0 x 150.0 x 15.0mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/1515/Connector"
+  },
+  "plastic-case-for-proto-unit-4-pcs": {
+    "rows": [
+      [
+        "产品重量",
+        "13.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "15.4g",
+        "梱包重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "48 x 24 x 8mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136 x 92 x 10mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Unit_Proto_Case"
+  },
+  "plastic-corner-connector-for-1515-aluminum-profile": {
+    "rows": [
+      [
+        "产品重量",
+        "2.9g / 套",
+        "製品重量",
+        "2.9g / セット"
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/1515/Corner"
+  },
+  "plastic-frame-for-proto-module-2pcs": {
+    "rows": [
+      [
+        "产品重量",
+        "6.1g",
+        "重量",
+        null
+      ],
+      [
+        "毛重",
+        "8.9g",
+        "梱包重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54 x 54 x 7.6mm",
+        "製品サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Module_Proto_Frame"
+  },
+  "poe-splitter-1": {
+    "rows": [
+      [
+        "PoE 协议",
+        "IEEE802.3af",
+        "PoE 規格",
+        null
+      ],
+      [
+        "输入电压范围",
+        "DC 48V",
+        "入力電圧範囲",
+        null
+      ],
+      [
+        "最大输出功率",
+        "12W (12V@1A)",
+        "最大出力電力",
+        null
+      ],
+      [
+        "最大输入电流",
+        "放电保护电流 1.2 A",
+        "最大入力電流",
+        "放電保護電流 1.2A"
+      ],
+      [
+        "传输速率",
+        "10/100Mbps",
+        "伝送レート",
+        null
+      ],
+      [
+        "水晶头数据输出",
+        "(1，2)+/(3，6)-",
+        "RJ45 データ出力",
+        null
+      ],
+      [
+        "DC 输出接口",
+        "DC 电源插头：5.5×2.1 mm（5521）公头，内正外负",
+        "DC 出力端子",
+        "DC 電源プラグ：5.5×2.1 mm（5521）オス、センタープラス"
+      ],
+      [
+        "输出电压（空载 / 满载）",
+        "12.0 V (空载) / 11.7–12.3 V (满载)",
+        "出力電圧（無負荷 / 全負荷）",
+        "12.0V（無負荷）/ 11.7–12.3V（全負荷）"
+      ],
+      [
+        "最大输出电流",
+        "1.2 A",
+        "最大出力電流",
+        null
+      ],
+      [
+        "效率",
+        "Typ. ≥ 85 %",
+        "効率",
+        null
+      ],
+      [
+        "隔离电压",
+        "1500V",
+        "絶縁耐圧",
+        null
+      ],
+      [
+        "保护功能",
+        "过载保护，短路自动恢复",
+        "保護機能",
+        "過負荷保護、短絡自動回復"
+      ],
+      [
+        "产品尺寸",
+        "82.0 x 28.0 x 23.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 32.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "54.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "毛重",
+        "57.2g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/PoE_Splitter"
+  },
+  "proto-kit-for-m5capsule": {
+    "rows": [
+      [
+        "孔间距",
+        "2.54mm",
+        "穴ピッチ",
+        null
+      ],
+      [
+        "产品尺寸",
+        "26 x 24 x 1mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "包装尺寸",
+        "136 x 92 x 2mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Capsule_Proto"
+  },
+  "pwrcan-cable-for-module": {
+    "rows": [
+      [
+        "线径",
+        "电源线：18AWG, 信号线：26AWG",
+        "線径",
+        "電源線：18AWG, 信号線：26AWG"
+      ],
+      [
+        "10cm (10pcs)",
+        "47.5g",
+        "10cm (10 本)",
+        null
+      ],
+      [
+        "50cm (2pcs)",
+        "35.0g",
+        "50cm (2 本)",
+        null
+      ],
+      [
+        "包装尺寸",
+        "160 x 120 x 15mm",
+        "梱包サイズ",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/PwrCAN_Cable"
+  },
+  "repair-kit-for-stackchan": {
+    "rows": [
+      [
+        "产品重量",
+        "16.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 9.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "18.3g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/StackChan_Repair_Kit"
+  },
+  "sandwichc-brick": {
+    "rows": [
+      [
+        "产品尺寸",
+        "40.0 x 40.0 x 13.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "2.7g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 14.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "9.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/SandwichC"
+  },
+  "servo-kit-360": {
+    "contextualRows": [
+      [
+        "扭力",
+        "1.6kg・cm/4.8V;1.8kg・cm/6.0V",
+        null,
+        "1.6kg・cm/4.8V; 1.8kg・cm/6.0V"
+      ]
+    ],
+    "rows": [
+      [
+        "PWM 频率",
+        "50 Hz",
+        "PWM 周波数",
+        null
+      ],
+      [
+        "控制脉宽",
+        "0.5 ~ 2.5 ms",
+        "制御パルス幅",
+        null
+      ],
+      [
+        "舵机重量",
+        "9.0g",
+        "サーボ重量",
+        null
+      ],
+      [
+        "扭力",
+        "1.6kg・cm/4.8V;1.8kg・cm/6.0V",
+        "トルク",
+        null
+      ],
+      [
+        "堵转电流",
+        "750mA",
+        "ロック電流",
+        null
+      ],
+      [
+        "空载电流",
+        "60mA",
+        "無負荷電流",
+        null
+      ],
+      [
+        "线长",
+        "30mm",
+        "ケーブル長",
+        null
+      ],
+      [
+        "死区",
+        "8μm",
+        "デッドバンド",
+        null
+      ],
+      [
+        "花键",
+        "20T",
+        "スプライン",
+        null
+      ],
+      [
+        "电压",
+        "4.8 ~ 6.0V",
+        "電圧",
+        null
+      ],
+      [
+        "产品尺寸",
+        "40.0 x 12.0 x 36.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "41.8g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 25.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "44.8g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Servo_Kit_360"
+  },
+  "sg90-servo": {
+    "rows": [
+      [
+        "产品尺寸",
+        "23.0 x 12.2 x 29.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "9.0g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 14.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "12.0g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/SG90_Servo"
+  },
+  "slide-nut-for-1515-aluminum-profile": {
+    "rows": [
+      [
+        "螺母尺寸",
+        "M3 x 4mm",
+        "ナットサイズ",
+        null
+      ],
+      [
+        "产品尺寸",
+        "15.0 x 9.0 x 4.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "0.8g （单个）",
+        "製品重量",
+        "0.8g（単体）"
+      ],
+      [
+        "包装尺寸",
+        "90.0 x 60.0 x 3.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "9.0g",
+        "総重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/1515/Nut"
+  },
+  "stamp-addon-cam-gc0308-for-stamp-s3bat": {
+    "rows": [
+      [
+        "图像传感器",
+        "GC0308 CMOS",
+        "イメージセンサ",
+        null
+      ],
+      [
+        "有效像素",
+        "0.3MP",
+        "有効画素数",
+        null
+      ],
+      [
+        "最大分辨率",
+        "640 x 480",
+        "最大解像度",
+        null
+      ],
+      [
+        "镜头尺寸",
+        "1/6.5 inch",
+        "レンズサイズ",
+        null
+      ],
+      [
+        "光圈",
+        "F2.8 ±5%",
+        "絞り",
+        null
+      ],
+      [
+        "视场角",
+        "57.6°",
+        "画角",
+        null
+      ],
+      [
+        "畸变",
+        "<1.0%",
+        "歪み",
+        null
+      ],
+      [
+        "拍摄范围",
+        "20cm ~ ∞",
+        "撮影範囲",
+        null
+      ],
+      [
+        "支持分辨率",
+        "QVGA (320 x 240) / VGA (640 x 480)",
+        "対応解像度",
+        null
+      ],
+      [
+        "最大帧率",
+        "30fps",
+        "最大フレームレート",
+        null
+      ],
+      [
+        "输出格式",
+        "YCbCr 4:2:2、RGB565、Raw Bayer",
+        "出力フォーマット",
+        null
+      ],
+      [
+        "图像输出接口",
+        "8 位 DVP 并行接口",
+        "画像出力インターフェース",
+        "8 ビット DVP パラレルインターフェース"
+      ],
+      [
+        "通信地址",
+        "I2C @ 0x21",
+        "通信アドレス",
+        null
+      ],
+      [
+        "连接方式",
+        "0.4mm-24P B2B 连接器",
+        "接続方式",
+        "0.4mm-24P B2B コネクタ"
+      ],
+      [
+        "外部时钟",
+        "20MHz",
+        "外部クロック",
+        null
+      ],
+      [
+        "产品尺寸",
+        "37.4 x 16.3 x 4.1mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "0.5g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 11.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "3.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/stamp/Stamp-AddOn_Cam0308"
+  },
+  "stamp-addon-cam-ov3660-for-stamp-s3bat": {
+    "rows": [
+      [
+        "图像传感器",
+        "OV3660 CMOS",
+        "イメージセンサ",
+        null
+      ],
+      [
+        "有效像素",
+        "3MP",
+        "有効画素数",
+        null
+      ],
+      [
+        "最大分辨率",
+        "2048 x 1536",
+        "最大解像度",
+        null
+      ],
+      [
+        "镜头尺寸",
+        "1/5 inch",
+        "レンズサイズ",
+        null
+      ],
+      [
+        "焦距",
+        "2.97 ±5% mm",
+        "焦点距離",
+        null
+      ],
+      [
+        "光圈",
+        "F2.0 ±5%",
+        "絞り",
+        null
+      ],
+      [
+        "视场角",
+        "60°",
+        "画角",
+        null
+      ],
+      [
+        "畸变",
+        "<1.5%",
+        "歪曲",
+        null
+      ],
+      [
+        "拍摄范围",
+        "20cm ~ ∞",
+        "撮影範囲",
+        null
+      ],
+      [
+        "调焦距离",
+        "80cm",
+        "合焦距離",
+        null
+      ],
+      [
+        "支持分辨率",
+        "QVGA (320 x 240) / VGA (640 x 480) / HD (1280 x 720) / QXGA (2048 x 1536)",
+        "対応解像度",
+        null
+      ],
+      [
+        "最大帧率",
+        "30fps",
+        "最大フレームレート",
+        null
+      ],
+      [
+        "输出格式",
+        "JPEG、RAW RGB、RGB565/555/444、CCIR656、YCbCr 4:2:2",
+        "出力フォーマット",
+        null
+      ],
+      [
+        "图像输出接口",
+        "8 位 DVP 并行接口",
+        "画像出力インターフェース",
+        "8 ビット DVP パラレルインターフェース"
+      ],
+      [
+        "通信地址",
+        "I2C @ 0x3C",
+        "通信アドレス",
+        null
+      ],
+      [
+        "连接方式",
+        "0.4mm-24P B2B 连接器",
+        "接続方式",
+        "0.4mm-24P B2B コネクタ"
+      ],
+      [
+        "产品尺寸",
+        "37.4 x 16.3 x 4.8mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "0.7g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "138.0 x 93.0 x 10.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "3.8g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/stamp/Stamp-AddOn_Cam3660"
+  },
+  "stampfly-accessory-kit-motors-propellers": {
+    "rows": [
+      [
+        "产品尺寸",
+        "电机: 7.0 x 7.0 x 2.2mm 桨叶: 24.0 x 24.0 x 4.3mm",
+        "製品サイズ",
+        "モーター: 7.0 x 7.0 x 2.2mm プロペラ: 24.0 x 24.0 x 4.3mm"
+      ],
+      [
+        "包装尺寸",
+        "95.0 x 64.0 x 25.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "电机 2.7g x 4 桨叶: 0.05g x 4",
+        "製品重量",
+        "モーター 2.7g x 4 プロペラ: 0.05g x 4"
+      ],
+      [
+        "毛重",
+        "37.6g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/StampFly_Accessory_Kit"
+  },
+  "usb-ttl-uart-serial-adapter": {
+    "rows": [
+      [
+        "产品尺寸",
+        "40 x 30 x 5mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "3g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "80 x 50 x 3mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "3g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/tool/USB_Downloader"
+  },
+  "watch-accessory-kit-for-m5stick-series": {
+    "rows": [
+      [
+        "产品重量",
+        "14.5g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 120.0 x 5.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "18.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Stick_Watch_Accessory_Kit"
+  },
+  "watch-development-kit-w-orange-strap-excluding-core-v1-1": {
+    "rows": [
+      [
+        "电池容量",
+        "700mAh",
+        "バッテリー容量",
+        null
+      ],
+      [
+        "底座尺寸及重量",
+        "54.3 x 54.3 x 7mm / 25.0g",
+        "ベースサイズ・重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.3 x 54.3 x 7.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "50.4g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "125.0 x 67.0 x 23.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "76.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Watch_Dev_Kit_v1.1"
+  },
+  "watch-v1-1-dev-kit-excluding-core": {
+    "rows": [
+      [
+        "电池容量",
+        "700mAh",
+        "バッテリー容量",
+        null
+      ],
+      [
+        "底座尺寸及重量",
+        "54.3 x 54.3 x 7mm / 25.0g",
+        "ベースサイズ・重量",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.3 x 54.3 x 7.0mm",
+        "製品サイズ",
+        null
+      ],
+      [
+        "产品重量",
+        "50.4g",
+        "製品重量",
+        null
+      ],
+      [
+        "包装尺寸",
+        "125.0 x 67.0 x 23.0mm",
+        "梱包サイズ",
+        null
+      ],
+      [
+        "毛重",
+        "76.4g",
+        "梱包重量",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/ja/accessory/Watch_Dev_Kit_v1.1"
+  }
+}

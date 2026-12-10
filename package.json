@@ -12,6 +12,7 @@
     "test": "vp test run",
     "typecheck": "vue-tsc --noEmit",
     "catalog:sync": "python3 scripts/sync-catalog.py",
+    "catalog:localize": "python3 scripts/sync-catalog.py --localize-specifications",
     "catalog:crop": "python3 scripts/sync-catalog.py --crop-images"
   },
   "dependencies": {

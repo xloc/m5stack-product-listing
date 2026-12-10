@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, shallowRef, watch } from "vue";
 import { IconBook2, IconChevronLeft, IconExternalLink, IconPhotoOff } from "@tabler/icons-vue";
 import { useI18n } from "vue-i18n";
 import {
@@ -14,12 +14,15 @@ import {
 } from "../catalog";
 import {
   featureLabel,
+  loadSpecificationTranslations,
+  localizeSpecification,
   productDocs,
   productSummary,
-  specificationLabel,
+  type SpecificationTranslations,
 } from "../catalogLocalization";
 import type { Locale } from "../i18n";
 import { groupSpecifications, highlightSpecifications } from "../productSpecifications";
+import AutomaticTranslationIcon from "./AutomaticTranslationIcon.vue";
 import LanguageSelect from "./LanguageSelect.vue";
 import ProductImageLabels from "./ProductImageLabels.vue";
 
@@ -29,7 +32,6 @@ const language = defineModel<Locale>("language", { required: true });
 const { t } = useI18n({ useScope: "global" });
 const failed = ref(false);
 const summary = computed(() => props.product && productSummary(props.product, language.value));
-const documentation = computed(() => props.product && productDocs(props.product, language.value));
 const releaseDate = computed(() => {
   const date = props.product?.releaseDate;
   if (!date) return;
@@ -37,11 +39,39 @@ const releaseDate = computed(() => {
     new Date(date),
   );
 });
-const specificationGroups = computed(() => groupSpecifications(props.product?.specs ?? []));
+const translations = shallowRef<SpecificationTranslations>();
+const documentation = computed(
+  () =>
+    translations.value?.officialSource ??
+    (props.product && productDocs(props.product, language.value)),
+);
+watch(
+  language,
+  async (locale, _previous, onCleanup) => {
+    translations.value = undefined;
+    const product = props.product;
+    if (locale === "zh-CN" || !product?.specs.length) return;
+    let current = true;
+    onCleanup(() => (current = false));
+    const loaded = await loadSpecificationTranslations(locale, product).catch(() => undefined);
+    if (current) translations.value = loaded;
+  },
+  { immediate: true },
+);
+const localize = (row: Product["specs"][number]) =>
+  localizeSpecification(row, language.value, translations.value);
+const specificationGroups = computed(() =>
+  groupSpecifications(props.product?.specs ?? []).map(({ label, rows }) => ({
+    label,
+    rows: rows.map(localize),
+  })),
+);
 const highlights = computed(() =>
   props.product
-    ? highlightSpecifications(props.product, (message, values) =>
-        values ? t(message, values) : t(message),
+    ? highlightSpecifications(
+        props.product,
+        (message, values) => (values ? t(message, values) : t(message)),
+        localize,
       )
     : [],
 );
@@ -191,14 +221,20 @@ const actionClass =
             :style="{ '--spec-count': highlights.length }"
           >
             <div v-for="(item, index) in highlights" :key="index" class="min-w-0 space-y-1">
-              <dt class="text-xs text-muted">{{ specificationLabel(item.label, language) }}</dt>
-              <dd
-                :title="item.value"
-                class="line-clamp-2 text-base leading-snug font-semibold wrap-anywhere sm:text-lg"
-              >
-                {{ item.value }}
+              <dt class="text-xs text-muted">
+                <span>{{ item.label }}</span>
+                <AutomaticTranslationIcon v-if="item.machineLabel" />
+              </dt>
+              <dd class="flex items-baseline text-base leading-snug font-semibold sm:text-lg">
+                <span :title="item.value" class="line-clamp-2 min-w-0 wrap-anywhere">
+                  {{ item.value }}
+                </span>
+                <AutomaticTranslationIcon v-if="item.machineValue" />
               </dd>
-              <dd v-if="item.detail" class="text-xs wrap-anywhere text-muted">{{ item.detail }}</dd>
+              <dd v-if="item.detail" class="text-xs wrap-anywhere text-muted">
+                <span>{{ item.detail }}</span>
+                <AutomaticTranslationIcon v-if="item.machineDetail" />
+              </dd>
             </div>
           </dl>
           <div class="grid gap-x-8 gap-y-6 pt-2 md:grid-cols-2">
@@ -213,14 +249,18 @@ const actionClass =
               </h3>
               <dl class="space-y-1.5">
                 <div
-                  v-for="([label, value], rowIndex) in section.rows"
+                  v-for="(row, rowIndex) in section.rows"
                   :key="rowIndex"
                   class="grid grid-cols-[minmax(0,36%)_minmax(0,1fr)] gap-3 text-sm"
                 >
                   <dt class="wrap-anywhere text-muted">
-                    {{ specificationLabel(label, language) }}
+                    <span>{{ row.label }}</span>
+                    <AutomaticTranslationIcon v-if="row.machineLabel" />
                   </dt>
-                  <dd class="wrap-anywhere whitespace-pre-line">{{ value }}</dd>
+                  <dd class="wrap-anywhere">
+                    <span class="whitespace-pre-line">{{ row.value }}</span>
+                    <AutomaticTranslationIcon v-if="row.machineValue" align-end />
+                  </dd>
                 </div>
               </dl>
             </section>

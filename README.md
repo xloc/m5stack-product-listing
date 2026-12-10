@@ -38,3 +38,5 @@ pnpm preview
 在可访问官方商店与文档的网络环境中运行 `pnpm catalog:sync`，即可用 Python 3 更新 `src/data/catalog.json`。更新脚本先生成完整快照，再替换旧文件。部分产品的中文介绍、精选标签和本地图片路径在 `src/data/featured.json` 中维护，本地实物图位于 `public/products/`。其他产品图片从官方商店 CDN 加载，并按照片分别裁切以突出产品。
 
 更新目录后可用 `pnpm catalog:crop` 刷新裁切数据。此命令需要可访问官方商店和 CDN 的网络环境，以及已安装 Pillow 的 Python 3。
+
+用 `pnpm catalog:localize` 更新英日规格译文。脚本按 SKU 核对官方文档，并对照原始规格检查型号、数值和单位。缺少官方匹配时，可以使用同一产品场景中有一致来源的术语和 `scripts/spec-glossary.json` 中的术语。运行 `pnpm catalog:localize --docs-cache /path/to/cache` 可以复用已下载的文档。

@@ -4,18 +4,19 @@ import { nextTick, createApp, type App as VueApp } from "vue";
 import App from "../src/App.vue";
 import ProductFeatures from "../src/components/ProductFeatures.vue";
 import { createCatalog, sortProducts, type Product } from "../src/catalog";
+import { localizeSpecification } from "../src/catalogLocalization";
 import snapshot from "../src/data/catalog.json";
 import { createShelfI18n, languageStorageKey } from "../src/i18n";
 
 const catalog = createCatalog(snapshot as unknown as Product[]);
 let app: VueApp | undefined;
 
-async function mount(url = "/") {
+async function mount(url = "/", products = catalog) {
   app?.unmount();
   history.replaceState({}, "", url);
   window.scrollTo(0, 0);
   document.body.innerHTML = '<div id="mount"></div>';
-  app = createApp(App, { catalog }).use(createShelfI18n());
+  app = createApp(App, { catalog: products }).use(createShelfI18n());
   app.mount("#mount");
   await nextTick();
 }
@@ -88,6 +89,110 @@ describe("产品货架", () => {
     await mount(url);
     expect(element('header button[aria-label="言語"]').textContent).toContain("日本語");
     expect(document.documentElement.lang).toBe("ja");
+  });
+
+  it("marks a specification label or value only when its automatic translation changes the text", () => {
+    const translations = {
+      labels: { 湿度精度: "湿度精度", 天线类型: "アンテナの種類" },
+      values: { "±5 %RH": "±5 %RH", "典型值 ±1 °C": "代表値 ±1 °C" },
+    };
+    expect(localizeSpecification(["湿度精度", "±5 %RH"], "ja", translations)).toEqual({
+      label: "湿度精度",
+      value: "±5 %RH",
+      machineLabel: false,
+      machineValue: false,
+    });
+    expect(localizeSpecification(["天线类型", "±5 %RH"], "ja", translations)).toMatchObject({
+      machineLabel: true,
+      machineValue: false,
+    });
+    expect(localizeSpecification(["湿度精度", "典型值 ±1 °C"], "ja", translations)).toMatchObject({
+      machineLabel: false,
+      machineValue: true,
+    });
+  });
+
+  it("marks translated specification labels and values independently with localized tooltips", async () => {
+    const product = catalog.products.find(({ sku }) => sku === "U230")!;
+    const fixture = { ...product, id: "spec-translation-fixture" };
+    await mount("/#/product/" + fixture.id, createCatalog([fixture]));
+    const rows = () =>
+      Array.from(
+        document.querySelectorAll('#details [aria-labelledby^="detail-spec-topic-"] dl > div'),
+      );
+    const rowWithValue = (value: string) =>
+      rows().find((row) => row.querySelector("dd")?.textContent?.includes(value));
+    const englishMark = '[role="img"][aria-label="Auto-translated"]';
+    const model = "BMI270 + BMM350 + SPA06-003";
+    expect(rowWithValue(model)?.querySelector("dt")?.textContent).toBe("IC 型号");
+
+    await selectLanguage("语言", "en");
+    await vi.waitFor(() => {
+      expect(rowWithValue(model)?.querySelector(`dt ${englishMark}`)).toBeTruthy();
+      const marker = rowWithValue(model)?.querySelector(englishMark);
+      expect(marker?.querySelector('span[aria-hidden="true"]')?.textContent).toBe(
+        "Auto-translated",
+      );
+      expect(marker?.hasAttribute("title")).toBe(false);
+      expect(rowWithValue(model)?.querySelector(`dd ${englishMark}`)).toBeNull();
+      expect(rowWithValue(model)?.querySelector("dt")?.textContent).not.toContain("型号");
+      expect(rowWithValue("±20 mg")?.querySelectorAll(englishMark)).toHaveLength(2);
+      const magnetometer = rowWithValue("BMM350 three-axis magnetometer");
+      expect(magnetometer?.querySelector(`dt ${englishMark}`)).toBeNull();
+      expect(magnetometer?.querySelector(`dd ${englishMark}`)).toBeTruthy();
+      const highlights = element('[aria-label="Key specifications"]');
+      expect(highlights.querySelector(`dt ${englishMark}`)).toBeTruthy();
+      expect(highlights.querySelector(`dd ${englishMark}`)).toBeTruthy();
+    });
+    const dimensions = rowWithValue("24.0 x 24.0 x 8.0mm");
+    expect(dimensions?.querySelector("dt")?.textContent).toBe("Product dimensions");
+    expect(dimensions?.querySelector("dd")?.textContent).toBe("24.0 x 24.0 x 8.0mm");
+    expect(dimensions?.querySelector(englishMark)).toBeNull();
+
+    await selectLanguage("Language", "ja");
+    await vi.waitFor(() =>
+      expect(rowWithValue(model)?.querySelector('dt [aria-label="自動翻訳"]')).toBeTruthy(),
+    );
+
+    await selectLanguage("言語", "zh-CN");
+    expect(rowWithValue(model)?.querySelector("dt")?.textContent).toBe("IC 型号");
+    expect(rowWithValue("±20 mg（典型）")?.querySelector('[role="img"]')).toBeNull();
+  });
+
+  it("uses same-model official terminology and protects the numbers in contextual lens specifications", async () => {
+    const camera = catalog.products.find(({ sku }) => sku === "A178")!;
+    const lensKit = catalog.products.find(({ sku }) => sku === "U109-X")!;
+    const rows = () =>
+      Array.from(
+        document.querySelectorAll('#details [aria-labelledby^="detail-spec-topic-"] dl > div'),
+      );
+    const containing = (value: string) =>
+      rows().find((row) => row.querySelector("dd")?.textContent?.includes(value));
+
+    await mount("/#/product/" + camera.id);
+    await selectLanguage("语言", "en");
+    await vi.waitFor(() =>
+      expect(containing("<1.0%")?.querySelector("dt")?.textContent).toBe("Distortion"),
+    );
+    expect(containing("<1.0%")?.querySelector('[role="img"]')).toBeNull();
+    expect(element<HTMLAnchorElement>("#detail-intro a").href).toContain(
+      "/en/stamp/Stamp-AddOn_Cam0308",
+    );
+
+    await selectLanguage("Language", "ja");
+    await vi.waitFor(() =>
+      expect(containing("<1.0%")?.querySelector("dt")?.textContent).toBe("歪み"),
+    );
+    expect(containing("<1.0%")?.querySelector('[role="img"]')).toBeNull();
+
+    await mount("/#/product/" + lensKit.id);
+    await selectLanguage("言語", "en");
+    await vi.waitFor(() => {
+      const lens = containing("Distortion: -135%");
+      expect(lens?.querySelector("dt > span")?.textContent).toBe("Wide-angle fisheye lens");
+      expect(lens?.textContent).toContain("OV2640");
+      expect(lens?.querySelectorAll('[aria-label="Auto-translated"]')).toHaveLength(2);
+    });
   });
 
   it("opens the language menu with the keyboard and dismisses it without altering filters", async () => {

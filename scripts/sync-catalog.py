@@ -483,8 +483,20 @@ def save(records):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--crop-images", action="store_true", help="Refresh photo crop metadata for the current snapshot (requires Pillow).")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--crop-images", action="store_true", help="Refresh photo crop metadata for the current snapshot (requires Pillow).")
+    mode.add_argument("--localize-specifications", action="store_true", help="Refresh verified official and contextual specification translations.")
+    parser.add_argument("--docs-cache", type=Path, help="Reuse downloaded documentation when localizing specifications.")
     args = parser.parse_args()
+    if args.localize_specifications:
+        from spec_localization import download_documents, write_spec_translations
+
+        records = json.loads(DESTINATION.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory(prefix="m5stack-specs-") as temporary:
+            cache = args.docs_cache or Path(temporary)
+            download_documents(records, cache, fetch)
+            write_spec_translations(records, cache, DESTINATION.parent, markdown_text)
+        raise SystemExit(0)
     catalog = crop_catalog_images() if args.crop_images else download_catalog()
     save(catalog)
     if args.crop_images:

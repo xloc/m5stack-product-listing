@@ -1,0 +1,59 @@
+{
+  "optics": {
+    "sources": [
+      "https://docs.m5stack.com/en/stamp/Stamp-AddOn_Cam0308",
+      "https://docs.m5stack.com/ja/stamp/Stamp-AddOn_Cam0308",
+      "https://docs.m5stack.com/ja/unit/unit_cam_kit"
+    ],
+    "terms": {
+      "畸变": [
+        "Distortion",
+        "歪み"
+      ],
+      "焦距": [
+        "Focal length",
+        "焦点距離"
+      ],
+      "光圈": [
+        "Aperture",
+        "絞り"
+      ],
+      "光圈值": [
+        "Aperture",
+        "絞り値"
+      ],
+      "视场角": [
+        "Field of view",
+        "画角"
+      ],
+      "镜头类型": [
+        "Lens type",
+        "レンズタイプ"
+      ],
+      "镜头尺寸": [
+        "Lens size",
+        "レンズサイズ"
+      ],
+      "广角鱼眼镜头": [
+        "Wide-angle fisheye lens",
+        "広角魚眼レンズ"
+      ],
+      "常规视角镜头": [
+        "Standard-angle lens",
+        "標準画角レンズ"
+      ],
+      "感光芯片": [
+        "Image sensor",
+        "イメージセンサー"
+      ],
+      "图像传感器": [
+        "Image sensor",
+        "イメージセンサー"
+      ],
+      "感光芯片型号": [
+        "Image sensor model",
+        "イメージセンサーの型番"
+      ]
+    }
+  }
+}

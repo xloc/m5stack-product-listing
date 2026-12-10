@@ -1,0 +1,2451 @@
+{
+  "acrylic-piano-board-with-rgb-led": {
+    "rows": [
+      [
+        "产品重量",
+        "114.0g",
+        "Net Weight",
+        null
+      ],
+      [
+        "毛重",
+        "115.0g",
+        "Gross Weight",
+        null
+      ],
+      [
+        "产品尺寸",
+        "240 x 53 x 8mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "250 x 55 x 10mm",
+        "Package Size",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Piano"
+  },
+  "ai-8850-llm-acceleration-m-2-kit-4gb-version-ax8850": {
+    "contextualRows": [
+      [
+        "产品重量",
+        "AI-002-8G：31.9g；AI-002-4G：30.8g",
+        null,
+        "AI-002-8G：31.9g; AI-002-4G：30.8g"
+      ],
+      [
+        "毛重",
+        "AI-002-8G：85.0g；AI-002-4G：81.7g",
+        null,
+        "AI-002-8G：85.0g; AI-002-4G：81.7g"
+      ]
+    ],
+    "rows": [
+      [
+        "CPU",
+        "八核 Cortex‑A55 1.7 GHz",
+        "CPU",
+        "Octa-core Cortex‑A55 1.7 GHz"
+      ],
+      [
+        "视频编码器",
+        "8 K @ 30 fps H.264/H.265 编码，支持缩放 / 裁切",
+        "Video Encoder",
+        "8 K @ 30 fps H.264/H.265 encoding, supports scaling/cropping"
+      ],
+      [
+        "视频解码器",
+        "8 K @ 30 fps H.264/H.265 解码，支持 16 路 1080P 并行解码，支持缩放 / 裁切",
+        "Video Decoder",
+        "8 K @ 30 fps H.264/H.265 decoding, supports 16-channel 1080P parallel decoding, supports scaling/cropping"
+      ],
+      [
+        "内存",
+        "可选: 8GB 64‑bit LPDDR4x，4266 Mbps (4+4) / 4GB 64‑bit LPDDR4x，4266 Mbps (2+2)",
+        "Memory",
+        "Optional: 8GB 64‑bit LPDDR4x, 4266 Mbps (4+4) / 4GB 64‑bit LPDDR4x, 4266 Mbps (2+2)"
+      ],
+      [
+        "存储",
+        "32Mbits QSPI NOR Flash (仅用于 Bootloader)",
+        "Storage",
+        "32Mbits QSPI NOR Flash (Bootloader only)"
+      ],
+      [
+        "形态",
+        "M.2 M-KEY 2242，PCIe 2.0 ×2",
+        "Form Factor",
+        null
+      ],
+      [
+        "散热",
+        "微型涡轮风扇 + 铝合金 CNC 一体化散热片，EC 智能温控",
+        "Cooling",
+        "Micro turbine fan + aluminum alloy CNC integrated heatsink, EC intelligent temperature control"
+      ],
+      [
+        "工作环境温度",
+        "0 ~ 60 °C",
+        "Operating Ambient Temperature",
+        null
+      ],
+      [
+        "室温下的满载工作温度",
+        "70 °C",
+        "Full Load Temperature at Room Ambient",
+        null
+      ],
+      [
+        "转接板 PD 供电",
+        "USB PD3.0 100W 协议 (DC 9V/12V/20V)",
+        "Adapter Board PD Power Input",
+        "USB PD3.0 100W protocol (DC 9V/12V/20V)"
+      ],
+      [
+        "转接板负载能力",
+        "输出至 Raspberry Pi 5: DC 5V@4A，输出至 M.2 加速卡: DC 3.3V@6A",
+        "Adapter Board Load Capability",
+        "Output to Raspberry Pi 5: DC 5V@4A, Output to M.2 accelerator card: DC 3.3V@6A"
+      ],
+      [
+        "产品尺寸",
+        "LLM‑8850 Card：42.6 x 24.0 x 9.7mm ；LLM-8850 PiHat 转接板：65.0 x 58.0 x 12.7mm (含 LLM‑8850 Card)",
+        "Product Size",
+        "LLM‑8850 Card: 42.6 x 24.0 x 9.7mm ；LLM-8850 PiHat Adapter Board: 65.0 x 58.0 x 12.7mm (including LLM‑8850 Card)"
+      ],
+      [
+        "产品重量",
+        "AI-002-8G：31.9g；AI-002-4G：30.8g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "165.0 x 90.0 x 17.5mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "AI-002-8G：85.0g；AI-002-4G：81.7g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/ai_hardware/LLM-8850_Kit"
+  },
+  "ai-8850-llm-accelerator-m-2-kit-8gb-version-ax8850": {
+    "contextualRows": [
+      [
+        "产品重量",
+        "AI-002-8G：31.9g；AI-002-4G：30.8g",
+        null,
+        "AI-002-8G：31.9g; AI-002-4G：30.8g"
+      ],
+      [
+        "毛重",
+        "AI-002-8G：85.0g；AI-002-4G：81.7g",
+        null,
+        "AI-002-8G：85.0g; AI-002-4G：81.7g"
+      ]
+    ],
+    "rows": [
+      [
+        "CPU",
+        "八核 Cortex‑A55 1.7 GHz",
+        "CPU",
+        "Octa-core Cortex‑A55 1.7 GHz"
+      ],
+      [
+        "视频编码器",
+        "8 K @ 30 fps H.264/H.265 编码，支持缩放 / 裁切",
+        "Video Encoder",
+        "8 K @ 30 fps H.264/H.265 encoding, supports scaling/cropping"
+      ],
+      [
+        "视频解码器",
+        "8 K @ 30 fps H.264/H.265 解码，支持 16 路 1080P 并行解码，支持缩放 / 裁切",
+        "Video Decoder",
+        "8 K @ 30 fps H.264/H.265 decoding, supports 16-channel 1080P parallel decoding, supports scaling/cropping"
+      ],
+      [
+        "内存",
+        "可选: 8GB 64‑bit LPDDR4x，4266 Mbps (4+4) / 4GB 64‑bit LPDDR4x，4266 Mbps (2+2)",
+        "Memory",
+        "Optional: 8GB 64‑bit LPDDR4x, 4266 Mbps (4+4) / 4GB 64‑bit LPDDR4x, 4266 Mbps (2+2)"
+      ],
+      [
+        "存储",
+        "32Mbits QSPI NOR Flash (仅用于 Bootloader)",
+        "Storage",
+        "32Mbits QSPI NOR Flash (Bootloader only)"
+      ],
+      [
+        "形态",
+        "M.2 M-KEY 2242，PCIe 2.0 ×2",
+        "Form Factor",
+        null
+      ],
+      [
+        "散热",
+        "微型涡轮风扇 + 铝合金 CNC 一体化散热片，EC 智能温控",
+        "Cooling",
+        "Micro turbine fan + aluminum alloy CNC integrated heatsink, EC intelligent temperature control"
+      ],
+      [
+        "工作环境温度",
+        "0 ~ 60 °C",
+        "Operating Ambient Temperature",
+        null
+      ],
+      [
+        "室温下的满载工作温度",
+        "70 °C",
+        "Full Load Temperature at Room Ambient",
+        null
+      ],
+      [
+        "转接板 PD 供电",
+        "USB PD3.0 100W 协议 (DC 9V/12V/20V)",
+        "Adapter Board PD Power Input",
+        "USB PD3.0 100W protocol (DC 9V/12V/20V)"
+      ],
+      [
+        "转接板负载能力",
+        "输出至 Raspberry Pi 5: DC 5V@4A，输出至 M.2 加速卡: DC 3.3V@6A",
+        "Adapter Board Load Capability",
+        "Output to Raspberry Pi 5: DC 5V@4A, Output to M.2 accelerator card: DC 3.3V@6A"
+      ],
+      [
+        "产品尺寸",
+        "LLM‑8850 Card：42.6 x 24.0 x 9.7mm ；LLM-8850 PiHat 转接板：65.0 x 58.0 x 12.7mm (含 LLM‑8850 Card)",
+        "Product Size",
+        "LLM‑8850 Card: 42.6 x 24.0 x 9.7mm ；LLM-8850 PiHat Adapter Board: 65.0 x 58.0 x 12.7mm (including LLM‑8850 Card)"
+      ],
+      [
+        "产品重量",
+        "AI-002-8G：31.9g；AI-002-4G：30.8g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "165.0 x 90.0 x 17.5mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "AI-002-8G：85.0g；AI-002-4G：81.7g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/ai_hardware/LLM-8850_Kit"
+  },
+  "air-quality-kit-v1-1-with-m5stamps3a-sen55-scd40": {
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "显示屏",
+        "GDEY0154D67@1.54\"",
+        "Display",
+        null
+      ],
+      [
+        "分辨率",
+        "200 x 200px",
+        "Resolution",
+        null
+      ],
+      [
+        "SEN55",
+        "I2C 地址：0x69",
+        "SEN55",
+        "I2C @0x69"
+      ],
+      [
+        "SCD40",
+        "I2C 地址：0x62",
+        "SCD40",
+        "I2C @0x62"
+      ],
+      [
+        "环境检测类型",
+        "PM1.0、PM2.5、PM4、PM10 颗粒物、温度、湿度、VOC 和 CO2 浓度",
+        "Environmental Types",
+        "PM1.0, PM2.5, PM4, PM10 particulates, temperature, humidity, VOC, and CO2 concentration"
+      ],
+      [
+        "电池",
+        "600mAh@3.7V",
+        "Battery",
+        null
+      ],
+      [
+        "按键",
+        "按键 A，按键 B，开机按键，复位与关机",
+        "Buttons",
+        "Button A, Button B, Power On button, Reset and Power Off"
+      ],
+      [
+        "Grove 接口",
+        "HY2.0-4P",
+        "Grove Interface",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "板载无源蜂鸣器",
+        "Buzzer",
+        "Onboard passive buzzer"
+      ],
+      [
+        "固定结构",
+        "乐高安装孔、吸附磁铁和 4 个 M3 插拔式挂耳",
+        "Mounting Structure",
+        "LEGO mounting holes, magnetic base, and 4 M3 removable mounting lugs"
+      ],
+      [
+        "工作温度",
+        "0 ~ 40°C",
+        "Operating Temp.",
+        null
+      ],
+      [
+        "产品尺寸",
+        "72.0 x 56.0 x 26.5mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "91.4g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "100.0 x 73.0 x 32.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "120.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/Air_Quality_v1.1"
+  },
+  "air-quality-kit-w-m5stamps3-sen55-scd40": {
+    "rows": [
+      [
+        "模组型号",
+        "StampS3",
+        "Module Model",
+        null
+      ],
+      [
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "分辨率",
+        "200 x 200px",
+        "Resolution",
+        null
+      ],
+      [
+        "SEN55",
+        "I2C 地址：0x69",
+        "SEN55",
+        "I2C address: 0x69"
+      ],
+      [
+        "SCD40",
+        "I2C 地址：0x62",
+        "SCD40",
+        "I2C address: 0x62"
+      ],
+      [
+        "电池",
+        "600mAh@3.7V",
+        "Battery",
+        null
+      ],
+      [
+        "按键",
+        "按键 A (G0)，按键 B (G8)，开机按键，复位与关机",
+        "Buttons",
+        "Button A (G0), Button B (G8), power button, reset/power-off"
+      ],
+      [
+        "Grove 接口",
+        "HY2.0-4P",
+        "Grove Interface",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "板载无源蜂鸣器",
+        "Buzzer",
+        "On-board passive buzzer"
+      ],
+      [
+        "产品尺寸",
+        "72.0 x 56.0 x 24.1mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "91.9g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "100.8 x 74.3 x 30.5mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "120.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/Air_Quality"
+  },
+  "atom-hub-switch-kit": {
+    "rows": [
+      [
+        "继电器参数",
+        "AC 250V@10A（瞬时 16A）",
+        "Relay Parameters",
+        "AC 250V/10A (16A instantaneous)"
+      ],
+      [
+        "Switch 电源（AC-DC）",
+        "AC 250V-DC 5V",
+        "Switch Power (AC-DC)",
+        null
+      ],
+      [
+        "RS485 供电电压",
+        "DC 9 ~ 24V",
+        "RS485 Power Supply",
+        null
+      ],
+      [
+        "接口",
+        "1 x HY2.0-4P（PORT.A）, 1 x HT3.96-4P（RS485）, 2 x HT3.96-2P（Relay）, 1 x HT3.96-2P（AC/DC IN）",
+        "Interfaces",
+        null
+      ],
+      [
+        "外壳材质",
+        "Plastic （ PC ）",
+        "Housing Material",
+        null
+      ],
+      [
+        "产品重量",
+        "80.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "150.0 x 77.0 x 35.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "168.4g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/atom/Atom_Switch"
+  },
+  "atom-hub-switchd-2-relay-kit": {
+    "rows": [
+      [
+        "继电器参数",
+        "AC 250V/5A",
+        "Relay parameters",
+        null
+      ],
+      [
+        "Switch 电源（AC-DC）",
+        "AC 110 ~ 250V -> DC 5V",
+        "Switch power (AC-DC)",
+        null
+      ],
+      [
+        "RS485 供电电压",
+        "DC 9 ~ 24V",
+        "RS485 supply voltage",
+        null
+      ],
+      [
+        "接口",
+        "1 x HY2.0-4P（PORT.A）, 1 x HT3.96-4P（RS485）, 2 x HT3.96-2P（Relay）, 1 x HT3.96-2P（AC/DC IN）",
+        "Interfaces",
+        null
+      ],
+      [
+        "外壳材质",
+        "Plastic （ PC ）",
+        "Housing material",
+        null
+      ],
+      [
+        "产品尺寸",
+        "72 x 40 x 30mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "134g",
+        "Product weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "102.0 x 78.0 x 35.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "158g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/atom/Atom_Switch-D"
+  },
+  "atom-joystick-with-m5atoms3": {
+    "rows": [
+      [
+        "MCU 通信地址",
+        "0x59",
+        "MCU Communication Address",
+        null
+      ],
+      [
+        "充电芯片",
+        "TP4067@4.35V",
+        "Charging IC",
+        null
+      ],
+      [
+        "电池电量",
+        "300mAh@1S",
+        "Battery",
+        null
+      ],
+      [
+        "电池输出电压",
+        "4.35V",
+        "Battery output voltage",
+        null
+      ],
+      [
+        "充电电流",
+        "DC 5V/430mA",
+        "Charging Current",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "板载无源蜂鸣器 @5020",
+        "Buzzer",
+        "Built-in Passive Buzzer@5020"
+      ],
+      [
+        "产品尺寸",
+        "84 x 60 x 31.5mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "162 x 99 x 36mm",
+        "Package Size",
+        null
+      ],
+      [
+        "产品重量",
+        "63.5g",
+        "Product Weight",
+        null
+      ],
+      [
+        "毛重",
+        "96.7g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Atom_JoyStick"
+  },
+  "atom-socket-kit-hlw8023-jp-us": {
+    "rows": [
+      [
+        "HLW8032 串口通信波特率",
+        "4800bps 8E1",
+        "HLW8032 UART Baud Rate",
+        null
+      ],
+      [
+        "建议负载功率",
+        "<=1000W",
+        "Recommended Load Power",
+        null
+      ],
+      [
+        "继电器参数",
+        "AC 100 ~ 120V@10A / DC 28V@10A",
+        "Relay Parameters",
+        null
+      ],
+      [
+        "毛重",
+        "117.6g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/atom/Atom_Socket"
+  },
+  "atom-tf-card-kit": {
+    "rows": [
+      [
+        "支持类型",
+        "16G FAT/FAT32 microSD",
+        "Supported Type",
+        null
+      ],
+      [
+        "产品尺寸",
+        "24.0 x 48.0 x 18.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "23.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "54.0 x 54.0 x 20.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "33.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/atom/Atom_TFCard"
+  },
+  "atoms3r-ai-chatbot-kit-8mb-psram": {
+    "contextualRows": [
+      [
+        "产品尺寸",
+        "AtomS3R: 24.0 x 24.0 x 12.9mm ；Atomic Voice Base: 24.0 x 24.0 x 14.14mm",
+        null,
+        "AtomS3R: 24.0 x 24.0 x 12.9mm; Atomic Voice Base: 24.0 x 24.0 x 14.14mm"
+      ],
+      [
+        "产品重量",
+        "AtomS3R: 6.6g ；Atomic Voice Base:6.3g",
+        null,
+        "AtomS3R: 6.6g; Atomic Voice Base:6.3g"
+      ]
+    ],
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "TFT 驱动",
+        "ST7735",
+        "TFT Driver",
+        null
+      ],
+      [
+        "彩色 IPS 分辨率",
+        "128 x 128",
+        "Color IPS Resolution",
+        null
+      ],
+      [
+        "六轴姿态传感器 (BMI270)",
+        "精度：0.05% (加速度)，0.05°/s (角速度) ；I2C 地址：0x68",
+        null,
+        "Accuracy: 0.05 % (accel), 0.05 °/s (gyro) I2C Addr: 0x68"
+      ],
+      [
+        "三轴地磁式传感器 (BMM150)",
+        "精度：0.3 μT ；挂载在 BMI270 上，通过 BMI270 获取磁力计数据",
+        null,
+        "Accuracy: 0.3 μT, mounted on BMI270, magnetometer data acquired via BMI270"
+      ],
+      [
+        "红外 IR",
+        "∠180° 时红外线发射距离：12.46m (无遮挡情况下)",
+        "IR",
+        "12.46 m transmitting distance @ 180° (unobstructed)"
+      ],
+      [
+        "扩展接口",
+        "底部 GPIO: G5/G6/G7/G8/G38/G39 以及 HY2.0-4P 扩展端口",
+        "Expansion Interface",
+        "Bottom GPIO: G5/G6/G7/G8/G38/G39 and HY2.0-4P port"
+      ],
+      [
+        "音频编解码器",
+        "ES8311：24 位分辨率，采用 I2S 协议",
+        "Audio Codec",
+        "ES8311: 24-bit resolution, I2S protocol"
+      ],
+      [
+        "MEMS 麦克风",
+        "MSM381A3729H9BPC, 信噪比 (SNR)：≥65 dB",
+        "MEMS Microphone",
+        "MSM381A3729H9BPC, SNR ≥ 65 dB"
+      ],
+      [
+        "功率放大器",
+        "NS4150B：D 类功率放大器",
+        "Power Amplifier",
+        "NS4150B, Class-D"
+      ],
+      [
+        "扬声器",
+        "2014 型腔体喇叭：1W@8Ω",
+        "Speaker",
+        "2014 cavity speaker: 1 W @ 8 Ω"
+      ],
+      [
+        "工作温度",
+        "0 ~ 40°C",
+        "Operating Temperature",
+        null
+      ],
+      [
+        "产品尺寸",
+        "AtomS3R: 24.0 x 24.0 x 12.9mm ；Atomic Voice Base: 24.0 x 24.0 x 14.14mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "AtomS3R: 6.6g ；Atomic Voice Base:6.3g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "120.0 x 65.0 x 16.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "21.6g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot"
+  },
+  "atoms3r-cam-ai-chatbot-kit-8mb-psram": {
+    "contextualRows": [
+      [
+        "产品尺寸",
+        "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm ；Atomic Voice Base: 24.0 x 24.0 x 14.14mm",
+        null,
+        "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm; Atomic Voice Base: 24.0 x 24.0 x 14.14mm"
+      ],
+      [
+        "产品重量",
+        "AtomS3R-CAM: 7.4g ；Atomic Voice Base: 6.3g",
+        null,
+        "AtomS3R-CAM: 7.4g; Atomic Voice Base: 6.3g"
+      ]
+    ],
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "摄像头",
+        "GC0308，0.3 MP，F2.6，57.6° FOV",
+        "Camera",
+        null
+      ],
+      [
+        "音频编解码器",
+        "ES8311：24 位分辨率，采用 I2S 协议",
+        "Audio Codec",
+        "ES8311: 24-bit resolution, using I2S protocol"
+      ],
+      [
+        "MEMS 麦克风",
+        "MSM381A3729H9BPC，信噪比 (SNR)：≥65 dB",
+        "MEMS Microphone",
+        "MSM381A3729H9BPC, SNR: ≥65 dB"
+      ],
+      [
+        "功率放大器",
+        "NS4150B：D 类功率放大器",
+        "Power Amplifier",
+        "NS4150B: Class D amplifier"
+      ],
+      [
+        "扬声器",
+        "2014 型腔体喇叭：1W @ 8Ω",
+        "Speaker",
+        "2014 cavity speaker: 1W @ 8Ω"
+      ],
+      [
+        "产品尺寸",
+        "AtomS3R-CAM: 24.0 x 24.0 x 13.5mm ；Atomic Voice Base: 24.0 x 24.0 x 14.14mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "AtomS3R-CAM: 7.4g ；Atomic Voice Base: 6.3g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "120.0 x 65.0 x 16.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "22.1g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/AtomS3R-CAM_AI_Chatbot"
+  },
+  "bala-c-esp32-development-mini-self-balancing-car": {
+    "rows": [
+      [
+        "驱动器",
+        "L9110S",
+        "Driver",
+        null
+      ],
+      [
+        "通讯下位机",
+        "STM32F030F4P6",
+        "Communication MCU",
+        null
+      ],
+      [
+        "通讯协议",
+        "I2C: 0x38",
+        "Communication Protocol",
+        null
+      ],
+      [
+        "产品重量",
+        "162.0g",
+        "Net Weight",
+        null
+      ],
+      [
+        "毛重",
+        "206.0g",
+        "Gross Weight",
+        null
+      ],
+      [
+        "产品尺寸",
+        "30 x 100 x 105mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "148 x 118 x 42mm",
+        "Package Size",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/BalaC"
+  },
+  "bala-c-plus-esp32-self-balancing-robot-kit": {
+    "rows": [
+      [
+        "舵机",
+        "旋转角度：360°, 无负载速度：0.12 秒 / 60 度 (4.8V)",
+        "Servo",
+        "Rotation Angle: 360°, No-load Speed: 0.12 sec / 60 degrees (4.8V)"
+      ],
+      [
+        "驱动器",
+        "L9110S",
+        "Driver",
+        null
+      ],
+      [
+        "通讯下位机",
+        "STM32F030F4P6",
+        "Communication Subcontroller",
+        null
+      ],
+      [
+        "通讯协议",
+        "I2C: 0x38",
+        "Communication Protocol",
+        null
+      ],
+      [
+        "产品尺寸",
+        "30.0 x 100.0 x 105.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "120.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "148.0 x 118.0 x 42.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "156.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/BalaC-Plus"
+  },
+  "bala2-esp32-self-balancing-robot-kit": {
+    "rows": [
+      [
+        "ESP32",
+        "240MHz 双核，600 DMIPS，520KB SRAM，Wi-Fi，",
+        "ESP32",
+        "240MHz dual-core, 600 DMIPS, 520KB SRAM, Wi-Fi"
+      ],
+      [
+        "LCD",
+        "2 英寸，320x240 彩色 TFT LCD, ILI9342C",
+        "LCD",
+        "2-inch, 320x240 color TFT LCD, ILI9342C"
+      ],
+      [
+        "扬声器",
+        "1W-0928",
+        "Speaker",
+        null
+      ],
+      [
+        "电机驱动",
+        "HR8833",
+        "Motor drive",
+        null
+      ],
+      [
+        "底座主控",
+        "STM32F030",
+        "Base controller",
+        null
+      ],
+      [
+        "接口",
+        "GROVE I2C x 1/UART x 1/GPIO x 1/SERVO x 4 (+4 Extendable Channel)",
+        "Interfaces",
+        null
+      ],
+      [
+        "电池容量",
+        "1200mAh",
+        "Battery capacity",
+        null
+      ],
+      [
+        "外壳材质",
+        "Plastic",
+        "Casing material",
+        null
+      ],
+      [
+        "毛重",
+        "337.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Bala2"
+  },
+  "bala2-fire-self-balancing-robot-kit": {
+    "rows": [
+      [
+        "底座主控",
+        "STM32F030C8T6",
+        "Base MCU",
+        null
+      ],
+      [
+        "ESP32",
+        "240MHz 双核，600 DMIPS，520KB SRAM，Wi -Fi",
+        "ESP32",
+        "240MHz Dual Core, 600 DMIPS, 520KB SRAM, Wi-Fi"
+      ],
+      [
+        "LCD",
+        "2 英寸，320x240 彩色 TFT LCD, ILI9342C",
+        "LCD",
+        "2-inch, 320x240 Color TFT LCD, ILI9342C"
+      ],
+      [
+        "扬声器",
+        "1W -0928",
+        "Speaker",
+        null
+      ],
+      [
+        "电机",
+        "驱动型号：HR8833；减速比：1:30；空载转速：530rpm；额定转速：300rpm；额定电流：≤0.17A",
+        "Motor",
+        "Driver Model: HR8833；Gear Ratio: 1:30；No-load Speed: 530rpm；Rated Speed: 300rpm；Rated Current: ≤0.17A"
+      ],
+      [
+        "接口",
+        "GROVE I2C x 1/UART x 1/GPIO x 1/SERVO x 4 (+4 Extendable Channel)",
+        "Interface",
+        null
+      ],
+      [
+        "电池容量",
+        "1200mAh",
+        "Battery",
+        null
+      ],
+      [
+        "外壳材质",
+        "Plastic",
+        "Case Material",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.0 x 54.0 x 65.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "161.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "170.0 x 110.0 x 66.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "293.8g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Bala2-Fire"
+  },
+  "bugc2-w-m5stickc-plus2": {
+    "rows": [
+      [
+        "电机驱动",
+        "L9110S",
+        "Motor driver",
+        null
+      ],
+      [
+        "红外接收",
+        "SL0038GD",
+        "Infrared receiver",
+        null
+      ],
+      [
+        "电池容量",
+        "700mAh (规格：16340)",
+        "Battery capacity",
+        "700mAh (Model: 16340)"
+      ],
+      [
+        "待机电流",
+        "Avg:DC4.2V@20.8uA",
+        "Standby current",
+        null
+      ],
+      [
+        "工作电流",
+        "Avg:DC4.2V@285.1mA",
+        "Operating current",
+        null
+      ],
+      [
+        "产品尺寸",
+        "53.5 x 53.5 x 51.5mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "71.7 x 70 x 58mm",
+        "Package Size",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/BugC2"
+  },
+  "cardputer-mesh-kit-for-meshtastic-esp32-s3": {
+    "contextualRows": [
+      [
+        "产品尺寸",
+        "Cardputer-Adv：84.0 x 54.0 x 19.6mm；Cap LoRa-1262：84.0 x 24.0 x 15.2mm",
+        null,
+        "Cardputer-Adv：84.0 x 54.0 x 19.6mm; Cap LoRa-1262：84.0 x 24.0 x 15.2mm"
+      ]
+    ],
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3FN8 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "外部存储扩展",
+        "microSD",
+        "External Storage",
+        null
+      ],
+      [
+        "屏幕",
+        "ST7789V2@1.14\", 240 x 135px",
+        "Display",
+        null
+      ],
+      [
+        "键盘",
+        "56 按键 (4 x 14)，160gf 操作力",
+        "Keyboard",
+        "56 keys (4 x 14), 160gf actuation force"
+      ],
+      [
+        "拓展接口",
+        "HY2.0-4P + EXT 2.54-14P",
+        "Expansion Interface",
+        null
+      ],
+      [
+        "IR",
+        "1x 红外发射管",
+        "IR",
+        "1 x Infrared Emitter"
+      ],
+      [
+        "音频编解码芯片",
+        "ES8311",
+        "Audio Codec",
+        null
+      ],
+      [
+        "扬声器",
+        "NS4150B 功放 + 1W @ 8Ω 扬声器",
+        "Speaker",
+        "NS4150B amplifier + 1W @ 8Ω speaker"
+      ],
+      [
+        "麦克风",
+        "MEMS 麦克风，SNR：65 dB",
+        "Microphone",
+        "MEMS microphone, SNR: 65 dB"
+      ],
+      [
+        "姿态传感器",
+        "BMI270",
+        "IMU",
+        null
+      ],
+      [
+        "电池容量",
+        "1500mAh",
+        "Battery Capacity",
+        null
+      ],
+      [
+        "工作电流",
+        "DC4.2V@120.2mA",
+        "Operating Current",
+        null
+      ],
+      [
+        "LoRa 模组",
+        "SX1262",
+        "LoRa Module",
+        null
+      ],
+      [
+        "LoRa 频段范围",
+        "868 ~ 923 MHz",
+        "LoRa Frequency Range",
+        null
+      ],
+      [
+        "可编程比特率",
+        "LoRa：最高 62.5kbps；FSK：最高 300kbps",
+        "Programmable Bitrate",
+        "LoRa: up to 62.5kbps；FSK: up to 300kbps"
+      ],
+      [
+        "LoRa 天线",
+        "尺寸 108 x 9.3mm，接口类型 RP-SMA（内螺内孔），增益 3dBi",
+        "LoRa Antenna",
+        "Size: 108 x 9.3mm, Connector: RP-SMA (female), Gain: 3dBi"
+      ],
+      [
+        "LoRa 发射功率",
+        "+22dBm",
+        "LoRa Transmit Power",
+        null
+      ],
+      [
+        "LoRa 接收灵敏度",
+        "-147dBm（低速率模式）",
+        "LoRa Receive Sensitivity",
+        "-147dBm (low data rate mode)"
+      ],
+      [
+        "LoRa 工作电流",
+        "DC 5V@163.4mA",
+        "LoRa Operating Current",
+        null
+      ],
+      [
+        "支持调制方式",
+        "FSK / GFSK / MSK / LoRa",
+        "Supported Modulation",
+        null
+      ],
+      [
+        "GPS 模组",
+        "ATGM336H-6N@AT6668",
+        "GPS Module",
+        null
+      ],
+      [
+        "GPS 通讯接口",
+        "UART，默认 115200bps@8N1",
+        "GPS Communication Interface",
+        "UART, default 115200bps @ 8N1"
+      ],
+      [
+        "支持卫星导航系统",
+        "GPS / QZSS / BD2 / BD3 / GAL / GLO",
+        "Supported GNSS Systems",
+        null
+      ],
+      [
+        "GPS 通道",
+        "50 通道",
+        "GPS Channels",
+        "50 channels"
+      ],
+      [
+        "GPS 定位精度",
+        "<1.5m (CEP50)",
+        "GPS Positioning Accuracy",
+        null
+      ],
+      [
+        "GPS 更新率",
+        "最高 10Hz",
+        "GPS Update Rate",
+        "Up to 10Hz"
+      ],
+      [
+        "GPS 启动时间",
+        "冷启动 23s，热启动 1s",
+        "GPS Time to First Fix",
+        "Cold start: 23s, Hot start: 1s"
+      ],
+      [
+        "产品尺寸",
+        "Cardputer-Adv：84.0 x 54.0 x 19.6mm；Cap LoRa-1262：84.0 x 24.0 x 15.2mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "77.2g",
+        "Product Weight",
+        null
+      ],
+      [
+        "毛重",
+        "127.2g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/Cardputer_Mesh_Kit"
+  },
+  "iiot-dual-switch-kit-with-core": {
+    "rows": [
+      [
+        "毛重",
+        "25.0g",
+        "Gross Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "55.0 x 55.0 x 30.0mm",
+        "Package Size",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/base/IIoT_Dual-Switch"
+  },
+  "m5atom-joystick-with-m5atoms3r-v1-1": {
+    "rows": [
+      [
+        "控制器",
+        "AtomS3R",
+        "Controller",
+        null
+      ],
+      [
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3-PICO-1-N8R8 @ Xtensa® 32-bit LX7 dual-core processor, up to 240MHz"
+      ],
+      [
+        "显示屏",
+        "0.85\" LCD @ 128x128",
+        "Display",
+        null
+      ],
+      [
+        "六轴姿态传感器",
+        "BMI270 (I2C @ 0x68)",
+        "6-Axis Attitude Sensor",
+        null
+      ],
+      [
+        "三轴地磁传感器",
+        "BMM150（通过 BMI270 Sensor Hub 接入）",
+        "3-Axis Geomagnetic Sensor",
+        "BMM150 (accessed via the BMI270 Sensor Hub)"
+      ],
+      [
+        "底座核心主控",
+        "STM32F030F4P6",
+        "Base Core Main Controller",
+        null
+      ],
+      [
+        "底座通信接口",
+        "I2C @ 0x59",
+        "Base Communication Interface",
+        null
+      ],
+      [
+        "充电芯片",
+        "TP4067@4.35V",
+        "Charging Chip",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "板载 5020 无源蜂鸣器",
+        "Buzzer",
+        "Onboard 5020 passive buzzer"
+      ],
+      [
+        "产品尺寸",
+        "84.0 x 60.0 x 31.5mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "56.2g（不含电池）",
+        "Product Weight",
+        "56.2g (excluding battery)"
+      ],
+      [
+        "包装尺寸",
+        "126.0 x 99.0 x 30.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "103.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Atom_JoyStick_v1.1"
+  },
+  "m5go-iot-starter-kit-stem-education": {
+    "rows": [
+      [
+        "SoC",
+        "ESP32-D0WDQ6-V3 @ Xtensa® 32 位 LX6 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-D0WDQ6-V3 @ Xtensa® 32-bit LX6 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "输入电压",
+        "5V@500mA",
+        "Input Voltage",
+        null
+      ],
+      [
+        "主机接口",
+        "USB Type-C x 1，GROVE (I2C+I/O+UART) x 1",
+        "Host Interface",
+        null
+      ],
+      [
+        "IPS 屏幕",
+        "2 inch，320x240 Colorful TFT LCD，ILI9342C，最高亮度 853nit",
+        "IPS Display",
+        "2 inch, 320x240 Colorful TFT LCD, ILI9342C, max brightness 853nit"
+      ],
+      [
+        "按键",
+        "自定义按键 x 3",
+        "Buttons",
+        "Custom buttons x 3"
+      ],
+      [
+        "喇叭",
+        "1W-0928",
+        "Speaker",
+        null
+      ],
+      [
+        "麦克风",
+        "MEMS Analog BSE3729 Microphone",
+        "Microphone",
+        null
+      ],
+      [
+        "电池",
+        "500mAh@3.7V，inside vb",
+        "Battery",
+        null
+      ],
+      [
+        "天线",
+        "2.4G 3D 天线",
+        "Antenna",
+        "2.4G 3D antenna"
+      ],
+      [
+        "外壳材质",
+        "Plastic ( PC )",
+        "Case Material",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.0 x 54.0 x 21.0 mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "56.4g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "147.0 x 90.0 x 40.0 mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "228.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/M5GO_IoT_Kit"
+  },
+  "m5go-iot-starter-kit-v2-7": {
+    "rows": [
+      [
+        "SoC",
+        "ESP32-D0WDQ6-V3 @ Xtensa® 32 位 LX6 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-D0WDQ6-V3 @ Xtensa® 32-bit LX6 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "输入电压",
+        "5V@500mA",
+        "Input Voltage",
+        null
+      ],
+      [
+        "主机接口",
+        "USB Type-C x1，POGO PIN x1，I2C x1，GPIO x1，UART x1",
+        "Host Interface",
+        null
+      ],
+      [
+        "IPS 屏幕",
+        "2 inch，320x240 Colorful TFT LCD，ILI9342C，853nit 最大亮度",
+        "IPS Display",
+        "2 inch, 320x240 Colorful TFT LCD, ILI9342C, 853nit max brightness"
+      ],
+      [
+        "按键",
+        "Custom Keys x 3",
+        "Buttons",
+        null
+      ],
+      [
+        "扬声器",
+        "1W-0928",
+        "Speaker",
+        null
+      ],
+      [
+        "麦克风",
+        "Analog BSE3729 Microphone",
+        "Microphone",
+        null
+      ],
+      [
+        "USB 芯片",
+        "CH9102F",
+        "USB Chip",
+        null
+      ],
+      [
+        "天线",
+        "2.4G 3D 天线",
+        "Antenna",
+        "2.4G 3D antenna"
+      ],
+      [
+        "电池",
+        "500mAh@3.7V",
+        "Battery",
+        null
+      ],
+      [
+        "外壳材质",
+        "Plastic (PC)",
+        "Case Material",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.0 x 54.0 x 28.6mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "87.7g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "159.3 x 91.5 x 41.1mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "262.5g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/M5GO_IoT_Kit_v2.7"
+  },
+  "m5stack-6060-push": {
+    "rows": [
+      [
+        "产品重量",
+        "556.8g",
+        "Product Weight",
+        null
+      ],
+      [
+        "毛重",
+        "556.8g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/1515/6060-Push"
+  },
+  "m5stamp-fly-v1-1-with-m5stamps3a": {
+    "rows": [
+      [
+        "模组型号",
+        "Stamp-S3A",
+        "Module",
+        null
+      ],
+      [
+        "SoC",
+        "ESP32-S3 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "驱动电机",
+        "716-17600kv",
+        "Drive Motors",
+        null
+      ],
+      [
+        "大气压力传感器",
+        "BMP280（检测范围：300~1100hPa）",
+        "Pressure Sensor",
+        "BMP280 (sensing range: 300~1100hPa)"
+      ],
+      [
+        "三轴磁传感器",
+        "BMM150",
+        "3-Axis Magnetometer",
+        null
+      ],
+      [
+        "六轴姿态传感器",
+        "BMI270",
+        "6-Axis Attitude Sensor",
+        null
+      ],
+      [
+        "接口类型",
+        "I2C / UART",
+        "Interface",
+        null
+      ],
+      [
+        "电池规格",
+        "320mAh 高压锂电池",
+        "Battery",
+        "320mAh battery"
+      ],
+      [
+        "电池输出电压",
+        "4.35V",
+        "Battery Output Voltage",
+        null
+      ],
+      [
+        "充电参数",
+        "输入 5V@1A，充满时长约 55 分钟",
+        "Charging Parameters",
+        "Input 5V@1A, full charge approx. 55 minutes"
+      ],
+      [
+        "蜂鸣器",
+        "板载 5020 无源蜂鸣器",
+        "Buzzer",
+        "Onboard 5020 passive buzzer"
+      ],
+      [
+        "产品重量",
+        "27.6g",
+        "Product Weight",
+        null
+      ],
+      [
+        "产品尺寸",
+        "73.6 x 73.6 x 32.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "126.0 x 99.0 x 30.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "80.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/StampFly_v1.1"
+  },
+  "m5stamp-fly-with-m5stamps3": {
+    "rows": [
+      [
+        "模组型号",
+        "Stamp-S3",
+        "Module Model",
+        null
+      ],
+      [
+        "SoC",
+        "ESP32-S3 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3 @ Xtensa® 32-bit LX7 dual-core processor, clock frequency 240MHz"
+      ],
+      [
+        "电机",
+        "716-17600kv",
+        "Motor",
+        null
+      ],
+      [
+        "大气压力传感器",
+        "BMP280 (0x76)@300-1100hPa",
+        "Barometric Pressure Sensor",
+        null
+      ],
+      [
+        "3 轴磁传感器",
+        "BMM150 (0x10)",
+        "3-axis Magnetometer",
+        null
+      ],
+      [
+        "6 轴姿态传感器",
+        "BMI270",
+        "6-axis IMU",
+        null
+      ],
+      [
+        "电池",
+        "300mAh 高压锂电池",
+        "Battery",
+        "300mAh High-Voltage Lithium Battery"
+      ],
+      [
+        "电池输出电压",
+        "4.35V",
+        "Battery Output Voltage",
+        null
+      ],
+      [
+        "续航",
+        "约 4 分钟",
+        "Battery Life",
+        "Approx. 4 min"
+      ],
+      [
+        "充电时间（Input:5V@1A）",
+        "55min",
+        "Charging Time (Input:5V@1A)",
+        null
+      ],
+      [
+        "电流 / 电压检测",
+        "INA3221AIRGVR (0x40)",
+        "Current / Voltage Monitor",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "无源板载蜂鸣器 @5020",
+        "Buzzer",
+        "Passive Onboard Buzzer @5020"
+      ],
+      [
+        "产品重量",
+        "27.7g",
+        "Product Weight",
+        null
+      ],
+      [
+        "产品尺寸",
+        "81.5 x 81.5 x 31mm",
+        "Product Size",
+        null
+      ],
+      [
+        "包装尺寸",
+        "162 x 99 x 36mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "70.7g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/StampFly"
+  },
+  "m5stick-t-lite-thermal-camera-dev-kit-mlx90640": {
+    "rows": [
+      [
+        "传感器",
+        "MLX90640",
+        "Sensor",
+        null
+      ],
+      [
+        "视场角",
+        "110°×75°",
+        "Field of View",
+        null
+      ],
+      [
+        "分辨率",
+        "32×24",
+        "Resolution",
+        null
+      ],
+      [
+        "Flash 闪存",
+        "4MB Flash",
+        "Flash Memory",
+        null
+      ],
+      [
+        "输入电压",
+        "5V @ 500mA",
+        "Power Input",
+        null
+      ],
+      [
+        "接口",
+        "Type-C",
+        "Port",
+        null
+      ],
+      [
+        "LCD 屏幕",
+        "1.14 inch, 135 x 240 Colorful TFT LCD, ST7789v2",
+        "LCD screen",
+        null
+      ],
+      [
+        "麦克风",
+        "SPM1423",
+        "MIC",
+        null
+      ],
+      [
+        "蜂鸣器",
+        "无源蜂鸣器",
+        "Buzzer",
+        "Passive buzzer"
+      ],
+      [
+        "电池",
+        "160 mAh @ 3.7V",
+        "Battery",
+        null
+      ],
+      [
+        "产品尺寸",
+        "69.0 x 26.6 x 16.4mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "31.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "110.0 x 87.0 x 25.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "62.9g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/T-Lite"
+  },
+  "new-lidar-bot-agv-mini-carkit-mecanum-wheels": {
+    "rows": [
+      [
+        "产品重量",
+        "1980.0g",
+        "Net weight",
+        null
+      ],
+      [
+        "毛重",
+        "2140.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/LidarBot"
+  },
+  "paperdiy-assembly-kit-esp32-s3": {
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3-WROOM-1-N16R8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3-WROOM-1-N16R8 @ Xtensa® 32-bit LX7 dual-core processor, 240MHz"
+      ],
+      [
+        "墨水屏",
+        "型号：ET047TC1 ； 540 x 960@4.7\" ； 灰度 : 16 级",
+        "E-Paper",
+        "Model: ET047TC1 ； 540 x 960@4.7\" ； Grayscale: 16 levels"
+      ],
+      [
+        "扩展存储",
+        "microSD",
+        "Expansion Storage",
+        null
+      ],
+      [
+        "供电方式",
+        "3.7V 电池供电、USB Type‑C（DC 5V）、5V 焊盘供电",
+        "Power Supply",
+        "3.7V battery, USB Type-C (DC 5V), 5V pad"
+      ],
+      [
+        "电源管理",
+        "M5PM1",
+        "Power Management",
+        null
+      ],
+      [
+        "按键",
+        "1x 电源按键（ON / OFF / RESET / BOOT） + 2x 用户按键",
+        "Button",
+        "1x Power Button (ON / OFF / RESET / BOOT) + 2x User Button"
+      ],
+      [
+        "电池",
+        "电池容量：140mAh；接口规格：SH1.0-2P",
+        "Battery",
+        "Capacity: 140mAh；Connector: SH1.0-2P"
+      ],
+      [
+        "扩展接口",
+        "2x FPC 0.5mm-12P",
+        "Expansion Interface",
+        null
+      ],
+      [
+        "产品尺寸",
+        "115.3 x 62.5 x 5.5mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "26.4g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "137.0 x 78.0 x 19.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "50.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/PaperDIY_Assembly_Kit"
+  },
+  "paperdiy-complete-kit-esp32-s3": {
+    "rows": [
+      [
+        "SoC",
+        "ESP32-S3-WROOM-1-N16R8 @ Xtensa® 32 位 LX7 双核处理器，主频 240MHz",
+        "SoC",
+        "ESP32-S3-WROOM-1-N16R8 @ Xtensa® 32-bit LX7 dual-core processor, up to 240MHz"
+      ],
+      [
+        "墨水屏",
+        "型号：ET047TC1 ； 540 x 960@4.7\" ； 灰度 : 16 级",
+        "E-Paper",
+        "Model: ET047TC1 ； 540 x 960@4.7\" ； Grayscale: 16 levels"
+      ],
+      [
+        "扩展存储",
+        "microSD",
+        "Extended Storage",
+        null
+      ],
+      [
+        "供电方式",
+        "3.7V 电池供电、USB Type‑C（DC 5V）、5V 焊盘供电",
+        "Power Supply",
+        "3.7V battery power, USB Type-C (DC 5V), 5V pad power"
+      ],
+      [
+        "电源管理",
+        "M5PM1",
+        "Power Management",
+        null
+      ],
+      [
+        "按键",
+        "1x 电源按键（ON / OFF / RESET / BOOT） + 2x 用户按键",
+        "Button",
+        "1x Power Button (ON / OFF / RESET / BOOT) + 2x User Buttons"
+      ],
+      [
+        "电池",
+        "电池容量：140mAh；接口规格：SH1.0-2P",
+        "Battery",
+        "Battery Capacity: 140mAh；Connector Spec: SH1.0-2P"
+      ],
+      [
+        "扩展接口",
+        "2x FPC 0.5mm-12P",
+        "Expansion Interface",
+        null
+      ],
+      [
+        "产品尺寸",
+        "120.0 x 68.2 x 6.3mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "43.1g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "137.0 x 78.0 x 19.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "66.9g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/core/PaperDIY_Complete_Kit"
+  },
+  "pm-2-5-sensor-usb-power-sht20": {
+    "rows": [
+      [
+        "PM2.5 传感器",
+        "PMSA003",
+        "PM2.5 Sensor",
+        null
+      ],
+      [
+        "最小分辨粒径",
+        "0.3μm",
+        "Minimum Distinguishable Particle Size",
+        null
+      ],
+      [
+        "颗粒物质量浓度分辨率",
+        "1μg/m³",
+        "Particulate Matter Mass Concentration Resolution",
+        null
+      ],
+      [
+        "温湿度传感器",
+        "SHT20",
+        "Temperature & Humidity Sensor",
+        null
+      ],
+      [
+        "温度测量范围",
+        "-40 ~ 125°C",
+        "Temperature Measurement Range",
+        null
+      ],
+      [
+        "温度测量精度",
+        "Typ. 0 ~ 60°C, ±0.3°C",
+        "Temperature Measurement Accuracy",
+        null
+      ],
+      [
+        "湿度测量范围",
+        "0 ~ 100%RH",
+        "Humidity Measurement Range",
+        null
+      ],
+      [
+        "湿度测量精度",
+        "±3% RH",
+        "Humidity Measurement Accuracy",
+        null
+      ],
+      [
+        "供电电压",
+        "DC 5V",
+        "Supply Voltage",
+        null
+      ],
+      [
+        "产品尺寸",
+        "63.0 x 52.0 x 46.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "70.0g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "125.0 x 67.0 x 23.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "135.0g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/base/PM2.5_Kit"
+  },
+  "pm2-5-air-quality-kit-pmsa003-sht30": {
+    "rows": [
+      [
+        "PM2.5 传感器",
+        "PMSA003",
+        "PM2.5 Sensor",
+        null
+      ],
+      [
+        "最小分辨粒径",
+        "0.3μm",
+        "Minimum Distinguishable Particle Size",
+        null
+      ],
+      [
+        "颗粒物质量浓度分辨率",
+        "1μg/m³",
+        "Particulate Matter Mass Concentration Resolution",
+        null
+      ],
+      [
+        "标称体积",
+        "0.1 升（L）",
+        "Nominal Volume",
+        "0.1L"
+      ],
+      [
+        "温湿度传感器",
+        "SHT30",
+        "Temperature & Humidity Sensor",
+        null
+      ],
+      [
+        "温度测量范围",
+        "-40 ~ 125°C",
+        "Temperature Measurement Range",
+        null
+      ],
+      [
+        "温度测量精度",
+        "Typ. 0 ~ 65°C, ±0.2°C",
+        "Temperature Measurement Accuracy",
+        null
+      ],
+      [
+        "湿度测量范围",
+        "0 ~ 100%RH",
+        "Humidity Measurement Range",
+        null
+      ],
+      [
+        "湿度测量精度",
+        "±2% RH",
+        "Humidity Measurement Accuracy",
+        null
+      ],
+      [
+        "供电电压",
+        "DC 5V",
+        "Supply Voltage",
+        null
+      ],
+      [
+        "产品尺寸",
+        "54.0 x 54.0 x 24.8mm （不含底座）",
+        "Product Size",
+        "54.0 x 54.0 x 24.8mm (excluding base)"
+      ],
+      [
+        "产品重量",
+        "70.8g（含底座）",
+        "Product Weight",
+        "70.8g (including base)"
+      ],
+      [
+        "包装尺寸",
+        "125.0 x 67.0 x 23.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "136.6g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/PM2.5_Air_Quality_Kit-SHT30"
+  },
+  "roverc-prow-o-m5stickc": {
+    "rows": [
+      [
+        "通信协议",
+        "I2C:0x38",
+        "Protocol",
+        null
+      ],
+      [
+        "产品尺寸",
+        "120.0 x 75.0 x 58.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "169.3g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "130.0 x 82.0 x 59.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "240.7g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/hat/RoverC-Pro"
+  },
+  "scale-kit-with-weight-unit": {
+    "rows": [
+      [
+        "产品尺寸（单个半桥式电阻应变片）",
+        "46.4 x 36.6 x 18.1mm",
+        "Product Size (Single Half-Bridge Resistive Strain Gauge)",
+        null
+      ],
+      [
+        "产品重量",
+        "93.9g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "152.0 x 82.0 x 20.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "113.2g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Scales_Kit"
+  },
+  "stackchan-kawaii-co-created-open-source-ai-desktop-robot": {
+    "contextualRows": [
+      [
+        "有线连接",
+        "USB CDC & Full-speed USB OTG；GPIO，UART，I2C",
+        null,
+        "USB CDC & Full-speed USB OTG; GPIO，UART，I2C"
+      ],
+      [
+        "包装尺寸",
+        "StackChan：142.0 x 101.0 x 58.0mm；StackChan Remote：155.0 x 109.0 x 65.0mm",
+        null,
+        "StackChan：142.0 x 101.0 x 58.0mm; StackChan Remote：155.0 x 109.0 x 65.0mm"
+      ],
+      [
+        "毛重",
+        "StackChan：272.4g；StackChan Remote：372.9g",
+        null,
+        "StackChan：272.4g; StackChan Remote：372.9g"
+      ]
+    ],
+    "rows": [
+      [
+        "无线连接",
+        "2.4 GHz Wi-Fi，IEEE 802.11b/g/n；Bluetooth® 5 LE；红外接收 IRM56384 + 红外发射",
+        "Wireless Connectivity",
+        "2.4 GHz Wi-Fi, IEEE 802.11 b/g/n；Bluetooth® 5 LE；Infrared receiver IRM56384 + infrared transmitter"
+      ],
+      [
+        "有线连接",
+        "USB CDC & Full-speed USB OTG；GPIO，UART，I2C",
+        "Wired Connectivity",
+        null
+      ],
+      [
+        "摄像头",
+        "GC0308，640\\*480，0.3MP",
+        "Camera",
+        null
+      ],
+      [
+        "扩展接口",
+        "microSD 卡槽；Grove 接口 \\* 3；LEGO® 兼容孔",
+        "Expansions",
+        "microSD card slot；Grove interface \\* 3；LEGO®-compatible mounting holes"
+      ],
+      [
+        "电机",
+        "360 度水平舵机带反馈；90 度竖直舵机带反馈",
+        "Motors",
+        "360-degree horizontal servo with feedback；90-degree vertical servo with feedback"
+      ],
+      [
+        "电源",
+        "550 mAh 电池；USB-C 电源与数据；电源管理芯片 AXP2101，RTC BM8563",
+        "Power",
+        "550 mAh battery；USB-C power and data；Power management IC AXP2101, RTC BM8563"
+      ],
+      [
+        "产品尺寸",
+        "61.5 x 70.5 x 54.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "StackChan：187.2g；遥控器：37.6g",
+        "Product Weight",
+        "StackChan: 187.2g；Remote Controller: 37.6g"
+      ],
+      [
+        "包装尺寸",
+        "StackChan：142.0 x 101.0 x 58.0mm；StackChan Remote：155.0 x 109.0 x 65.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "StackChan：272.4g；StackChan Remote：372.9g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/StackChan"
+  },
+  "universal-iot-experiment-kit-for-esp32": {
+    "rows": [
+      [
+        "产品尺寸",
+        "270.0 x 61.0 x 30.0mm",
+        "Product Size",
+        null
+      ],
+      [
+        "产品重量",
+        "661.3g",
+        "Product Weight",
+        null
+      ],
+      [
+        "包装尺寸",
+        "328.0 x 256.0 x 95.0mm",
+        "Package Size",
+        null
+      ],
+      [
+        "毛重",
+        "1098.2g",
+        "Gross Weight",
+        null
+      ]
+    ],
+    "source": "https://docs.m5stack.com/en/app/Demo_Board-SHT30"
+  }
+}
